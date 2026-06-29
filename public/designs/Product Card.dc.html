@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div onMouseEnter="{{ enter }}" onMouseLeave="{{ leave }}" style="{{ cardStyle }}">
+  <div onClick="{{ open }}" style="position:relative;aspect-ratio:1/1;background:{{ imgAreaBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden">
+    <span style="position:absolute;top:12px;left:12px;width:22px;height:22px;border:2px solid {{ dotColor }};border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fff;z-index:2"><span style="width:9px;height:9px;border-radius:50%;background:{{ dotColor }}"></span></span>
+    <sc-if value="{{ product.badge }}" hint-placeholder-val="{{ true }}">
+      <span style="{{ badgeStyle }}">{{ product.badge }}</span>
+    </sc-if>
+    <div style="{{ plateStyle }};position:relative;z-index:1"><i class="ph-fill {{ imgIcon }}" style="font-size:58px;color:{{ imgIconColor }}"></i></div>
+    <div style="{{ quickStyle }}">
+      <span style="display:flex;align-items:center;gap:7px;color:#FAF4E8;font-size:13px;font-weight:600"><i class="ph ph-eye" style="font-size:17px"></i>Quick view</span>
+      <span style="width:1px;height:16px;background:#ffffff33"></span>
+      <i class="ph ph-heart" style="color:#FAF4E8;font-size:18px"></i>
+    </div>
+  </div>
+  <div style="padding:18px">
+    <div style="display:flex;align-items:center;gap:5px;color:#E1A83A;font-size:12px;margin-bottom:7px">
+      <i class="ph-fill ph-star"></i><span style="color:#5A3A22;font-weight:600">{{ product.rating }}</span><span style="color:#9a8569">· {{ product.reviews }}</span>
+    </div>
+    <div onClick="{{ open }}" style="font-family:'Newsreader',serif;font-size:21px;color:#2A1A12;line-height:1.15;cursor:pointer">{{ product.name }}</div>
+    <div style="font-size:13px;color:#9a8569;margin-top:3px">{{ product.sub }}</div>
+    <div style="display:flex;align-items:baseline;gap:6px;margin-top:13px">
+      <span style="font-size:12px;color:#9a8569">From</span>
+      <span style="font-family:'Newsreader',serif;font-size:24px;color:#7A1F2B;font-weight:600">₹{{ price }}</span>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:13px">
+      <sc-for list="{{ weights }}" as="w" hint-placeholder-count="3">
+        <span onClick="{{ w.select }}" style="{{ w.style }}">{{ w.label }}</span>
+      </sc-for>
+    </div>
+    <button onClick="{{ add }}" style="font-family:inherit;width:100%;margin-top:14px;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:14px;padding:12px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s" style-hover="background:#5E141F"><i class="ph ph-shopping-bag-open" style="font-size:17px"></i>Add to cart</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:300,&quot;height&quot;:430},&quot;product&quot;:{&quot;editor&quot;:null,&quot;default&quot;:{&quot;name&quot;:&quot;Mango Avakaya&quot;,&quot;sub&quot;:&quot;Andhra cut-mango pickle&quot;,&quot;prices&quot;:[180,320,580],&quot;rating&quot;:4.8,&quot;reviews&quot;:212,&quot;badge&quot;:&quot;Bestseller&quot;,&quot;img&quot;:&quot;PRODUCT SHOT · Mango Avakaya jar&quot;},&quot;tsType&quot;:&quot;{name:string;sub:string;prices:number[];rating:number;reviews:number;badge:string;img:string}&quot;},&quot;onAdd&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:any,sel:number,e:any)=&gt;void&quot;},&quot;onOpen&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(p:any)=&gt;void&quot;}}">
+class Component extends DCLogic {
+  state = { sel: 1, hover: false };
+  renderVals() {
+    const p = this.props.product || {};
+    const prices = p.prices || [0,0,0];
+    const labels = ['250g','500g','1kg'];
+    const sel = this.state.sel;
+    const hover = this.state.hover;
+    const weights = labels.map((label,i)=>({
+      label,
+      select: (e)=>{ e.stopPropagation(); this.setState({sel:i}); },
+      style: `font-family:inherit;cursor:pointer;font-size:12px;font-weight:600;padding:7px 0;flex:1;text-align:center;border-radius:8px;transition:all .15s;border:1.5px solid ${i===sel?'#7A1F2B':'#E3D6BC'};background:${i===sel?'#7A1F2B':'#fff'};color:${i===sel?'#FAF4E8':'#5A3A22'}`
+    }));
+    const iconMap = {Pickles:'ph-jar',Sweets:'ph-cookie',Podulu:'ph-bowl-food',Karam:'ph-fire-simple',Vadiyalu:'ph-circles-three',Chicken:'ph-bird',Mutton:'ph-hamburger',Seafood:'ph-fish',Egg:'ph-egg'};
+    const tintMap = {Pickles:'#C0463A',Sweets:'#C8902A',Podulu:'#B5852A',Karam:'#C0463A',Vadiyalu:'#7A1F2B',Chicken:'#C0463A',Mutton:'#7A1F2B',Seafood:'#2A6B8A',Egg:'#C8902A'};
+    const icon = p.icon || iconMap[p.cat] || 'ph-bowl-food';
+    const tint = p.tint || tintMap[p.cat] || '#C8902A';
+    return {
+      product: p,
+      dotColor: p.nonveg ? '#C0463A' : '#2F5A3A',
+      imgIcon: icon,
+      imgIconColor: tint,
+      imgAreaBg: `radial-gradient(circle at 50% 130%, ${tint}14, #F4EAD7 62%)`,
+      plateStyle: `width:54%;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 42% 34%, #ffffff, ${tint}24 80%);box-shadow:0 10px 24px ${tint}1f, inset 0 2px 10px rgba(255,255,255,.6)`,
+      price: prices[sel],
+      weights,
+      enter: ()=>this.setState({hover:true}),
+      leave: ()=>this.setState({hover:false}),
+      cardStyle: `background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s;transform:translateY(${hover?'-6px':'0'});box-shadow:${hover?'0 18px 38px rgba(122,31,43,.14)':'0 1px 0 rgba(0,0,0,0)'}`,
+      badgeStyle: `position:absolute;top:12px;right:12px;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;z-index:5;box-shadow:0 4px 12px rgba(42,26,18,.18);background:${p.badge==='New'?'#E1A83A':'#7A1F2B'};color:${p.badge==='New'?'#3a2410':'#FAF4E8'}`,
+      quickStyle: `position:absolute;left:12px;right:12px;bottom:12px;background:rgba(42,26,18,.86);backdrop-filter:blur(4px);border-radius:10px;padding:11px;display:flex;gap:9px;align-items:center;justify-content:center;transition:opacity .22s,transform .22s;opacity:${hover?'1':'0'};transform:translateY(${hover?'0':'8px'});pointer-events:${hover?'auto':'none'}`,
+      open: ()=>{ if(this.props.onOpen) this.props.onOpen(p); },
+      add: (e)=>{ e.stopPropagation(); if(this.props.onAdd) this.props.onAdd(p, sel, e); }
+    };
+  }
+}
+</script>
+</body>
+</html>

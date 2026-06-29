@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/thin/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#FAF4E8;font-family:'Hanken Grotesk',sans-serif;color:#2A1A12;-webkit-font-smoothing:antialiased}
+  ::selection{background:#E1A83A;color:#2A1A12}
+</style>
+</helmet>
+<div style="background:#FAF4E8;min-height:100vh;font-family:'Hanken Grotesk',sans-serif;color:#2A1A12">
+
+  <!-- ===== COVER ===== -->
+  <div style="max-width:1240px;margin:0 auto;padding:88px 48px 56px">
+    <div style="display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#7A1F2B;font-weight:700">
+      <span style="width:28px;height:1.5px;background:#7A1F2B;display:inline-block"></span>Design System · v1.0
+    </div>
+    <h1 style="font-family:'Newsreader',serif;font-weight:500;font-size:84px;line-height:1.02;letter-spacing:-.015em;margin:22px 0 0;color:#7A1F2B">Annapoorna<span style="color:#E1A83A">.</span></h1>
+    <p style="font-family:'Newsreader',serif;font-style:italic;font-size:26px;color:#5A3A22;margin-top:10px">Homemade. Authentic. Delivered fresh.</p>
+    <p style="max-width:560px;margin-top:22px;font-size:16px;line-height:1.7;color:#6b5544">The visual language for a premium store of traditional Andhra &amp; Telugu homemade foods — pickles, sweets, karam &amp; podulu. Warm and rooted in tradition, clean and contemporary in execution.</p>
+  </div>
+
+  <!-- decorative kolam divider -->
+  <div style="max-width:1240px;margin:0 auto;padding:0 48px">
+    <div style="height:1px;background:linear-gradient(90deg,transparent,#D9C7A3 12%,#D9C7A3 88%,transparent);position:relative">
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:46px;height:46px;border:1.5px solid #D9C7A3;transform:translate(-50%,-50%) rotate(45deg);background:#FAF4E8"></div>
+      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:#E1A83A"></div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION: LOGO LOCKUPS ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:64px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">01</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Logo lockups</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:520px;margin-bottom:32px">The provided master seal is the primary mark. The lockups below are derived for headers, app icons &amp; packaging where the full seal is too detailed.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px">
+
+      <!-- lockup 1: seal -->
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:48px;display:flex;flex-direction:column;align-items:center;gap:20px;min-height:260px;justify-content:center">
+        <img src="assets/logo-seal.jpeg" alt="Annapoorna Food Services seal" style="width:204px;height:204px;border-radius:50%;object-fit:cover;box-shadow:0 8px 24px rgba(122,31,43,.12)">
+        <div style="font-size:11px;color:#b09c7e;font-family:ui-monospace,monospace;margin-top:4px">Master seal · primary mark (provided)</div>
+      </div>
+
+      <!-- lockup 2: stacked serif -->
+      <div style="background:#7A1F2B;border-radius:14px;padding:48px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:260px;justify-content:center">
+        <div style="font-family:'Newsreader',serif;font-size:48px;color:#FAF4E8;font-weight:500;line-height:1">Annapoorna<span style="color:#E1A83A">.</span></div>
+        <div style="display:flex;align-items:center;gap:12px;color:#E1A83A;font-size:10px;letter-spacing:.32em;text-transform:uppercase">
+          <span style="width:24px;height:1px;background:#E1A83A99"></span>Andhra Kitchen<span style="width:24px;height:1px;background:#E1A83A99"></span>
+        </div>
+        <div style="font-size:11px;color:#c9a98f;font-family:ui-monospace,monospace;margin-top:18px">Stacked · primary (reversed)</div>
+      </div>
+
+      <!-- lockup 3: horizontal mark -->
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:48px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:260px;justify-content:center">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:48px;height:48px;border-radius:12px;background:#7A1F2B;display:flex;align-items:center;justify-content:center;font-family:'Newsreader',serif;font-size:28px;color:#E1A83A">A</div>
+          <div style="font-family:'Newsreader',serif;font-size:32px;color:#2A1A12">Annapoorna</div>
+        </div>
+        <div style="font-size:11px;color:#b09c7e;font-family:ui-monospace,monospace">Horizontal · app / header</div>
+      </div>
+
+      <!-- lockup 4: badge wordmark -->
+      <div style="background:#FAF4E8;border:1px solid #EADFC8;border-radius:14px;padding:48px;display:flex;flex-direction:column;align-items:center;gap:18px;min-height:260px;justify-content:center">
+        <div style="border:1.5px solid #7A1F2B;border-radius:999px;padding:12px 26px;display:flex;align-items:center;gap:10px">
+          <span style="width:8px;height:8px;border-radius:50%;background:#E1A83A"></span>
+          <span style="font-family:'Newsreader',serif;font-size:24px;color:#7A1F2B;letter-spacing:.04em">Annapoorna</span>
+          <span style="width:8px;height:8px;border-radius:50%;background:#E1A83A"></span>
+        </div>
+        <div style="font-size:11px;color:#b09c7e;font-family:ui-monospace,monospace">Pill badge · packaging / stamps</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECTION: COLOR ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">02</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Color tokens</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:560px;margin-bottom:32px">Mostly cream and maroon; turmeric gold for highlights only. Green &amp; red are reserved strictly for veg / non-veg cues.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#7A1F2B"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Maroon — Primary</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#7A1F2B</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">--brand</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#5E141F"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Maroon — Deep</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#5E141F</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">hover / press</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#E1A83A"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Turmeric — Accent</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#E1A83A</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">highlights, prices</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#C8902A"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Turmeric — Deep</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#C8902A</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">gold hover</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#FAF4E8;border-bottom:1px solid #EADFC8"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Cream — Canvas</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#FAF4E8</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">page background</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#F4EAD7"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Cream — Surface</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#F4EAD7</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">tinted sections</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#2F5A3A"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Forest — Veg</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#2F5A3A</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">veg / fresh cues</div></div>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid #EADFC8;background:#fff">
+        <div style="height:120px;background:#5A3A22"></div>
+        <div style="padding:14px 16px"><div style="font-weight:700;font-size:14px">Jaggery — Text</div><div style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;margin-top:3px">#5A3A22</div><div style="font-size:11px;color:#b09c7e;margin-top:6px">body / secondary</div></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:18px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EADFC8;border-radius:10px;padding:10px 14px"><span style="width:22px;height:22px;border-radius:6px;background:#EAF0E4;border:1px solid #cdddc1"></span><span style="font-size:13px;font-weight:600">Leaf — Veg tint</span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569">#EAF0E4</span></div>
+      <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EADFC8;border-radius:10px;padding:10px 14px"><span style="width:22px;height:22px;border-radius:6px;background:#2A1A12"></span><span style="font-size:13px;font-weight:600">Ink — Headings</span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569">#2A1A12</span></div>
+      <div style="display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #EADFC8;border-radius:10px;padding:10px 14px"><span style="width:22px;height:22px;border-radius:6px;background:#FAF4E8;border:1px solid #E3D6BC"></span><span style="font-size:13px;font-weight:600">Border — Tan</span><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569">#E3D6BC</span></div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: TYPOGRAPHY ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">03</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Typography</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:560px;margin-bottom:32px">Newsreader (display serif) carries warmth &amp; tradition. Hanken Grotesk handles every UI &amp; body need.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:36px">
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:20px">Newsreader · Display</div>
+        <div style="font-family:'Newsreader',serif;font-size:56px;line-height:1.05;color:#7A1F2B;margin-bottom:6px">Avakaya</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#b09c7e;margin-bottom:22px">Display / 56–84px · weight 500</div>
+        <div style="font-family:'Newsreader',serif;font-size:34px;color:#2A1A12;margin-bottom:6px">Tradition, jarred.</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#b09c7e;margin-bottom:22px">Heading / 28–40px · weight 500</div>
+        <div style="font-family:'Newsreader',serif;font-style:italic;font-size:22px;color:#5A3A22">Slow-cooked the way amma made it.</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#b09c7e;margin-top:6px">Italic accent / 20–26px</div>
+      </div>
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:36px">
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:20px">Hanken Grotesk · UI &amp; Body</div>
+        <div style="font-weight:800;font-size:28px;color:#2A1A12;margin-bottom:4px">Add to cart</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#b09c7e;margin-bottom:18px">UI bold / 800 · buttons, prices</div>
+        <div style="font-weight:600;font-size:17px;color:#2A1A12;margin-bottom:4px">Mango Avakaya · 500g</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#b09c7e;margin-bottom:18px">Label / 600 · 15–17px</div>
+        <div style="font-size:15px;line-height:1.7;color:#5A3A22;margin-bottom:6px">Hand-pounded with cold-pressed sesame oil and sun-dried red chillies, our Avakaya is matured for ten days before it reaches your table. No preservatives, ever.</div>
+        <div style="font-family:ui-monospace,monospace;font-size:11px;color:#b09c7e">Body / 400 · 15–16px · line-height 1.7</div>
+        <div style="margin-top:18px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#7A1F2B;font-weight:700">Section Label · 12px</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: BUTTONS ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">04</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Buttons &amp; controls</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:560px;margin-bottom:32px">10px radius, confident weight. Maroon for primary action, gold for emphasis moments (checkout / buy now), outline &amp; ghost for the rest.</p>
+    <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:18px">Primary — Maroon</div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <button style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:9px"><i class="ph ph-shopping-bag-open" style="font-size:18px"></i>Add to cart</button>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:11px;color:#b09c7e;font-family:ui-monospace,monospace">default</span>
+            <button style="font-family:inherit;border:none;background:#5E141F;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;cursor:pointer">Hover · #5E141F</button>
+            <button style="font-family:inherit;border:none;background:#EADFC8;color:#b09c7e;font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;cursor:not-allowed">Disabled</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:18px">Emphasis — Gold</div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <button style="font-family:inherit;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:15px;padding:13px 26px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:9px">Buy now<i class="ph ph-arrow-right" style="font-size:18px"></i></button>
+          <button style="font-family:inherit;border:none;background:#C8902A;color:#3a2410;font-weight:800;font-size:15px;padding:13px 26px;border-radius:10px;cursor:pointer">Hover · #C8902A</button>
+          <span style="font-size:11px;color:#b09c7e;font-family:ui-monospace,monospace">CTA / checkout only</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:18px">Outline &amp; Ghost</div>
+        <div style="display:flex;flex-direction:column;gap:14px;align-items:flex-start">
+          <button style="font-family:inherit;background:transparent;color:#7A1F2B;border:1.5px solid #7A1F2B;font-weight:700;font-size:15px;padding:11.5px 24px;border-radius:10px;cursor:pointer">View product</button>
+          <button style="font-family:inherit;background:#FAF4E8;color:#7A1F2B;border:1.5px solid #E3D6BC;font-weight:600;font-size:15px;padding:11.5px 24px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px"><i class="ph ph-heart" style="font-size:17px"></i>Save</button>
+          <button style="font-family:inherit;background:transparent;color:#7A1F2B;border:none;font-weight:700;font-size:15px;padding:8px 4px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#E1A83A">See all sweets<i class="ph ph-arrow-right" style="font-size:15px"></i></button>
+        </div>
+      </div>
+
+    </div>
+    <!-- chips / qty stepper -->
+    <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:28px 36px;margin-top:20px;display:flex;gap:48px;flex-wrap:wrap;align-items:flex-end">
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:14px">Weight chips</div>
+        <div style="display:flex;gap:8px">
+          <span style="font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;border:1.5px solid #7A1F2B;background:#7A1F2B;color:#FAF4E8">250g</span>
+          <span style="font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;border:1.5px solid #E3D6BC;background:#fff;color:#5A3A22">500g</span>
+          <span style="font-size:13px;font-weight:600;padding:8px 16px;border-radius:8px;border:1.5px solid #E3D6BC;background:#fff;color:#5A3A22">1kg</span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:14px">Quantity stepper</div>
+        <div style="display:inline-flex;align-items:center;border:1.5px solid #E3D6BC;border-radius:10px;overflow:hidden">
+          <span style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-size:18px;cursor:pointer"><i class="ph ph-minus"></i></span>
+          <span style="width:44px;text-align:center;font-weight:700;font-size:16px">2</span>
+          <span style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-size:18px;cursor:pointer;background:#FAF4E8"><i class="ph ph-plus"></i></span>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:14px">Tags</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span style="font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#7A1F2B;color:#FAF4E8">Bestseller</span>
+          <span style="font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#E1A83A;color:#3a2410">New</span>
+          <span style="font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#EAF0E4;color:#2F5A3A;border:1px solid #cdddc1">No preservatives</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: VEG BADGE + FORMS ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:grid;grid-template-columns:0.85fr 1.15fr;gap:24px">
+      <!-- veg badge -->
+      <div>
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+          <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">05</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Pure-veg mark</h2>
+        </div>
+        <p style="color:#6b5544;font-size:15px;margin-bottom:24px">Every product is 100% vegetarian — the FSSAI green mark doubles as a brand trust signal.</p>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:36px;display:flex;flex-direction:column;gap:26px;align-items:flex-start">
+          <div style="display:flex;align-items:center;gap:18px">
+            <span style="width:26px;height:26px;border:2px solid #2F5A3A;border-radius:5px;display:flex;align-items:center;justify-content:center"><span style="width:12px;height:12px;border-radius:50%;background:#2F5A3A"></span></span>
+            <span style="font-size:13px;color:#6b5544;font-family:ui-monospace,monospace">FSSAI veg mark · on every card</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:8px;background:#EAF0E4;border:1px solid #cdddc1;border-radius:999px;padding:7px 14px 7px 8px">
+            <span style="width:20px;height:20px;border:2px solid #2F5A3A;border-radius:4px;display:flex;align-items:center;justify-content:center"><span style="width:9px;height:9px;border-radius:50%;background:#2F5A3A"></span></span>
+            <span style="font-size:13px;font-weight:700;color:#2F5A3A;letter-spacing:.02em">100% Pure Veg</span>
+          </div>
+          <div style="display:inline-flex;align-items:center;gap:10px;background:#7A1F2B;border-radius:999px;padding:9px 18px">
+            <i class="ph-fill ph-leaf" style="color:#9ec98a;font-size:18px"></i>
+            <span style="font-size:13px;font-weight:700;color:#FAF4E8;letter-spacing:.04em">No Onion · No Garlic option</span>
+          </div>
+        </div>
+      </div>
+      <!-- forms -->
+      <div>
+        <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+          <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">06</span>
+          <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Form fields</h2>
+        </div>
+        <p style="color:#6b5544;font-size:15px;margin-bottom:24px">Cream-tinted inputs, tan borders, maroon focus ring. Generous 44px+ targets.</p>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:32px 36px;display:grid;grid-template-columns:1fr 1fr;gap:20px">
+          <label style="display:flex;flex-direction:column;gap:7px">
+            <span style="font-size:12px;font-weight:700;color:#5A3A22;letter-spacing:.02em">Full name</span>
+            <input value="Lakshmi Devi" readonly style="font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8;color:#2A1A12">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px">
+            <span style="font-size:12px;font-weight:700;color:#7A1F2B;letter-spacing:.02em">Email <span style="color:#9a8569;font-weight:500">· focused</span></span>
+            <input value="lakshmi@" readonly style="font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #7A1F2B;border-radius:9px;background:#fff;color:#2A1A12;outline:3px solid #E1A83A44">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px">
+            <span style="font-size:12px;font-weight:700;color:#5A3A22;letter-spacing:.02em">Pincode</span>
+            <input placeholder="500032" readonly style="font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8;color:#b09c7e">
+          </label>
+          <label style="display:flex;flex-direction:column;gap:7px">
+            <span style="font-size:12px;font-weight:700;color:#C0463A;letter-spacing:.02em">Phone · error</span>
+            <input value="98xxx" readonly style="font-family:inherit;font-size:15px;padding:12px 14px;border:1.5px solid #C0463A;border-radius:9px;background:#fff;color:#2A1A12">
+            <span style="font-size:11px;color:#C0463A">Enter a valid 10-digit number</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: ICONOGRAPHY ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">07</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Iconography</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:560px;margin-bottom:32px">Phosphor line set — even stroke, rounded terminals. Functional UI in regular weight; decorative food glyphs allowed in fill on cream chips.</p>
+    <div style="background:#fff;border:1px solid #EADFC8;border-radius:14px;padding:32px 36px;display:grid;grid-template-columns:repeat(8,1fr);gap:24px 8px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-magnifying-glass" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">search</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-shopping-bag-open" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">cart</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-user-circle" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">account</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-heart" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">wishlist</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-truck" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">delivery</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-leaf" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">pure veg</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-fire-simple" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">karam</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-cookie" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">sweets</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-jar" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">pickles</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-gift" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">gifting</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-shield-check" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">hygienic</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-star" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">rating</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-map-pin" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">location</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-package" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">packed</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-chat-circle-dots" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">support</span></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px;color:#7A1F2B"><i class="ph ph-sliders-horizontal" style="font-size:26px"></i><span style="font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">filter</span></div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: PRODUCT CARD ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">08</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Product card</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:600px;margin-bottom:32px">Three layout directions. <strong>Layout A is the recommended grid card</strong> — try the weight chips &amp; Add to cart; the others show a compact list row and an editorial hover-quickview.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start">
+
+      <!-- Layout A : interactive -->
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:14px">A · Grid card (recommended)</div>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden">
+          <div style="position:relative;aspect-ratio:1/1;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 10px,#EAD9BB 10px,#EAD9BB 20px);display:flex;align-items:center;justify-content:center">
+            <span style="position:absolute;top:12px;left:12px;width:22px;height:22px;border:2px solid #2F5A3A;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:9px;height:9px;border-radius:50%;background:#2F5A3A"></span></span>
+            <span style="position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#7A1F2B;color:#FAF4E8">Bestseller</span>
+            <span style="font-family:ui-monospace,monospace;font-size:11px;color:#9a8569;text-align:center;padding:0 20px">PRODUCT SHOT<br>Mango Avakaya · top-down jar</span>
+          </div>
+          <div style="padding:18px">
+            <div style="display:flex;align-items:center;gap:6px;color:#E1A83A;font-size:13px;margin-bottom:6px"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i><span style="color:#9a8569;margin-left:4px">4.8 · 212</span></div>
+            <div style="font-family:'Newsreader',serif;font-size:21px;color:#2A1A12;line-height:1.15">Mango Avakaya</div>
+            <div style="font-size:13px;color:#9a8569;margin-top:2px">Andhra cut-mango pickle</div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-top:12px">
+              <span style="font-size:12px;color:#9a8569">From</span>
+              <span style="font-family:'Newsreader',serif;font-size:24px;color:#7A1F2B;font-weight:600">₹{{ price }}</span>
+            </div>
+            <div style="display:flex;gap:7px;margin-top:14px">
+              <sc-for list="{{ weights }}" as="w" hint-placeholder-count="3">
+                <span onClick="{{ w.select }}" style="{{ w.style }}">{{ w.label }}</span>
+              </sc-for>
+            </div>
+            <button onClick="{{ addToCart }}" style="{{ addBtnStyle }}"><i class="ph ph-shopping-bag-open" style="font-size:18px"></i>{{ addLabel }}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout B : compact list row -->
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:14px">B · Compact list row</div>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center">
+          <div style="width:88px;height:88px;flex:0 0 88px;border-radius:12px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#EAD9BB 8px,#EAD9BB 16px);position:relative">
+            <span style="position:absolute;top:6px;left:6px;width:18px;height:18px;border:2px solid #2F5A3A;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A3A"></span></span>
+          </div>
+          <div style="flex:1">
+            <div style="font-family:'Newsreader',serif;font-size:18px;color:#2A1A12">Bobbatlu (Puran Poli)</div>
+            <div style="display:flex;align-items:center;gap:4px;color:#E1A83A;font-size:11px;margin-top:3px"><i class="ph-fill ph-star"></i><span style="color:#9a8569">4.9 · 96</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+              <span style="font-family:'Newsreader',serif;font-size:18px;color:#7A1F2B;font-weight:600">₹240</span>
+              <button style="font-family:inherit;border:1.5px solid #7A1F2B;background:#fff;color:#7A1F2B;width:38px;height:38px;border-radius:9px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph ph-plus"></i></button>
+            </div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:14px;display:flex;gap:14px;align-items:center;margin-top:14px">
+          <div style="width:88px;height:88px;flex:0 0 88px;border-radius:12px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#EAD9BB 8px,#EAD9BB 16px);position:relative">
+            <span style="position:absolute;top:6px;left:6px;width:18px;height:18px;border:2px solid #2F5A3A;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A3A"></span></span>
+          </div>
+          <div style="flex:1">
+            <div style="font-family:'Newsreader',serif;font-size:18px;color:#2A1A12">Karam Podi</div>
+            <div style="display:flex;align-items:center;gap:4px;color:#E1A83A;font-size:11px;margin-top:3px"><i class="ph-fill ph-star"></i><span style="color:#9a8569">4.7 · 154</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+              <span style="font-family:'Newsreader',serif;font-size:18px;color:#7A1F2B;font-weight:600">₹160</span>
+              <button style="font-family:inherit;border:1.5px solid #7A1F2B;background:#fff;color:#7A1F2B;width:38px;height:38px;border-radius:9px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center"><i class="ph ph-plus"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout C : editorial hover quickview -->
+      <div>
+        <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9a8569;font-weight:700;margin-bottom:14px">C · Editorial + quick-view (hover)</div>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden">
+          <div style="position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 10px,#EAD9BB 10px,#EAD9BB 20px);display:flex;align-items:center;justify-content:center">
+            <span style="position:absolute;top:12px;left:12px;width:22px;height:22px;border:2px solid #2F5A3A;border-radius:4px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:9px;height:9px;border-radius:50%;background:#2F5A3A"></span></span>
+            <span style="font-family:ui-monospace,monospace;font-size:11px;color:#9a8569;text-align:center;padding:0 20px">PRODUCT SHOT<br>Boondi Laddu · close-up</span>
+            <!-- persistent quickview bar to show the hover state -->
+            <div style="position:absolute;left:12px;right:12px;bottom:12px;background:rgba(42,26,18,.86);backdrop-filter:blur(4px);border-radius:10px;padding:10px;display:flex;gap:8px;align-items:center;justify-content:center">
+              <i class="ph ph-eye" style="color:#FAF4E8;font-size:17px"></i><span style="color:#FAF4E8;font-size:13px;font-weight:600">Quick view</span>
+              <span style="width:1px;height:16px;background:#ffffff33"></span>
+              <i class="ph ph-heart" style="color:#FAF4E8;font-size:17px"></i>
+            </div>
+          </div>
+          <div style="padding:18px;text-align:center">
+            <div style="font-family:'Newsreader',serif;font-size:21px;color:#2A1A12">Boondi Laddu</div>
+            <div style="font-size:13px;color:#9a8569;margin-top:2px">Ghee-roasted · festival favourite</div>
+            <div style="font-family:'Newsreader',serif;font-size:22px;color:#7A1F2B;font-weight:600;margin-top:10px">From ₹220</div>
+          </div>
+        </div>
+        <div style="font-size:11px;color:#b09c7e;font-family:ui-monospace,monospace;margin-top:10px;text-align:center">overlay shown = hover state</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== SECTION: COLOR / MOOD VARIATIONS ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">09</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Mood treatments</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:600px;margin-bottom:32px">Three takes on the same palette. <strong>Cream-forward is the chosen direction</strong> — airy and premium; the others trade warmth for drama.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div style="border-radius:16px;overflow:hidden;border:2px solid #7A1F2B">
+        <div style="background:#FAF4E8;padding:30px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:'Newsreader',serif;font-size:26px;color:#7A1F2B">Cream-forward</div>
+          <div>
+            <p style="font-size:13px;color:#6b5544;line-height:1.6;margin-bottom:14px">Cream canvas, maroon ink, gold sparingly. Airy, premium, appetising.</p>
+            <div style="display:flex;gap:8px"><span style="width:28px;height:28px;border-radius:7px;background:#FAF4E8;border:1px solid #E3D6BC"></span><span style="width:28px;height:28px;border-radius:7px;background:#7A1F2B"></span><span style="width:28px;height:28px;border-radius:7px;background:#E1A83A"></span></div>
+          </div>
+        </div>
+        <div style="background:#7A1F2B;color:#E1A83A;text-align:center;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:8px">✓ Chosen direction</div>
+      </div>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid #EADFC8">
+        <div style="background:#7A1F2B;padding:30px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:'Newsreader',serif;font-size:26px;color:#FAF4E8">Maroon-forward</div>
+          <div>
+            <p style="font-size:13px;color:#e8d3c4;line-height:1.6;margin-bottom:14px">Saturated maroon ground, cream type, gold highlights. Dramatic &amp; festive.</p>
+            <div style="display:flex;gap:8px"><span style="width:28px;height:28px;border-radius:7px;background:#7A1F2B;border:1px solid #ffffff33"></span><span style="width:28px;height:28px;border-radius:7px;background:#FAF4E8"></span><span style="width:28px;height:28px;border-radius:7px;background:#E1A83A"></span></div>
+          </div>
+        </div>
+        <div style="background:#FAF4E8;color:#9a8569;text-align:center;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:8px">festival / hero only</div>
+      </div>
+      <div style="border-radius:16px;overflow:hidden;border:1px solid #EADFC8">
+        <div style="background:#2A1A12;padding:30px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between">
+          <div style="font-family:'Newsreader',serif;font-size:26px;color:#E1A83A">Earthen dark</div>
+          <div>
+            <p style="font-size:13px;color:#c9b39e;line-height:1.6;margin-bottom:14px">Jaggery-dark ground, gold &amp; cream. Moody, artisanal — for gifting pages.</p>
+            <div style="display:flex;gap:8px"><span style="width:28px;height:28px;border-radius:7px;background:#2A1A12;border:1px solid #ffffff22"></span><span style="width:28px;height:28px;border-radius:7px;background:#E1A83A"></span><span style="width:28px;height:28px;border-radius:7px;background:#FAF4E8"></span></div>
+          </div>
+        </div>
+        <div style="background:#FAF4E8;color:#9a8569;text-align:center;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:8px">gifting / premium combos</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: HERO DIRECTIONS ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 0">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">10</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Homepage hero directions</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:600px;margin-bottom:32px">Two Sankranti-campaign concepts. <strong>Direction 1 (split editorial)</strong> ships on the homepage; Direction 2 is the full-bleed festival alternative.</p>
+
+    <!-- Hero direction 1 : split editorial -->
+    <div style="border-radius:18px;overflow:hidden;border:1px solid #EADFC8;display:grid;grid-template-columns:1.05fr 1fr;background:#FAF4E8;margin-bottom:24px">
+      <div style="padding:48px 44px;display:flex;flex-direction:column;justify-content:center">
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;border-radius:999px;padding:6px 14px;width:fit-content;margin-bottom:20px"><span style="width:7px;height:7px;border-radius:50%;background:#E1A83A"></span><span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A1F2B">Sankranti Special</span></div>
+        <h3 style="font-family:'Newsreader',serif;font-size:48px;line-height:1.05;color:#7A1F2B;font-weight:500">The taste of <span style="font-style:italic">home</span>, hand-packed for the harvest.</h3>
+        <p style="font-size:15px;color:#6b5544;line-height:1.7;margin-top:16px;max-width:380px">Festival sweets, fresh ariselu &amp; podi hampers — made in small batches, delivered across India.</p>
+        <div style="display:flex;gap:12px;margin-top:26px">
+          <button style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px 26px;border-radius:10px;cursor:pointer">Shop Sankranti box</button>
+          <button style="font-family:inherit;background:transparent;color:#7A1F2B;border:1.5px solid #7A1F2B;font-weight:700;font-size:15px;padding:11.5px 24px;border-radius:10px;cursor:pointer">Explore sweets</button>
+        </div>
+      </div>
+      <div style="position:relative;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 12px,#EAD9BB 12px,#EAD9BB 24px);min-height:340px;display:flex;align-items:center;justify-content:center;margin:14px;border-radius:14px">
+        <span style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;text-align:center">HERO IMAGE<br>festive thali / sweets spread<br>top-down on banana leaf</span>
+      </div>
+    </div>
+
+    <!-- Hero direction 2 : full bleed maroon -->
+    <div style="border-radius:18px;overflow:hidden;position:relative;background:#7A1F2B;min-height:320px;display:flex;align-items:center;padding:52px 56px">
+      <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#6a1825,#6a1825 12px,#731a28 12px,#731a28 24px);opacity:.6"></div>
+      <div style="position:absolute;right:40px;top:50%;transform:translateY(-50%);width:300px;height:240px;border-radius:14px;background:repeating-linear-gradient(45deg,#8a3340,#8a3340 12px,#7d2835 12px,#7d2835 24px);display:flex;align-items:center;justify-content:center;border:1px solid #ffffff22"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#e8c9a0;text-align:center">HERO IMAGE<br>ghee laddu close-up</span></div>
+      <div style="position:relative;max-width:520px">
+        <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid #E1A83A;border-radius:999px;padding:6px 14px;width:fit-content;margin-bottom:20px"><span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E1A83A">Sankranti · Jan 14</span></div>
+        <h3 style="font-family:'Newsreader',serif;font-size:52px;line-height:1.02;color:#FAF4E8;font-weight:500">Happy Sankranti,<br><span style="color:#E1A83A;font-style:italic">amma's way.</span></h3>
+        <p style="font-size:15px;color:#e8d3c4;line-height:1.7;margin-top:16px;max-width:400px">Pre-book your festival hampers now — free pan-India delivery over ₹999.</p>
+        <button style="font-family:inherit;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:15px;padding:14px 28px;border-radius:10px;cursor:pointer;margin-top:24px">Pre-book hamper</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION: TEXTURE ===== -->
+  <section style="max-width:1240px;margin:0 auto;padding:72px 48px 96px">
+    <div style="display:flex;align-items:baseline;gap:16px;margin-bottom:8px">
+      <span style="font-family:'Newsreader',serif;font-size:13px;color:#E1A83A;font-weight:600">11</span>
+      <h2 style="font-family:'Newsreader',serif;font-weight:500;font-size:34px;color:#2A1A12">Motif &amp; texture</h2>
+    </div>
+    <p style="color:#6b5544;font-size:15px;max-width:600px;margin-bottom:32px">Used sparingly on section breaks &amp; backgrounds — never behind body copy. Kolam dot-grids, scalloped arches &amp; a fine diamond lattice.</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px">
+      <div style="border:1px solid #EADFC8;border-radius:14px;overflow:hidden;background:#fff">
+        <div style="height:130px;background:radial-gradient(#D9C7A3 1.4px,transparent 1.4px);background-size:16px 16px;background-color:#FAF4E8"></div>
+        <div style="padding:14px 16px;font-size:13px;color:#6b5544"><strong>Kolam dot-grid</strong><div style="font-size:12px;color:#9a8569;margin-top:2px">section backgrounds</div></div>
+      </div>
+      <div style="border:1px solid #EADFC8;border-radius:14px;overflow:hidden;background:#fff">
+        <div style="height:130px;background:repeating-linear-gradient(45deg,#FAF4E8,#FAF4E8 11px,#F1E6CF 11px,#F1E6CF 22px)"></div>
+        <div style="padding:14px 16px;font-size:13px;color:#6b5544"><strong>Diagonal weave</strong><div style="font-size:12px;color:#9a8569;margin-top:2px">image placeholders</div></div>
+      </div>
+      <div style="border:1px solid #EADFC8;border-radius:14px;overflow:hidden;background:#fff">
+        <div style="height:130px;background:#7A1F2B;display:flex;align-items:flex-end;justify-content:center;gap:0;overflow:hidden">
+          <div style="display:flex">
+            <span style="width:34px;height:34px;border-radius:50% 50% 0 0;background:#E1A83A;margin:0 -1px"></span>
+            <span style="width:34px;height:34px;border-radius:50% 50% 0 0;background:#FAF4E8;margin:0 -1px"></span>
+            <span style="width:34px;height:34px;border-radius:50% 50% 0 0;background:#E1A83A;margin:0 -1px"></span>
+            <span style="width:34px;height:34px;border-radius:50% 50% 0 0;background:#FAF4E8;margin:0 -1px"></span>
+            <span style="width:34px;height:34px;border-radius:50% 50% 0 0;background:#E1A83A;margin:0 -1px"></span>
+            <span style="width:34px;height:34px;border-radius:50% 50% 0 0;background:#FAF4E8;margin:0 -1px"></span>
+          </div>
+        </div>
+        <div style="padding:14px 16px;font-size:13px;color:#6b5544"><strong>Scalloped arch</strong><div style="font-size:12px;color:#9a8569;margin-top:2px">section dividers / footer top</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- toast -->
+  <div style="{{ toastStyle }}"><i class="ph-fill ph-check-circle" style="font-size:20px"></i><span>{{ toastMsg }}</span></div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sel: 1, toast: false };
+  prices = [180, 320, 580];
+  labels = ['250g', '500g', '1kg'];
+  hideToast = null;
+
+  renderVals() {
+    const sel = this.state.sel;
+    const weights = this.labels.map((label, i) => ({
+      label,
+      select: () => this.setState({ sel: i }),
+      style: `font-family:inherit;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px;transition:all .15s;border:1.5px solid ${i===sel?'#7A1F2B':'#E3D6BC'};background:${i===sel?'#7A1F2B':'#fff'};color:${i===sel?'#FAF4E8':'#5A3A22'}`
+    }));
+    return {
+      price: this.prices[sel],
+      weights,
+      addLabel: 'Add to cart',
+      addBtnStyle: 'font-family:inherit;width:100%;margin-top:16px;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px',
+      addToCart: () => {
+        clearTimeout(this.hideToast);
+        this.setState({ toast: true });
+        this.hideToast = setTimeout(() => this.setState({ toast: false }), 2200);
+      },
+      toastMsg: `Mango Avakaya · ${this.labels[sel]} added`,
+      toastStyle: `position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(${this.state.toast?'0':'140%'});transition:transform .4s cubic-bezier(.2,.9,.3,1.2);display:flex;align-items:center;gap:10px;background:#2F5A3A;color:#FAF4E8;font-weight:600;font-size:14px;padding:13px 20px;border-radius:12px;box-shadow:0 12px 30px rgba(47,90,58,.35);z-index:50`
+    };
+  }
+}
+</script>
+</body>
+</html>

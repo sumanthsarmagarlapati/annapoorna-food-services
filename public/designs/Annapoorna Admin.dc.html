@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#F6F1E7;font-family:'Hanken Grotesk',sans-serif;color:#2A1A12;-webkit-font-smoothing:antialiased}
+  ::selection{background:#E1A83A;color:#2A1A12}
+  .ascroll::-webkit-scrollbar{width:9px;height:9px}
+  .ascroll::-webkit-scrollbar-thumb{background:#d8c7a6;border-radius:6px}
+  @keyframes amodal{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes afade{from{opacity:0}to{opacity:1}}
+  @keyframes arise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</helmet>
+<div style="display:flex;min-height:100vh;background:#F6F1E7;font-family:'Hanken Grotesk',sans-serif">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside style="width:248px;flex:0 0 248px;background:#5E141F;color:#e8d3c4;display:flex;flex-direction:column;position:sticky;top:0;height:100vh">
+    <div style="padding:22px 22px 18px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(255,255,255,.08)">
+      <img src="assets/logo-seal.jpeg" alt="Annapoorna" style="width:42px;height:42px;border-radius:50%;object-fit:cover">
+      <div style="line-height:1.1"><div style="font-family:'Newsreader',serif;font-size:19px;color:#FAF4E8">Annapoorna</div><div style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#E1A83A;margin-top:3px">Admin Console</div></div>
+    </div>
+    <nav class="ascroll" style="flex:1;overflow-y:auto;padding:14px 12px">
+      <sc-for list="{{ navGroups }}" as="g" hint-placeholder-count="3">
+        <div style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a86d72;font-weight:700;padding:14px 12px 6px">{{ g.label }}</div>
+        <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="3"><div onClick="{{ n.go }}" style="{{ n.style }}"><i class="{{ n.icon }}" style="font-size:19px"></i>{{ n.label }}<sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;background:#E1A83A;color:#3a2410;font-size:11px;font-weight:800;padding:1px 8px;border-radius:999px">{{ n.badge }}</span></sc-if></div></sc-for>
+      </sc-for>
+    </nav>
+    <div style="position:relative;padding:14px 16px;border-top:1px solid rgba(255,255,255,.08)">
+      <sc-if value="{{ roleMenu }}" hint-placeholder-val="{{ false }}">
+        <div style="position:absolute;left:12px;right:12px;bottom:72px;background:#fff;border:1px solid #E6DAC2;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.3);overflow:hidden;animation:arise .2s ease both">
+          <div style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9a8569;font-weight:700;padding:12px 14px 6px">View as</div>
+          <div onClick="{{ enterAsOwner }}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer" style-hover="background:#FBF1DE"><span style="width:30px;height:30px;border-radius:50%;background:#7A1F2B;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">R</span><div><div style="font-size:13px;font-weight:700;color:#2A1A12">Ravi (Owner)</div><div style="font-size:11px;color:#9a8569">Full access</div></div></div>
+          <div style="height:1px;background:#F1E6CF;margin:4px 0"></div>
+          <div style="max-height:180px;overflow-y:auto">
+            <sc-for list="{{ roleVendors }}" as="rv" hint-placeholder-count="3"><div onClick="{{ rv.pick }}" style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer" style-hover="background:#FBF1DE"><span style="width:30px;height:30px;border-radius:50%;background:#2a1812;color:#E1A83A;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px">{{ rv.initial }}</span><div><div style="font-size:13px;font-weight:700;color:#2A1A12">{{ rv.name }}</div><div style="font-size:11px;color:#9a8569">{{ rv.sub }}</div></div></div></sc-for>
+          </div>
+        </div>
+      </sc-if>
+      <div onClick="{{ toggleRoleMenu }}" style="display:flex;align-items:center;gap:11px;cursor:pointer">
+        <div style="width:38px;height:38px;border-radius:50%;background:#E1A83A;display:flex;align-items:center;justify-content:center;color:#3a2410;font-weight:800;font-family:'Newsreader',serif">{{ roleInitial }}</div>
+        <div style="flex:1;line-height:1.2"><div style="font-size:13px;font-weight:700;color:#FAF4E8">{{ roleName }}</div><div style="font-size:11px;color:#a86d72">{{ roleSub }}</div></div>
+        <i class="ph ph-caret-up-down" style="color:#a86d72;font-size:18px"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div style="flex:1;min-width:0;display:flex;flex-direction:column">
+    <!-- TOPBAR -->
+    <header style="height:68px;background:rgba(246,241,231,.9);backdrop-filter:blur(8px);border-bottom:1px solid #E6DAC2;display:flex;align-items:center;gap:16px;padding:0 28px;position:sticky;top:0;z-index:20">
+      <div><div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;line-height:1">{{ pageTitle }}</div><div style="font-size:12px;color:#9a8569;margin-top:2px">{{ pageSub }}</div></div>
+      <div style="margin-left:auto;display:flex;align-items:center;gap:10px">
+        <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;border-radius:10px;padding:9px 14px;width:260px"><i class="ph ph-magnifying-glass" style="color:#9a8569;font-size:16px"></i><span style="color:#b09c7e;font-size:13px">Search orders, products…</span></div>
+        <span style="width:40px;height:40px;border-radius:10px;background:#fff;border:1px solid #E3D6BC;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5A3A22;font-size:18px;position:relative"><i class="ph ph-bell"></i><span style="position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:50%;background:#C0463A"></span></span>
+        <a href="Annapoorna Store.dc.html" style="text-decoration:none;display:flex;align-items:center;gap:7px;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:13px;padding:10px 16px;border-radius:10px;cursor:pointer"><i class="ph ph-arrow-square-out"></i>View store</a>
+      </div>
+    </header>
+
+    <div class="ascroll" style="flex:1;overflow-y:auto;padding:28px">
+
+      <!-- ============ DASHBOARD (owner) ============ -->
+      <sc-if value="{{ isOwnerDash }}" hint-placeholder-val="{{ true }}">
+      <div style="animation:afade .3s ease">
+        <!-- KPI CARDS -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px">
+          <sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="width:42px;height:42px;border-radius:11px;background:{{ k.bg }};display:flex;align-items:center;justify-content:center;color:{{ k.fg }};font-size:21px"><i class="{{ k.icon }}"></i></div><span style="{{ k.trendStyle }}"><i class="{{ k.trendIcon }}" style="font-size:13px"></i>{{ k.trend }}</span></div>
+              <div style="font-family:'Newsreader',serif;font-size:32px;color:#2A1A12;line-height:1">{{ k.value }}</div>
+              <div style="font-size:13px;color:#9a8569;margin-top:5px">{{ k.label }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <!-- CHART + TODO -->
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:22px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px"><div><div style="font-weight:700;font-size:16px;color:#2A1A12">Revenue</div><div style="font-size:12px;color:#9a8569">Last 7 days · ₹1,84,200</div></div><div style="display:flex;gap:6px"><span style="font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;background:#7A1F2B;color:#FAF4E8">Week</span><span style="font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;color:#9a8569;cursor:pointer">Month</span></div></div>
+            <div style="display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px">
+              <sc-for list="{{ chart }}" as="b" hint-placeholder-count="7">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end">
+                  <div style="width:100%;border-radius:7px 7px 0 0;background:{{ b.fill }};height:{{ b.h }}"></div>
+                  <span style="font-size:11px;color:#9a8569;font-weight:600">{{ b.day }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:16px">Needs attention</div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#FBECEA;border:1px solid #f0cfc9;border-radius:11px"><i class="ph-fill ph-warning-circle" style="color:#C0463A;font-size:20px"></i><div style="flex:1"><div style="font-size:13px;font-weight:700;color:#2A1A12">3 products low on stock</div><div style="font-size:12px;color:#9a8569">Gongura, Sunnundalu, Ariselu</div></div></div>
+              <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#FBF3DF;border:1px solid #ecd9a6;border-radius:11px"><i class="ph-fill ph-clock" style="color:#C8902A;font-size:20px"></i><div style="flex:1"><div style="font-size:13px;font-weight:700;color:#2A1A12">7 orders awaiting dispatch</div><div style="font-size:12px;color:#9a8569">Oldest placed 6 hrs ago</div></div></div>
+              <div style="display:flex;gap:12px;align-items:center;padding:12px;background:#EAF0E4;border:1px solid #cdddc1;border-radius:11px"><i class="ph-fill ph-megaphone" style="color:#2F5A3A;font-size:20px"></i><div style="flex:1"><div style="font-size:13px;font-weight:700;color:#2A1A12">Sankranti campaign live</div><div style="font-size:12px;color:#9a8569">Ends in {{ festDays }} days</div></div></div>
+            </div>
+          </div>
+        </div>
+        <!-- RECENT ORDERS + TOP PRODUCTS -->
+        <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:18px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div style="font-weight:700;font-size:16px;color:#2A1A12">Recent orders</div><span onClick="{{ goOrders }}" style="font-size:13px;font-weight:700;color:#7A1F2B;cursor:pointer">View all</span></div>
+            <table style="width:100%;border-collapse:collapse">
+              <thead><tr style="text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#9a8569"><th style="padding:0 0 12px;font-weight:700">Order</th><th style="padding:0 0 12px;font-weight:700">Customer</th><th style="padding:0 0 12px;font-weight:700">Total</th><th style="padding:0 0 12px;font-weight:700">Status</th></tr></thead>
+              <tbody>
+                <sc-for list="{{ recentOrders }}" as="o" hint-placeholder-count="5">
+                  <tr style="border-top:1px solid #F1E6CF"><td style="padding:13px 0;font-size:13px;font-weight:700;color:#7A1F2B">{{ o.id }}</td><td style="padding:13px 0;font-size:13px;color:#2A1A12">{{ o.name }}</td><td style="padding:13px 0;font-size:13px;font-weight:700;color:#2A1A12">₹{{ o.total }}</td><td style="padding:13px 0"><span style="{{ o.pill }}">{{ o.status }}</span></td></tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:18px">Top products</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{ topProducts }}" as="p" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px">
+                  <div style="width:40px;height:40px;border-radius:9px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 6px,#E7D6B6 6px,#E7D6B6 12px);flex:0 0 40px"></div>
+                  <div style="flex:1;min-width:0"><div style="font-size:13px;font-weight:700;color:#2A1A12">{{ p.name }}</div><div style="font-size:12px;color:#9a8569">{{ p.sold }} sold</div></div>
+                  <div style="font-family:'Newsreader',serif;font-size:16px;color:#7A1F2B;font-weight:600">₹{{ p.rev }}</div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ DASHBOARD (vendor / partner) ============ -->
+      <sc-if value="{{ isVendorDash }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <div style="display:flex;align-items:center;gap:10px;background:#FBF3DF;border:1px solid #ecd9a6;border-radius:12px;padding:12px 16px;margin-bottom:20px"><i class="ph-fill ph-info" style="color:#C8902A;font-size:18px"></i><span style="font-size:13px;color:#5A3A22">You're viewing your <strong>partner kitchen</strong> workspace. You can manage your own items, orders &amp; payouts only.</span></div>
+        <!-- quick actions -->
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
+          <span onClick="{{ vManage }}" style="display:flex;align-items:center;gap:8px;background:#7A1F2B;color:#FAF4E8;border-radius:11px;padding:12px 18px;font-size:13.5px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:17px"></i>Add item</span>
+          <span onClick="{{ vManage }}" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;color:#5A3A22;border-radius:11px;padding:12px 18px;font-size:13.5px;font-weight:700;cursor:pointer"><i class="ph ph-stack" style="font-size:17px"></i>Update stock</span>
+          <span onClick="{{ reqPromo }}" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;color:#5A3A22;border-radius:11px;padding:12px 18px;font-size:13.5px;font-weight:700;cursor:pointer"><i class="ph ph-megaphone-simple" style="font-size:17px"></i>Request promotion</span>
+          <span onClick="{{ vdash.goKprofile }}" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;color:#5A3A22;border-radius:11px;padding:12px 18px;font-size:13.5px;font-weight:700;cursor:pointer"><i class="ph ph-video-camera" style="font-size:17px"></i>Upload facility tour</span>
+          <span onClick="{{ supportReq }}" style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;color:#5A3A22;border-radius:11px;padding:12px 18px;font-size:13.5px;font-weight:700;cursor:pointer"><i class="ph ph-headset" style="font-size:17px"></i>Support</span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-weight:700;font-size:15px;color:#2A1A12"><i class="ph ph-bank" style="color:#2F5A3A"></i> Payouts</div><span onClick="{{ vPayouts }}" style="font-size:12px;font-weight:700;color:#7A1F2B;cursor:pointer">Statements ›</span></div>
+            <div style="font-size:12px;color:#9a8569">Next settlement</div>
+            <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;margin-top:2px">{{ vdash.nextPayout }}</div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid #F1E6CF;font-size:13px;color:#5A3A22"><span>Pending</span><span style="font-weight:700;color:#2F5A3A">paid weekly</span></div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px">
+            <div style="font-weight:700;font-size:15px;color:#2A1A12;margin-bottom:14px"><i class="ph ph-warning-circle" style="color:#C0463A"></i> Needs restock</div>
+            <sc-if value="{{ vdash.noLow }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#2F5A3A;display:flex;align-items:center;gap:7px"><i class="ph-fill ph-check-circle"></i>All items well stocked</div></sc-if>
+            <div style="display:flex;flex-direction:column;gap:9px">
+              <sc-for list="{{ vdash.lowItems }}" as="li" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:13px;color:#2A1A12">{{ li.name }}</span><span style="font-size:12px;font-weight:700;color:#C0463A;background:#FBECEA;border-radius:999px;padding:3px 10px">{{ li.stock }} left</span></div></sc-for>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px">
+          <sc-for list="{{ vdash.kpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px"><div style="width:42px;height:42px;border-radius:11px;background:{{ k.bg }};display:flex;align-items:center;justify-content:center;color:{{ k.fg }};font-size:21px;margin-bottom:14px"><i class="{{ k.icon }}"></i></div><div style="font-family:'Newsreader',serif;font-size:30px;color:#2A1A12;line-height:1">{{ k.value }}</div><div style="font-size:13px;color:#9a8569;margin-top:5px">{{ k.label }}</div></div>
+          </sc-for>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px">
+          <div onClick="{{ goAnalytics }}" style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px;cursor:pointer">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px">
+              <div><div style="font-weight:700;font-size:16px;color:#2A1A12">Revenue</div><div style="font-size:12px;color:#9a8569">Last 7 days · ₹{{ vdash.sales }}</div></div>
+              <span style="font-size:12px;font-weight:700;color:#7A1F2B">View analysis ›</span>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:10px;height:130px">
+              <sc-for list="{{ vdash.week }}" as="b" hint-placeholder-count="7"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end"><div style="width:100%;border-radius:6px 6px 0 0;background:{{ b.fill }};height:{{ b.h }}"></div><span style="font-size:10px;color:#9a8569;font-weight:600">{{ b.day }}</span></div></sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:16px">Snapshot</div>
+            <div style="display:flex;flex-direction:column;gap:14px">
+              <div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22"><span>Avg. order value</span><span style="font-weight:700">₹512</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22"><span>Repeat customers</span><span style="font-weight:700">37%</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22"><span>Orders (7d)</span><span style="font-weight:700">32</span></div>
+            </div>
+            <div onClick="{{ goAnalytics }}" style="margin-top:18px;text-align:center;background:#FBF1DE;color:#7A1F2B;border-radius:10px;padding:11px;font-size:13px;font-weight:700;cursor:pointer">Full analysis ›</div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div style="font-weight:700;font-size:16px;color:#2A1A12">My items</div><span onClick="{{ vManage }}" style="font-size:13px;font-weight:700;color:#7A1F2B;cursor:pointer">Manage ›</span></div>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <sc-for list="{{ vdash.topItems }}" as="it" hint-placeholder-count="4">
+                <div style="display:flex;align-items:center;gap:12px"><div style="width:38px;height:38px;border-radius:9px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 6px,#E7D6B6 6px,#E7D6B6 12px);flex:0 0 38px"></div><div style="flex:1"><div style="font-size:13px;font-weight:700;color:#2A1A12">{{ it.name }}</div><div style="font-size:12px;color:#7A1F2B;font-weight:600">₹{{ it.price }}</div></div><span style="{{ it.lowStyle }}">{{ it.stock }} left</span></div>
+              </sc-for>
+            </div>
+          </div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px"><div style="font-weight:700;font-size:16px;color:#2A1A12">My recent orders</div><span onClick="{{ vOrders }}" style="font-size:13px;font-weight:700;color:#7A1F2B;cursor:pointer">View all ›</span></div>
+            <sc-if value="{{ vdash.orders.length }}" hint-placeholder-val="{{ 1 }}">
+              <table style="width:100%;border-collapse:collapse">
+                <tbody>
+                  <sc-for list="{{ vdash.orders }}" as="o" hint-placeholder-count="2"><tr style="border-top:1px solid #F1E6CF"><td style="padding:12px 0;font-size:13px;font-weight:700;color:#7A1F2B">{{ o.id }}</td><td style="padding:12px 0;font-size:13px;color:#2A1A12">{{ o.name }}</td><td style="padding:12px 0;font-size:13px;font-weight:700;color:#2A1A12">₹{{ o.total }}</td><td style="padding:12px 0"><span style="{{ o.pill }}">{{ o.status }}</span></td></tr></sc-for>
+                </tbody>
+              </table>
+            </sc-if>
+            <sc-if value="{{ vdash.noOrders }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:#9a8569;padding:10px 0">No orders yet for your kitchen this week.</div></sc-if>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px;margin-top:18px">
+          <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:16px"><i class="ph ph-chat-circle-dots" style="color:#7A1F2B"></i> Messages from Annapoorna</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ vdash.messages }}" as="m" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid #F1E6CF;border-radius:11px">
+                <span style="width:34px;height:34px;border-radius:9px;background:{{ m.bg }};display:flex;align-items:center;justify-content:center;color:{{ m.color }};font-size:17px;flex:0 0 34px"><i class="{{ m.icon }}"></i></span>
+                <div style="flex:1;font-size:13.5px;color:#2A1A12">{{ m.text }}</div>
+                <span style="font-size:12px;color:#9a8569;flex:0 0 auto">{{ m.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ KITCHEN PROFILE (provider) ============ -->
+      <sc-if value="{{ isKprofile }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease;display:grid;grid-template-columns:1.3fr 1fr;gap:22px;max-width:1000px">
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:26px">
+          <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:6px">Public kitchen page</div>
+          <div style="font-size:13px;color:#9a8569;margin-bottom:20px">This is what customers see on the storefront Kitchens page.</div>
+          <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:8px">Facility tour video</div>
+          <div style="border:1.5px dashed #d3c2a2;border-radius:12px;padding:22px;text-align:center;background:#FBF6EC;margin-bottom:18px;cursor:pointer"><i class="ph ph-video-camera" style="font-size:28px;color:#c9a86a"></i><div style="font-size:13px;font-weight:600;color:#7A1F2B;margin-top:8px">Upload a tour of your kitchen</div><div style="font-size:11px;color:#9a8569;margin-top:3px">MP4 · shown to customers for trust</div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Kitchen name</span><input value="{{ kprofileV.name }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">City</span><input value="{{ kprofileV.city }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          </div>
+          <label style="display:block;margin-bottom:16px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Tagline / speciality</span><input value="{{ kprofileV.spec }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:8px">Quality highlights (shown as ticks)</div>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px">
+            <input value="{{ kprofileV.q0 }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" />
+            <input value="{{ kprofileV.q1 }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" />
+            <input value="{{ kprofileV.q2 }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" />
+          </div>
+          <label style="display:block;margin-bottom:20px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Our story</span><textarea style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8;min-height:80px;resize:vertical">A family kitchen serving authentic Andhra flavours, made fresh in small batches.</textarea></label>
+          <button style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px 26px;border-radius:11px;cursor:pointer"><i class="ph ph-check" style="font-size:16px"></i> Save profile</button>
+        </div>
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#9a8569;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px">Storefront preview</div>
+          <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden">
+            <div style="position:relative;height:150px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%, #7A1F2B, #2a1812 135%)">
+              <div style="width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-size:22px"><i class="ph-fill ph-play"></i></div>
+              <span style="position:absolute;bottom:12px;right:12px;font-size:10px;font-weight:700;color:#3a2410;background:#E1A83A;border-radius:999px;padding:4px 10px"><i class="ph-fill ph-video-camera"></i> Facility tour</span>
+            </div>
+            <div style="padding:18px">
+              <div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">{{ kprofileV.name }}</div>
+              <div style="font-size:13px;color:#9a8569;margin-top:3px"><i class="ph ph-map-pin"></i> {{ kprofileV.city }}</div>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:13px">
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph-fill ph-seal-check" style="color:#2F5A3A;font-size:15px"></i>{{ kprofileV.q0 }}</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph-fill ph-seal-check" style="color:#2F5A3A;font-size:15px"></i>{{ kprofileV.q1 }}</div>
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph-fill ph-seal-check" style="color:#2F5A3A;font-size:15px"></i>{{ kprofileV.q2 }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ SUPPORT & REQUESTS (provider) ============ -->
+      <sc-if value="{{ isSupport }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease;max-width:1040px">
+        <sc-if value="{{ showPromoForm }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(42,26,18,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="background:#F6F1E7;border:1px solid #E6DAC2;border-radius:16px;padding:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 70px rgba(42,26,18,.4)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-weight:700;font-size:16px;color:#2A1A12"><i class="ph ph-megaphone-simple" style="color:#C8902A"></i> Request a promotion</div><span onClick="{{ closePromo }}" style="cursor:pointer;color:#9a8569;font-size:20px"><i class="ph ph-x"></i></span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Promotion type</span><select style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#fff;cursor:pointer"><option>Homepage feature</option><option>Hero banner slot</option><option>Bestseller / Featured tag</option><option>Festival spotlight</option><option>Discount campaign</option></select></label>
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Duration</span><select style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#fff;cursor:pointer"><option>1 week</option><option>2 weeks</option><option>1 month</option><option>Festival period</option></select></label>
+          </div>
+          <label style="display:block;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Items to promote</span><input placeholder="e.g. Chicken Avakaya, Mutton Pickle" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <label style="display:block;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Details / budget</span><textarea placeholder="What would you like to promote, and any budget?" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8;min-height:80px;resize:vertical"></textarea></label>
+          <div style="display:flex;gap:10px;justify-content:flex-end"><button onClick="{{ closePromo }}" style="font-family:inherit;background:#fff;border:1.5px solid #E3D6BC;color:#7A1F2B;font-weight:700;font-size:14px;padding:11px 22px;border-radius:11px;cursor:pointer">Cancel</button><button onClick="{{ submitPromo }}" style="font-family:inherit;border:none;background:#C8902A;color:#3a2410;font-weight:800;font-size:15px;padding:12px 24px;border-radius:11px;cursor:pointer">Submit request</button></div>
+        </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ showTicketForm }}" hint-placeholder-val="{{ false }}">
+        <div style="position:fixed;inset:0;background:rgba(42,26,18,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="background:#F6F1E7;border:1px solid #E6DAC2;border-radius:16px;padding:24px;max-width:560px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 30px 70px rgba(42,26,18,.4)">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-weight:700;font-size:16px;color:#2A1A12"><i class="ph ph-lifebuoy" style="color:#7A1F2B"></i> Raise a support ticket</div><span onClick="{{ closeTicket }}" style="cursor:pointer;color:#9a8569;font-size:20px"><i class="ph ph-x"></i></span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px">
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Request type</span><select style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#fff;cursor:pointer"><option>Payout / settlement issue</option><option>Product or listing help</option><option>Account / bank update</option><option>Delivery / logistics</option><option>Other</option></select></label>
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Priority</span><select style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#fff;cursor:pointer"><option>Normal</option><option>High</option><option>Urgent</option></select></label>
+          </div>
+          <label style="display:block;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Description</span><textarea placeholder="Describe your issue in detail…" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8;min-height:90px;resize:vertical"></textarea></label>
+          <div style="display:flex;gap:10px;justify-content:flex-end"><button onClick="{{ closeTicket }}" style="font-family:inherit;background:#fff;border:1.5px solid #E3D6BC;color:#7A1F2B;font-weight:700;font-size:14px;padding:11px 22px;border-radius:11px;cursor:pointer">Cancel</button><button onClick="{{ submitTicket }}" style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:12px 24px;border-radius:11px;cursor:pointer">Submit ticket</button></div>
+        </div>
+        </div>
+        </sc-if>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-weight:700;font-size:16px;color:#2A1A12"><i class="ph ph-megaphone-simple" style="color:#C8902A"></i> Promotion requests</div><span onClick="{{ togglePromoForm }}" style="font-size:13px;font-weight:700;color:#fff;background:#7A1F2B;border-radius:9px;padding:8px 13px;cursor:pointer">New request</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ supportPromos }}" as="p" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #F1E6CF;border-radius:11px"><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#2A1A12">{{ p.title }}</div><div style="font-size:12px;color:#9a8569">{{ p.when }}</div></div><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:{{ p.sb }};color:{{ p.sc }}">{{ p.status }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-weight:700;font-size:16px;color:#2A1A12"><i class="ph ph-lifebuoy" style="color:#7A1F2B"></i> Support tickets</div><span onClick="{{ toggleTicketForm }}" style="font-size:13px;font-weight:700;color:#7A1F2B;border:1px solid #E3D6BC;border-radius:9px;padding:8px 13px;cursor:pointer">New ticket</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <sc-for list="{{ supportTickets }}" as="t" hint-placeholder-count="3">
+              <div style="display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid #F1E6CF;border-radius:11px"><div style="flex:1"><div style="font-size:14px;font-weight:600;color:#2A1A12">{{ t.title }}</div><div style="font-size:12px;color:#9a8569">{{ t.when }}</div></div><span style="font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:{{ t.sb }};color:{{ t.sc }}">{{ t.status }}</span></div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ANALYTICS (deep dive) ============ -->
+      <sc-if value="{{ isAnalytics }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:18px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px"><div style="font-size:12px;color:#9a8569">Revenue (7d)</div><div style="font-family:'Newsreader',serif;font-size:28px;color:#7A1F2B;margin-top:4px">₹{{ ana.total }}</div></div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px"><div style="font-size:12px;color:#9a8569">Orders</div><div style="font-family:'Newsreader',serif;font-size:28px;color:#2A1A12;margin-top:4px">{{ ana.orders }}</div></div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px"><div style="font-size:12px;color:#9a8569">Avg. order value</div><div style="font-family:'Newsreader',serif;font-size:28px;color:#2A1A12;margin-top:4px">₹{{ ana.aov }}</div></div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px"><div style="font-size:12px;color:#9a8569">Repeat customers</div><div style="font-family:'Newsreader',serif;font-size:28px;color:#2F5A3A;margin-top:4px">{{ ana.repeat }}%</div></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:26px;margin-bottom:18px">
+          <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:6px">Revenue trend</div>
+          <div style="font-size:12px;color:#9a8569;margin-bottom:22px">Last 7 days</div>
+          <div style="display:flex;align-items:flex-end;gap:16px;height:220px">
+            <sc-for list="{{ ana.week }}" as="b" hint-placeholder-count="7"><div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end"><div style="width:100%;border-radius:8px 8px 0 0;background:{{ b.fill }};height:{{ b.h }}"></div><span style="font-size:11px;color:#9a8569;font-weight:600">{{ b.day }}</span></div></sc-for>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="font-weight:700;font-size:16px;color:#2A1A12;margin-bottom:16px">Top performers</div>
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8569"><th style="padding:0 0 12px;font-weight:700">Item</th><th style="padding:0 0 12px;font-weight:700">Units (mo)</th><th style="padding:0 0 12px;font-weight:700;text-align:right">From</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ ana.top }}" as="t" hint-placeholder-count="5"><tr style="border-top:1px solid #F1E6CF"><td style="padding:13px 0;font-size:14px;font-weight:600;color:#2A1A12">{{ t.name }}</td><td style="padding:13px 0;font-size:13px;color:#5A3A22">{{ t.units }}</td><td style="padding:13px 0;font-size:14px;font-weight:700;color:#7A1F2B;text-align:right">₹{{ t.price }}</td></tr></sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ PRODUCTS ============ -->
+      <sc-if value="{{ isProducts }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;border-radius:10px;padding:10px 14px;width:280px"><i class="ph ph-magnifying-glass" style="color:#9a8569;font-size:16px"></i><span style="color:#b09c7e;font-size:13px">Search products…</span></div>
+          <span style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E3D6BC;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:#5A3A22;cursor:pointer">All categories<i class="ph ph-caret-down" style="font-size:12px"></i></span>
+          <span style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E3D6BC;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:#5A3A22;cursor:pointer"><i class="ph ph-funnel"></i>Filters</span>
+          <div style="margin-left:auto;display:flex;gap:10px">
+            <span style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E3D6BC;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;color:#5A3A22;cursor:pointer"><i class="ph ph-upload-simple"></i>Import CSV</span>
+            <span onClick="{{ openNew }}" style="display:flex;align-items:center;gap:8px;background:#7A1F2B;color:#FAF4E8;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:18px"></i>Add product</span>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8569;background:#FBF6EC"><th style="padding:14px 20px;font-weight:700">Product</th><th style="padding:14px 12px;font-weight:700">Category</th><th style="padding:14px 12px;font-weight:700">Supplier</th><th style="padding:14px 12px;font-weight:700">Label</th><th style="padding:14px 12px;font-weight:700">From</th><th style="padding:14px 12px;font-weight:700">Stock</th><th style="padding:14px 12px;font-weight:700">Live</th><th style="padding:14px 20px;font-weight:700;text-align:right">Actions</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ productsView }}" as="p" hint-placeholder-count="8">
+                <tr style="border-top:1px solid #F1E6CF">
+                  <td style="padding:14px 20px"><div style="display:flex;align-items:center;gap:13px"><div style="width:44px;height:44px;border-radius:10px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 6px,#E7D6B6 6px,#E7D6B6 12px);position:relative;flex:0 0 44px"><span style="position:absolute;top:4px;left:4px;width:13px;height:13px;border:1.5px solid #2F5A3A;border-radius:2px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:5px;height:5px;border-radius:50%;background:#2F5A3A"></span></span></div><div><div style="font-weight:700;font-size:14px;color:#2A1A12">{{ p.name }}</div><div style="font-size:12px;color:#9a8569">{{ p.sub }}</div></div></div></td>
+                  <td style="padding:14px 12px;font-size:13px;color:#5A3A22">{{ p.cat }}</td>
+                  <td style="padding:14px 12px"><span style="display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;color:#5A3A22;background:#F1E6CF;border-radius:7px;padding:4px 10px"><i class="ph ph-factory" style="font-size:13px;color:#9a8569"></i>{{ p.supplier }}</span></td>
+                  <td style="padding:14px 12px"><span style="{{ p.badgePill }}">{{ p.badge }}</span><sc-if value="{{ p.badgeIsNone }}" hint-placeholder-val="{{ false }}"><span style="color:#c9b08c">—</span></sc-if></td>
+                  <td style="padding:14px 12px;font-family:'Newsreader',serif;font-size:16px;color:#7A1F2B;font-weight:600">₹{{ p.priceFrom }}</td>
+                  <td style="padding:14px 12px"><span style="{{ p.stockStyle }}">{{ p.stock }}</span></td>
+                  <td style="padding:14px 12px"><span onClick="{{ p.toggle }}" style="{{ p.trackStyle }}"><span style="{{ p.knobStyle }}"></span></span></td>
+                  <td style="padding:14px 20px"><div style="display:flex;gap:6px;justify-content:flex-end"><span onClick="{{ p.edit }}" style="width:34px;height:34px;border-radius:8px;border:1px solid #E3D6BC;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer;font-size:16px" style-hover="background:#FBF1DE"><i class="ph ph-pencil-simple"></i></span><span onClick="{{ p.del }}" style="width:34px;height:34px;border-radius:8px;border:1px solid #E3D6BC;display:flex;align-items:center;justify-content:center;color:#C0463A;cursor:pointer;font-size:16px" style-hover="background:#FBECEA"><i class="ph ph-trash"></i></span></div></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ BANNERS ============ -->
+      <sc-if value="{{ isBanners }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <!-- announcement bar editor -->
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px 24px;margin-bottom:18px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-weight:700;font-size:15px;color:#2A1A12"><i class="ph ph-megaphone-simple" style="color:#7A1F2B"></i> Announcement bar</div><span style="font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#EAF0E4;color:#2F5A3A">Live</span></div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <input value="Free pan-India delivery over ₹999" style="font-family:inherit;flex:1;min-width:240px;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" />
+            <input value="100% pure veg · no preservatives" style="font-family:inherit;flex:1;min-width:240px;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" />
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-weight:700;font-size:16px;color:#2A1A12">Hero banner slides</div><span style="display:flex;align-items:center;gap:8px;background:#7A1F2B;color:#FAF4E8;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:17px"></i>Add slide</span></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ bannersView }}" as="b" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:16px;display:flex;align-items:center;gap:18px">
+              <i class="ph ph-dots-six-vertical" style="color:#c9b08c;font-size:22px;cursor:grab"></i>
+              <div style="width:120px;height:70px;border-radius:10px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 9px,#E7D6B6 9px,#E7D6B6 18px);flex:0 0 120px;display:flex;align-items:center;justify-content:center;font-size:10px;color:#9a8569;font-family:ui-monospace,monospace">slide {{ b.num }}</div>
+              <div style="flex:1;min-width:0"><div style="font-size:11px;font-weight:700;color:#E1A83A;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px">{{ b.tag }}</div><div style="font-family:'Newsreader',serif;font-size:18px;color:#2A1A12;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ b.title }}</div><div style="font-size:12px;color:#9a8569;margin-top:3px">CTA: {{ b.cta }}</div></div>
+              <span style="font-size:12px;font-weight:700;color:{{ b.statusColor }};width:54px">{{ b.statusText }}</span>
+              <span onClick="{{ b.toggle }}" style="{{ b.track }}"><span style="{{ b.knob }}"></span></span>
+              <span style="width:34px;height:34px;border-radius:8px;border:1px solid #E3D6BC;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer;font-size:16px"><i class="ph ph-pencil-simple"></i></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ FESTIVALS & ADD-ONS ============ -->
+      <sc-if value="{{ isFestivals }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease;display:grid;grid-template-columns:1.2fr 1fr;gap:18px">
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-weight:700;font-size:16px;color:#2A1A12">Festival campaigns</div><span style="display:flex;align-items:center;gap:7px;background:#7A1F2B;color:#FAF4E8;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:16px"></i>New campaign</span></div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <sc-for list="{{ festivalsView }}" as="f" hint-placeholder-count="4">
+              <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px">
+                <span style="width:44px;height:44px;border-radius:11px;background:{{ f.color }};display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;flex:0 0 44px"><i class="ph-fill ph-confetti"></i></span>
+                <div style="flex:1"><div style="font-weight:700;font-size:15px;color:#2A1A12">{{ f.name }}</div><div style="font-size:12px;color:#9a8569;margin-top:2px"><i class="ph ph-calendar-dots"></i> {{ f.date }}</div></div>
+                <span style="{{ f.statusStyle }}">{{ f.statusText }}</span>
+                <span onClick="{{ f.toggle }}" style="{{ f.track }}"><span style="{{ f.knob }}"></span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-weight:700;font-size:16px;color:#2A1A12">Checkout add-ons</div><span style="display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-plus"></i>Add</span></div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:8px 18px">
+            <sc-for list="{{ addonsView }}" as="a" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #F1E6CF">
+                <span style="width:38px;height:38px;border-radius:9px;background:#FBF1DE;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-size:18px;flex:0 0 38px"><i class="{{ a.icon }}"></i></span>
+                <div style="flex:1"><div style="font-weight:600;font-size:14px;color:#2A1A12">{{ a.name }}</div></div>
+                <span style="font-family:'Newsreader',serif;font-size:16px;color:#7A1F2B;font-weight:600">{{ a.priceText }}</span>
+                <span onClick="{{ a.toggle }}" style="{{ a.track }}"><span style="{{ a.knob }}"></span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ ORDERS ============ -->
+      <sc-if value="{{ isOrders }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <!-- tracking KPIs -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px">
+          <sc-for list="{{ orderKpis }}" as="k" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px"><div style="width:42px;height:42px;border-radius:11px;background:{{ k.bg }};display:flex;align-items:center;justify-content:center;color:{{ k.fg }};font-size:21px;flex:0 0 42px"><i class="{{ k.icon }}"></i></div><div><div style="font-family:'Newsreader',serif;font-size:26px;color:#2A1A12;line-height:1">{{ k.value }}</div><div style="font-size:12px;color:#9a8569;margin-top:3px">{{ k.label }}</div></div></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+          <sc-for list="{{ orderTabs }}" as="t" hint-placeholder-count="6"><span onClick="{{ t.set }}" style="{{ t.style }}">{{ t.label }}</span></sc-for>
+          <div style="margin-left:auto;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;border-radius:10px;padding:10px 14px;font-size:13px;font-weight:600;color:#5A3A22;cursor:pointer"><i class="ph ph-calendar-blank"></i>Last 7 days</div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8569;background:#FBF6EC"><th style="padding:14px 20px;font-weight:700">Order</th><th style="padding:14px 12px;font-weight:700">Customer</th><th style="padding:14px 12px;font-weight:700">Type</th><th style="padding:14px 12px;font-weight:700">Date</th><th style="padding:14px 12px;font-weight:700">Total</th><th style="padding:14px 12px;font-weight:700">Status</th><th style="padding:14px 20px;font-weight:700;text-align:right"></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ ordersFull }}" as="o" hint-placeholder-count="6">
+                <tr style="border-top:1px solid #F1E6CF">
+                  <td style="padding:14px 20px"><div style="display:flex;align-items:center;gap:8px"><span style="font-size:13px;font-weight:700;color:#7A1F2B">{{ o.id }}</span><sc-if value="{{ o.hasIssue }}" hint-placeholder-val="{{ false }}"><span style="display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#C0463A;background:#FBECEA;border:1px solid #f0cfc9;padding:1px 7px;border-radius:999px"><i class="ph-fill ph-warning"></i>ISSUE</span></sc-if></div></td>
+                  <td style="padding:14px 12px"><div style="font-size:13px;font-weight:600;color:#2A1A12">{{ o.name }}</div><div style="font-size:12px;color:#9a8569">{{ o.city }}</div></td>
+                  <td style="padding:14px 12px"><span style="{{ o.typeStyle }}">{{ o.typeLabel }}</span></td>
+                  <td style="padding:14px 12px;font-size:13px;color:#9a8569">{{ o.date }}</td>
+                  <td style="padding:14px 12px;font-family:'Newsreader',serif;font-size:16px;color:#2A1A12;font-weight:600">₹{{ o.total }}</td>
+                  <td style="padding:14px 12px"><span style="{{ o.pill }}">{{ o.status }}</span></td>
+                  <td style="padding:14px 20px;text-align:right"><span onClick="{{ o.open }}" style="font-size:13px;font-weight:700;color:#7A1F2B;cursor:pointer">Track ›</span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ CUSTOMERS ============ -->
+      <sc-if value="{{ isCustomers }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease;background:#fff;border:1px solid #E6DAC2;border-radius:16px;overflow:hidden">
+        <table style="width:100%;border-collapse:collapse">
+          <thead><tr style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8569;background:#FBF6EC"><th style="padding:14px 20px;font-weight:700">Customer</th><th style="padding:14px 12px;font-weight:700">Location</th><th style="padding:14px 12px;font-weight:700">Orders</th><th style="padding:14px 12px;font-weight:700">Total spent</th><th style="padding:14px 20px;font-weight:700;text-align:right"></th></tr></thead>
+          <tbody>
+            <sc-for list="{{ customersView }}" as="c" hint-placeholder-count="5">
+              <tr style="border-top:1px solid #F1E6CF">
+                <td style="padding:14px 20px"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:#F1E6CF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-weight:700;font-family:'Newsreader',serif;flex:0 0 40px">{{ c.initial }}</div><div><div style="font-weight:700;font-size:14px;color:#2A1A12;display:flex;align-items:center;gap:7px">{{ c.name }}<span style="{{ c.vipStyle }};align-items:center;gap:3px;font-size:10px;font-weight:800;color:#C8902A;background:#FBF3DF;padding:1px 7px;border-radius:999px">★ VIP</span></div><div style="font-size:12px;color:#9a8569">{{ c.email }}</div></div></div></td>
+                <td style="padding:14px 12px;font-size:13px;color:#5A3A22">{{ c.city }}</td>
+                <td style="padding:14px 12px;font-size:13px;font-weight:600;color:#2A1A12">{{ c.orders }}</td>
+                <td style="padding:14px 12px;font-family:'Newsreader',serif;font-size:16px;color:#7A1F2B;font-weight:600">₹{{ c.spent }}</td>
+                <td style="padding:14px 20px;text-align:right"><span onClick="{{ c.open }}" style="font-size:13px;font-weight:700;color:#7A1F2B;cursor:pointer">View ›</span></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+      </sc-if>
+
+      <!-- ============ SETTINGS ============ -->
+      <sc-if value="{{ isSettings }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease;display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:920px">
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="font-weight:700;font-size:15px;color:#2A1A12;margin-bottom:18px"><i class="ph ph-storefront" style="color:#7A1F2B"></i> Store details</div>
+          <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Store name</span><input value="Annapoorna Food Services" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Support email</span><input value="hello@annapoorna.in" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <label style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:700;color:#5A3A22">WhatsApp / Phone</span><input value="+91 98480 00000" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="font-weight:700;font-size:15px;color:#2A1A12;margin-bottom:18px"><i class="ph ph-truck" style="color:#7A1F2B"></i> Shipping &amp; delivery</div>
+          <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Free delivery threshold (₹)</span><input value="999" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Flat shipping rate (₹)</span><input value="60" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0"><span style="font-size:13px;color:#5A3A22;font-weight:600">International shipping</span><span style="width:44px;height:25px;border-radius:999px;background:#2F5A3A;position:relative"><span style="position:absolute;top:3px;left:22px;width:19px;height:19px;border-radius:50%;background:#fff"></span></span></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0"><span style="font-size:13px;color:#5A3A22;font-weight:600">Cash on delivery</span><span style="width:44px;height:25px;border-radius:999px;background:#2F5A3A;position:relative"><span style="position:absolute;top:3px;left:22px;width:19px;height:19px;border-radius:50%;background:#fff"></span></span></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="font-weight:700;font-size:15px;color:#2A1A12;margin-bottom:18px"><i class="ph ph-credit-card" style="color:#7A1F2B"></i> Payments</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #F1E6CF;border-radius:10px;padding:12px 14px"><span style="font-size:14px;font-weight:600;color:#2A1A12">UPI (GPay, PhonePe)</span><span style="font-size:11px;font-weight:700;color:#2F5A3A;background:#EAF0E4;padding:3px 9px;border-radius:999px">Connected</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #F1E6CF;border-radius:10px;padding:12px 14px"><span style="font-size:14px;font-weight:600;color:#2A1A12">Razorpay</span><span style="font-size:11px;font-weight:700;color:#2F5A3A;background:#EAF0E4;padding:3px 9px;border-radius:999px">Connected</span></div>
+            <div style="display:flex;align-items:center;justify-content:space-between;border:1px solid #F1E6CF;border-radius:10px;padding:12px 14px"><span style="font-size:14px;font-weight:600;color:#2A1A12">Stripe (international)</span><span style="font-size:11px;font-weight:700;color:#9a8569;background:#efe6d4;padding:3px 9px;border-radius:999px">Connect</span></div>
+          </div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px">
+          <div style="font-weight:700;font-size:15px;color:#2A1A12;margin-bottom:18px"><i class="ph ph-files" style="color:#7A1F2B"></i> Policies &amp; tax</div>
+          <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22">GST rate (%)</span><input value="5" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <label style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px"><span style="font-size:12px;font-weight:700;color:#5A3A22">FSSAI license no.</span><input value="13624...001" style="font-family:inherit;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span style="font-size:12px;font-weight:600;color:#7A1F2B;border:1px solid #E3D6BC;border-radius:8px;padding:7px 12px;cursor:pointer">Shipping policy</span><span style="font-size:12px;font-weight:600;color:#7A1F2B;border:1px solid #E3D6BC;border-radius:8px;padding:7px 12px;cursor:pointer">Refund policy</span><span style="font-size:12px;font-weight:600;color:#7A1F2B;border:1px solid #E3D6BC;border-radius:8px;padding:7px 12px;cursor:pointer">Privacy</span></div>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ DISCOUNTS ============ -->
+      <sc-if value="{{ isDiscounts }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px"><div style="font-size:13px;color:#9a8569">Active &amp; scheduled coupon codes</div><span style="display:flex;align-items:center;gap:8px;background:#7A1F2B;color:#FAF4E8;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:18px"></i>Create coupon</span></div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8569;background:#FBF6EC"><th style="padding:14px 20px;font-weight:700">Code</th><th style="padding:14px 12px;font-weight:700">Type</th><th style="padding:14px 12px;font-weight:700">Value</th><th style="padding:14px 12px;font-weight:700">Min order</th><th style="padding:14px 12px;font-weight:700">Used</th><th style="padding:14px 12px;font-weight:700">Ends</th><th style="padding:14px 12px;font-weight:700">Active</th><th style="padding:14px 20px;font-weight:700;text-align:right"></th></tr></thead>
+            <tbody>
+              <sc-for list="{{ discountsView }}" as="d" hint-placeholder-count="4">
+                <tr style="border-top:1px solid #F1E6CF">
+                  <td style="padding:14px 20px"><span style="font-family:ui-monospace,monospace;font-size:13px;font-weight:700;color:#7A1F2B;background:#FBF1DE;border:1px dashed #d8b88a;border-radius:7px;padding:4px 10px">{{ d.code }}</span></td>
+                  <td style="padding:14px 12px"><span style="{{ d.typeStyle }}">{{ d.type }}</span></td>
+                  <td style="padding:14px 12px;font-family:'Newsreader',serif;font-size:16px;color:#2A1A12;font-weight:600">{{ d.value }}</td>
+                  <td style="padding:14px 12px;font-size:13px;color:#5A3A22">{{ d.min }}</td>
+                  <td style="padding:14px 12px;font-size:13px;color:#5A3A22">{{ d.uses }}</td>
+                  <td style="padding:14px 12px;font-size:13px;color:#9a8569">{{ d.ends }}</td>
+                  <td style="padding:14px 12px"><span onClick="{{ d.toggle }}" style="{{ d.track }}"><span style="{{ d.knob }}"></span></span></td>
+                  <td style="padding:14px 20px;text-align:right"><span style="width:34px;height:34px;border-radius:8px;border:1px solid #E3D6BC;display:inline-flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer;font-size:16px"><i class="ph ph-pencil-simple"></i></span></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ REVIEWS ============ -->
+      <sc-if value="{{ isReviews }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <div style="font-size:13px;color:#9a8569;margin-bottom:16px"><strong style="color:#C8902A">{{ pendingReviews }} pending</strong> · approve to publish on the storefront</div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ reviewsView }}" as="r" hint-placeholder-count="4">
+            <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:20px;display:flex;gap:16px">
+              <div style="width:46px;height:46px;border-radius:50%;background:#F1E6CF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-weight:700;font-family:'Newsreader',serif;font-size:19px;flex:0 0 46px">{{ r.initial }}</div>
+              <div style="flex:1">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font-weight:700;font-size:14px;color:#2A1A12">{{ r.name }}</span><span style="color:#E1A83A;font-size:14px">{{ r.stars }}</span><span style="font-size:12px;color:#9a8569">on {{ r.product }}</span><span style="margin-left:auto;font-size:12px;color:#b09c7e">{{ r.when }}</span></div>
+                <p style="font-size:14px;line-height:1.6;color:#5A3A22;margin-top:8px">“{{ r.text }}”</p>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+                  <span style="{{ r.statusStyle }}">{{ r.statusLabel }}</span>
+                  <div style="margin-left:auto;display:flex;gap:8px">
+                    <sc-if value="{{ r.isPending }}" hint-placeholder-val="{{ true }}"><span onClick="{{ r.approve }}" style="display:flex;align-items:center;gap:6px;background:#2F5A3A;color:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-check"></i>Approve</span></sc-if>
+                    <span onClick="{{ r.hide }}" style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E3D6BC;color:#C0463A;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-eye-slash"></i>Hide</span>
+                    <span style="display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-chat-circle"></i>Reply</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- ============ NON-VEG VENDORS ============ -->
+      <sc-if value="{{ isVendors }}" hint-placeholder-val="{{ false }}">
+      <sc-if value="{{ vendorListMode }}" hint-placeholder-val="{{ true }}">
+      <div style="animation:afade .3s ease">
+        <!-- veg / non-veg vendor toggle -->
+        <div style="display:flex;gap:8px;margin-bottom:18px">
+          <span onClick="{{ setVegVendors }}" style="{{ vegVtabStyle }}"><span style="width:13px;height:13px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:5px;height:5px;border-radius:50%;background:currentColor"></span></span>Veg kitchens</span>
+          <span onClick="{{ setNVVendors }}" style="{{ nvVtabStyle }}"><span style="width:13px;height:13px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:5px;height:5px;border-radius:50%;background:currentColor"></span></span>Non-Veg vendors</span>
+        </div>
+        <!-- marketplace explainer + totals -->
+        <div style="background:#2a1812;border-radius:16px;padding:22px 24px;margin-bottom:18px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px"><div style="display:flex;align-items:center;gap:8px;color:#E1A83A;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:6px"><i class="ph-fill ph-handshake"></i>SOURCING MODEL</div><div style="font-size:14px;color:#e8d3c4;line-height:1.6">{{ vendorIntro }}</div></div>
+          <div style="display:flex;gap:14px">
+            <div style="text-align:center;background:rgba(255,255,255,.06);border:1px solid #4a3226;border-radius:12px;padding:14px 18px"><div style="font-family:'Newsreader',serif;font-size:24px;color:#FAF4E8">₹{{ vendorTotals.sales }}</div><div style="font-size:11px;color:#9a8569;margin-top:3px">Vendor sales (mo)</div></div>
+            <div style="text-align:center;background:rgba(255,255,255,.06);border:1px solid #4a3226;border-radius:12px;padding:14px 18px"><div style="font-family:'Newsreader',serif;font-size:24px;color:#E1A83A">₹{{ vendorTotals.commission }}</div><div style="font-size:11px;color:#9a8569;margin-top:3px">Your commission</div></div>
+            <div style="text-align:center;background:rgba(255,255,255,.06);border:1px solid #4a3226;border-radius:12px;padding:14px 18px"><div style="font-family:'Newsreader',serif;font-size:24px;color:#9ec98a">₹{{ vendorTotals.payout }}</div><div style="font-size:11px;color:#9a8569;margin-top:3px">Vendor payouts</div></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div style="font-weight:700;font-size:16px;color:#2A1A12">{{ vendorTotals.count }} kitchens</div><span style="display:flex;align-items:center;gap:8px;background:#7A1F2B;color:#FAF4E8;border-radius:10px;padding:11px 18px;font-size:14px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:18px"></i>Add kitchen</span></div>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{ vendorsView }}" as="v" hint-placeholder-count="3">
+            <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px">
+              <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px">
+                <div style="width:46px;height:46px;border-radius:11px;background:#2a1812;display:flex;align-items:center;justify-content:center;color:#E1A83A;font-weight:700;font-family:'Newsreader',serif;font-size:20px;flex:0 0 46px">{{ v.initial }}</div>
+                <div style="flex:1"><div style="font-weight:700;font-size:16px;color:#2A1A12">{{ v.name }}</div><div style="font-size:12px;color:#9a8569;margin-top:2px">{{ v.cat }} · {{ v.products }} products</div></div>
+                <span style="{{ v.statusStyle }}">{{ v.statusText }}</span>
+                <span onClick="{{ v.toggle }}" style="{{ v.track }}"><span style="{{ v.knob }}"></span></span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:16px;border-top:1px solid #F1E6CF">
+                <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Payout account</div><div style="font-size:13px;color:#2A1A12;font-weight:600">{{ v.pay }}</div><div style="font-size:12px;color:#9a8569">{{ v.bank }}</div></div>
+                <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Notify email</div><div style="font-size:13px;color:#2A1A12;font-weight:600">{{ v.email }}</div></div>
+                <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Commission</div><div style="font-family:'Newsreader',serif;font-size:20px;color:#7A1F2B;font-weight:600">{{ v.commission }}%</div></div>
+                <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Payout due</div><div style="font-family:'Newsreader',serif;font-size:20px;color:#2F5A3A;font-weight:600">₹{{ v.payout }}</div></div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid #F1E6CF">
+                <span onClick="{{ v.toggleNotify }}" style="{{ v.notifyTrack }}"><span style="{{ v.notifyKnob }}"></span></span>
+                <span style="font-size:13px;color:#5A3A22;font-weight:600">Email order notifications to vendor</span>
+                <div style="margin-left:auto;display:flex;gap:8px">
+                  <span onClick="{{ v.open }}" style="font-size:13px;font-weight:700;color:#7A1F2B;border:1px solid #E3D6BC;border-radius:9px;padding:8px 14px;cursor:pointer">Manage products</span>
+                  <span style="font-size:13px;font-weight:700;color:#fff;background:#2F5A3A;border-radius:9px;padding:8px 14px;cursor:pointer">Pay out now</span>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      </sc-if>
+
+      <!-- VENDOR DETAIL (per-vendor console) -->
+      <sc-if value="{{ vendorDetailMode }}" hint-placeholder-val="{{ false }}">
+      <div style="animation:afade .3s ease">
+        <sc-if value="{{ showVendorBack }}" hint-placeholder-val="{{ true }}"><div onClick="{{ closeVendor }}" style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#7A1F2B;cursor:pointer;margin-bottom:16px"><i class="ph ph-arrow-left"></i>All vendors</div></sc-if>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:24px;margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:16px">
+            <div style="width:54px;height:54px;border-radius:13px;background:#2a1812;display:flex;align-items:center;justify-content:center;color:#E1A83A;font-weight:700;font-family:'Newsreader',serif;font-size:24px;flex:0 0 54px">{{ vendorDetail.initial }}</div>
+            <div style="flex:1"><div style="font-family:'Newsreader',serif;font-size:24px;color:#2A1A12">{{ vendorDetail.name }}</div><div style="font-size:13px;color:#9a8569;margin-top:2px">{{ vendorDetail.cat }}</div></div>
+            <span style="{{ vendorDetail.statusStyle }}">{{ vendorDetail.statusText }}</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px;padding-top:18px;border-top:1px solid #F1E6CF">
+            <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Listed items</div><div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12">{{ vendorDetail.productCount }}</div></div>
+            <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Sales (mo)</div><div style="font-family:'Newsreader',serif;font-size:22px;color:#7A1F2B">₹{{ vendorDetail.sales }}</div></div>
+            <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Commission</div><div style="font-family:'Newsreader',serif;font-size:22px;color:#7A1F2B">{{ vendorDetail.commission }}%</div></div>
+            <div><div style="font-size:11px;color:#9a8569;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px">Payout due</div><div style="font-family:'Newsreader',serif;font-size:22px;color:#2F5A3A">₹{{ vendorDetail.payout }}</div></div>
+          </div>
+        </div>
+        <!-- routing note -->
+        <div style="display:flex;align-items:center;gap:10px;background:#FBF3DF;border:1px solid #ecd9a6;border-radius:12px;padding:13px 16px;margin-bottom:18px"><i class="ph-fill ph-arrows-split" style="color:#C8902A;font-size:19px"></i><span style="font-size:13px;color:#5A3A22">Orders containing these items route <strong>payment</strong> &amp; <strong>email notifications</strong> to <strong>{{ vendorDetail.email }}</strong> automatically.</span></div>
+        <!-- their products -->
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="font-weight:700;font-size:16px;color:#2A1A12">Their items</div><span onClick="{{ vendorDetail.addItem }}" style="display:flex;align-items:center;gap:8px;background:#7A1F2B;color:#FAF4E8;border-radius:10px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-plus-circle" style="font-size:17px"></i>Add item</span></div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;overflow:hidden">
+          <table style="width:100%;border-collapse:collapse">
+            <thead><tr style="text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#9a8569;background:#FBF6EC"><th style="padding:14px 20px;font-weight:700">Item</th><th style="padding:14px 12px;font-weight:700">Category</th><th style="padding:14px 12px;font-weight:700">From</th><th style="padding:14px 12px;font-weight:700">Stock</th><th style="padding:14px 12px;font-weight:700">Live</th><th style="padding:14px 20px;font-weight:700;text-align:right">Actions</th></tr></thead>
+            <tbody>
+              <sc-for list="{{ vendorDetail.items }}" as="it" hint-placeholder-count="4">
+                <tr style="border-top:1px solid #F1E6CF">
+                  <td style="padding:14px 20px"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:9px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 6px,#E7D6B6 6px,#E7D6B6 12px);position:relative;flex:0 0 40px"><span style="position:absolute;top:4px;left:4px;width:12px;height:12px;border:1.5px solid #C0463A;border-radius:2px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:5px;height:5px;border-radius:50%;background:#C0463A"></span></span></div><div style="font-weight:700;font-size:14px;color:#2A1A12">{{ it.name }}</div></div></td>
+                  <td style="padding:14px 12px;font-size:13px;color:#5A3A22">{{ it.cat }}</td>
+                  <td style="padding:14px 12px;font-family:'Newsreader',serif;font-size:16px;color:#7A1F2B;font-weight:600">₹{{ it.priceFrom }}</td>
+                  <td style="padding:14px 12px"><span style="{{ it.stockStyle }}">{{ it.stock }}</span></td>
+                  <td style="padding:14px 12px"><span onClick="{{ it.toggle }}" style="{{ it.trackStyle }}"><span style="{{ it.knobStyle }}"></span></span></td>
+                  <td style="padding:14px 20px"><div style="display:flex;gap:6px;justify-content:flex-end"><span onClick="{{ it.edit }}" style="width:34px;height:34px;border-radius:8px;border:1px solid #E3D6BC;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer;font-size:16px"><i class="ph ph-pencil-simple"></i></span><span onClick="{{ it.del }}" style="width:34px;height:34px;border-radius:8px;border:1px solid #E3D6BC;display:flex;align-items:center;justify-content:center;color:#C0463A;cursor:pointer;font-size:16px"><i class="ph ph-trash"></i></span></div></td>
+                </tr>
+              </sc-for>
+            </tbody>
+          </table>
+        </div>
+        <!-- vendor account -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px">
+            <div style="font-weight:700;font-size:14px;color:#2A1A12;margin-bottom:14px"><i class="ph ph-bank" style="color:#7A1F2B"></i> Payout account</div>
+            <label style="display:block;margin-bottom:12px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">UPI / Account</span><input value="{{ vendorDetail.pay }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+            <label style="display:block"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Bank</span><input value="{{ vendorDetail.bank }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+          </div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:22px">
+            <div style="font-weight:700;font-size:14px;color:#2A1A12;margin-bottom:14px"><i class="ph ph-envelope-simple" style="color:#7A1F2B"></i> Notifications</div>
+            <label style="display:block;margin-bottom:12px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:6px">Order email</span><input value="{{ vendorDetail.email }}" style="font-family:inherit;width:100%;font-size:14px;padding:11px 13px;border:1.5px solid #E3D6BC;border-radius:9px;background:#FAF4E8" /></label>
+            <div style="display:flex;align-items:center;gap:10px"><span style="font-size:13px;color:#5A3A22;font-weight:600">New-order email + SMS</span><span style="margin-left:auto;width:44px;height:25px;border-radius:999px;background:#2F5A3A;position:relative"><span style="position:absolute;top:3px;left:22px;width:19px;height:19px;border-radius:50%;background:#fff"></span></span></div>
+          </div>
+        </div>
+      </div>
+      </sc-if>
+      </sc-if>
+
+    </div>
+  </div>
+
+  <!-- ============ ORDER / CUSTOMER DETAIL ============ -->
+  <div onClick="{{ closeDetail }}" style="{{ detailScrim }}"></div>
+  <aside style="{{ detailStyle }}">
+    <div style="padding:20px 24px;border-bottom:1px solid #E6DAC2;display:flex;align-items:center;justify-content:space-between;background:#fff">
+      <div style="display:flex;align-items:center;gap:12px"><div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12">{{ detailTitle }}</div><sc-if value="{{ detailIsOrder }}" hint-placeholder-val="{{ true }}"><span style="{{ detailPill }}">{{ detailData.status }}</span></sc-if></div>
+      <span onClick="{{ closeDetail }}" style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5A3A22;font-size:19px" style-hover="background:#F1E6CF"><i class="ph ph-x"></i></span>
+    </div>
+    <div class="ascroll" style="flex:1;overflow-y:auto;padding:24px">
+      <!-- ORDER TRACKING -->
+      <sc-if value="{{ detailIsOrder }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px"><span style="{{ od.typeStyle }}">{{ od.typeLabel }}</span><span style="{{ od.pill }}">{{ od.status }}</span><span style="margin-left:auto;font-size:12px;color:#9a8569">{{ od.eta }}</span></div>
+        <!-- ISSUE BANNER -->
+        <sc-if value="{{ od.hasIssue }}" hint-placeholder-val="{{ false }}">
+        <div style="border-radius:14px;padding:16px;margin-bottom:18px;background:#FBECEA;border:1px solid #f0cfc9">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><i class="ph-fill ph-warning-circle" style="color:#C0463A;font-size:18px"></i><span style="font-size:13px;font-weight:800;color:#C0463A">{{ od.issue.type }}</span><span style="margin-left:auto;font-size:11px;color:#b07a72">Raised {{ od.issue.raised }}</span></div>
+          <div style="font-size:13px;color:#7a3b34;line-height:1.5;margin-bottom:12px">{{ od.issue.note }}</div>
+          <div style="display:flex;gap:8px">
+            <span onClick="{{ od.resolve }}" style="display:flex;align-items:center;gap:6px;background:#2F5A3A;color:#fff;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-check"></i>Mark resolved</span>
+            <span style="background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer">Refund</span>
+            <span style="background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:9px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer">Replace</span>
+          </div>
+        </div>
+        </sc-if>
+        <!-- TRACKING TIMELINE -->
+        <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase">Live tracking</div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:20px 20px 8px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #F1E6CF"><div><div style="font-size:12px;color:#9a8569">Courier</div><div style="font-size:14px;font-weight:700;color:#2A1A12">{{ od.courier }}</div></div><div style="text-align:right"><div style="font-size:12px;color:#9a8569">AWB / Tracking</div><div style="font-size:14px;font-weight:700;color:#7A1F2B;font-family:ui-monospace,monospace">{{ od.awb }}</div></div></div>
+          <sc-for list="{{ od.timeline }}" as="t" hint-placeholder-count="6">
+            <div style="position:relative;display:flex;gap:14px;padding-bottom:18px">
+              <span style="{{ t.lineStyle }}"></span>
+              <span style="{{ t.dot }}">{{ t.mark }}</span>
+              <div style="padding-top:3px"><div style="{{ t.labelStyle }}">{{ t.label }}</div><div style="{{ t.timeStyle }}">{{ t.time }}</div></div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ od.canAdvance }}" hint-placeholder-val="{{ true }}">
+        <div style="display:flex;gap:10px;margin-bottom:18px"><span onClick="{{ od.advance }}" style="flex:1;text-align:center;background:#7A1F2B;color:#fff;border-radius:10px;padding:12px;font-size:13px;font-weight:700;cursor:pointer">Advance status →</span><span style="flex:0 0 auto;background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:10px;padding:12px 16px;font-size:13px;font-weight:700;cursor:pointer">Print label</span></div>
+        </sc-if>
+        <!-- VENDOR COORDINATION (non-veg) -->
+        <sc-if value="{{ od.isNV }}" hint-placeholder-val="{{ false }}">
+        <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase">Vendor coordination</div>
+        <div style="background:#2a1812;border-radius:14px;padding:18px;margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><div style="width:40px;height:40px;border-radius:10px;background:rgba(225,168,58,.16);display:flex;align-items:center;justify-content:center;color:#E1A83A;font-size:20px;flex:0 0 40px"><i class="ph-fill ph-storefront"></i></div><div style="flex:1"><div style="font-size:14px;font-weight:700;color:#FAF4E8">{{ od.vendor }}</div><div style="font-size:12px;color:#9a8569">Fulfilling this order</div></div></div>
+          <div style="display:flex;gap:8px">
+            <span style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:#2F5A3A;color:#fff;border-radius:9px;padding:10px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph-fill ph-whatsapp-logo"></i>WhatsApp</span>
+            <span style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.1);color:#FAF4E8;border:1px solid #4a3226;border-radius:9px;padding:10px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-phone"></i>Call</span>
+            <span style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(255,255,255,.1);color:#FAF4E8;border:1px solid #4a3226;border-radius:9px;padding:10px;font-size:13px;font-weight:700;cursor:pointer"><i class="ph ph-envelope-simple"></i>Email</span>
+          </div>
+          <div style="font-size:12px;color:#c9a98f;margin-top:12px;line-height:1.5"><i class="ph ph-phone" style="color:#E1A83A"></i> {{ od.vendorPhone }} · <i class="ph ph-envelope-simple" style="color:#E1A83A"></i> {{ od.vendorEmail }}</div>
+        </div>
+        </sc-if>
+        <!-- ITEMS -->
+        <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:12px;letter-spacing:.04em;text-transform:uppercase">Items</div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:8px 18px;margin-bottom:14px">
+          <sc-for list="{{ od.lines }}" as="l" hint-placeholder-count="2"><div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #F1E6CF"><div style="font-size:14px;color:#2A1A12">{{ l.n }} <span style="color:#9a8569">×{{ l.q }}</span></div><div style="font-size:14px;font-weight:700;color:#2A1A12">₹{{ l.lineTotal }}</div></div></sc-for>
+        </div>
+        <!-- CUSTOMER + TOTAL -->
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:18px;margin-bottom:14px">
+          <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:10px">Ship to</div>
+          <div style="font-size:14px;font-weight:700;color:#2A1A12">{{ od.name }}</div>
+          <div style="font-size:13px;color:#9a8569;margin-top:2px">{{ od.addr }}, {{ od.city }}</div>
+          <div style="font-size:13px;color:#9a8569;margin-top:4px"><i class="ph ph-phone"></i> {{ od.phone }}</div>
+          <div style="display:flex;gap:8px;margin-top:14px"><span style="flex:1;text-align:center;background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:9px;padding:10px;font-size:13px;font-weight:700;cursor:pointer">Call customer</span><span style="flex:1;text-align:center;background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:9px;padding:10px;font-size:13px;font-weight:700;cursor:pointer">Email customer</span></div>
+        </div>
+        <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:18px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-size:13px;color:#5A3A22">Order total</span><span style="font-family:'Newsreader',serif;font-size:26px;color:#7A1F2B;font-weight:600">₹{{ od.total }}</span></div>
+        </div>
+      </sc-if>
+      <!-- CUSTOMER -->
+      <sc-if value="{{ detailIsCustomer }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:10px 0 22px">
+          <div style="width:72px;height:72px;border-radius:50%;background:#F1E6CF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-weight:700;font-family:'Newsreader',serif;font-size:30px">{{ detailData.initial }}</div>
+          <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;margin-top:12px">{{ detailData.name }}</div>
+          <div style="font-size:13px;color:#9a8569;margin-top:2px">{{ detailData.email }} · {{ detailData.city }}</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:18px;text-align:center"><div style="font-family:'Newsreader',serif;font-size:28px;color:#7A1F2B">{{ detailData.orders }}</div><div style="font-size:12px;color:#9a8569;margin-top:4px">Total orders</div></div>
+          <div style="background:#fff;border:1px solid #E6DAC2;border-radius:14px;padding:18px;text-align:center"><div style="font-family:'Newsreader',serif;font-size:28px;color:#7A1F2B">₹{{ detailData.spent }}</div><div style="font-size:12px;color:#9a8569;margin-top:4px">Lifetime spend</div></div>
+        </div>
+        <div style="display:flex;gap:10px"><span style="flex:1;text-align:center;background:#7A1F2B;color:#fff;border-radius:10px;padding:12px;font-size:13px;font-weight:700;cursor:pointer">Email customer</span><span style="flex:1;text-align:center;background:#fff;border:1px solid #E3D6BC;color:#7A1F2B;border-radius:10px;padding:12px;font-size:13px;font-weight:700;cursor:pointer">Order history</span></div>
+      </sc-if>
+    </div>
+  </aside>
+
+  <!-- ============ PRODUCT EDIT PANEL ============ -->
+  <div onClick="{{ closeModal }}" style="{{ modalScrim }}"></div>
+  <aside style="{{ modalStyle }}">
+    <div style="padding:20px 24px;border-bottom:1px solid #E6DAC2;display:flex;align-items:center;justify-content:space-between;background:#fff">
+      <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12">{{ modalTitle }}</div>
+      <span onClick="{{ closeModal }}" style="width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5A3A22;font-size:19px" style-hover="background:#F1E6CF"><i class="ph ph-x"></i></span>
+    </div>
+    <div class="ascroll" style="flex:1;overflow-y:auto;padding:24px">
+      <!-- image -->
+      <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:8px">Product image</div>
+      <div style="border:1.5px dashed #d3c2a2;border-radius:12px;padding:24px;text-align:center;background:#FBF6EC;margin-bottom:20px;cursor:pointer"><i class="ph ph-image-square" style="font-size:30px;color:#c9a86a"></i><div style="font-size:13px;font-weight:600;color:#7A1F2B;margin-top:8px">Drag a photo or click to upload</div><div style="font-size:11px;color:#9a8569;margin-top:3px">JPG / PNG · square, 1000×1000 recommended</div></div>
+      <!-- name -->
+      <label style="display:block;margin-bottom:16px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:7px">Product name</span><input value="{{ form.name }}" onChange="{{ setName }}" placeholder="e.g. Mango Avakaya" style="font-family:inherit;width:100%;font-size:15px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff" /></label>
+      <!-- category + label -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
+        <label><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:7px">Category</span><select value="{{ form.cat }}" onChange="{{ setCat }}" style="font-family:inherit;width:100%;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff;cursor:pointer"><option>Pickles</option><option>Sweets</option><option>Karam</option><option>Podulu</option><option>Vadiyalu</option><option>Gift Boxes</option></select></label>
+        <label><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:7px">Badge</span><select value="{{ form.badge }}" onChange="{{ setBadge }}" style="font-family:inherit;width:100%;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff;cursor:pointer"><option>None</option><option>Bestseller</option><option>New</option></select></label>
+      </div>
+      <!-- short desc -->
+      <label style="display:block;margin-bottom:16px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:7px">Short description</span><input value="{{ form.sub }}" onChange="{{ setSub }}" placeholder="e.g. Andhra cut-mango pickle" style="font-family:inherit;width:100%;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff" /></label>
+      <!-- veg locked -->
+      <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:8px">Food type</div>
+      <div style="display:flex;gap:10px;margin-bottom:18px">
+        <span onClick="{{ setFoodVeg }}" style="{{ vegRadioStyle }}"><span style="width:16px;height:16px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span></span>Veg</span>
+        <span onClick="{{ setFoodNonVeg }}" style="{{ nonvegRadioStyle }}"><span style="width:16px;height:16px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span></span>Non-Veg</span>
+      </div>
+      <!-- weight variants & pricing -->
+      <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:8px">Weight variants &amp; pricing</div>
+      <div style="border:1px solid #E6DAC2;border-radius:12px;overflow:hidden;margin-bottom:18px">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #F1E6CF;background:#FBF6EC"><span style="width:64px;font-size:13px;font-weight:700;color:#5A3A22">250g</span><div style="flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E3D6BC;border-radius:9px;padding:0 12px"><span style="color:#9a8569">₹</span><input value="{{ form.p0 }}" onChange="{{ setP0 }}" placeholder="180" style="font-family:inherit;width:100%;font-size:14px;padding:10px 4px;border:none;background:transparent;outline:none" /></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #F1E6CF"><span style="width:64px;font-size:13px;font-weight:700;color:#5A3A22">500g</span><div style="flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E3D6BC;border-radius:9px;padding:0 12px"><span style="color:#9a8569">₹</span><input value="{{ form.p1 }}" onChange="{{ setP1 }}" placeholder="320" style="font-family:inherit;width:100%;font-size:14px;padding:10px 4px;border:none;background:transparent;outline:none" /></div></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 14px"><span style="width:64px;font-size:13px;font-weight:700;color:#5A3A22">1kg</span><div style="flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #E3D6BC;border-radius:9px;padding:0 12px"><span style="color:#9a8569">₹</span><input value="{{ form.p2 }}" onChange="{{ setP2 }}" placeholder="580" style="font-family:inherit;width:100%;font-size:14px;padding:10px 4px;border:none;background:transparent;outline:none" /></div></div>
+      </div>
+      <!-- stock -->
+      <label style="display:block;margin-bottom:18px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:7px">Stock quantity</span><input value="{{ form.stock }}" onChange="{{ setStock }}" placeholder="e.g. 40" style="font-family:inherit;width:100%;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff" /></label>
+      <!-- supplier (internal only) -->
+      <label style="display:block;margin-bottom:18px"><span style="font-size:12px;font-weight:700;color:#5A3A22;display:block;margin-bottom:7px">Supplier / sourcing <span style="font-weight:500;color:#9a8569">· internal only, not shown on store</span></span><select value="{{ form.supplier }}" onChange="{{ setSupplier }}" style="font-family:inherit;width:100%;font-size:14px;padding:12px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff;cursor:pointer"><option>In-house kitchen</option><option>Amma Unit-2 (Vijayawada)</option><option>Partner: Sri Foods</option><option>Partner: Godavari Pickles</option></select></label>
+      <!-- labels -->
+      <div style="font-size:12px;font-weight:700;color:#5A3A22;margin-bottom:8px">Taste labels</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px"><sc-for list="{{ labelOptions }}" as="l" hint-placeholder-count="6"><span onClick="{{ l.toggle }}" style="{{ l.style }}">{{ l.name }}</span></sc-for></div>
+      <!-- toggles -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:#fff;border:1px solid #E6DAC2;border-radius:11px;margin-bottom:10px"><div><div style="font-size:14px;font-weight:700;color:#2A1A12">Featured on homepage</div><div style="font-size:12px;color:#9a8569">Show in bestsellers row</div></div><span onClick="{{ toggleFormFeat }}" style="{{ formFeatTrack }}"><span style="{{ formFeatKnob }}"></span></span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:#fff;border:1px solid #E6DAC2;border-radius:11px"><div><div style="font-size:14px;font-weight:700;color:#2A1A12">Publish (live on store)</div><div style="font-size:12px;color:#9a8569">Visible to customers</div></div><span onClick="{{ toggleFormStatus }}" style="{{ formStatusTrack }}"><span style="{{ formStatusKnob }}"></span></span></div>
+    </div>
+    <div style="padding:18px 24px;border-top:1px solid #E6DAC2;background:#fff;display:flex;gap:12px">
+      <button onClick="{{ closeModal }}" style="font-family:inherit;flex:0 0 auto;background:transparent;border:1.5px solid #E3D6BC;color:#7A1F2B;font-weight:700;font-size:14px;padding:13px 22px;border-radius:11px;cursor:pointer">Cancel</button>
+      <button onClick="{{ saveProduct }}" style="font-family:inherit;flex:1;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><i class="ph ph-check" style="font-size:17px"></i>Save product</button>
+    </div>
+  </aside>
+
+  <!-- ============ TOAST ============ -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ toastStyle }}"><i class="ph-fill ph-check-circle" style="font-size:19px;color:#9ec98a"></i><span>{{ toast }}</span></div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { screen:'dashboard', modal:null, editId:null, form:this.blank(), products:this.seedProducts(), banners:this.seedBanners(), festivals:this.seedFestivals(), addons:this.seedAddons(), discounts:this.seedDiscounts(), reviews:this.seedReviews(), vendors:this.seedVendors(), orders:this.seedOrders(), orderTab:'All', vendorType:'veg', vendorView:null, role:'owner', actAs:null, roleMenu:false, toast:null, showPromoForm:false, showTicketForm:false, detail:null };
+  seedOrders(){
+    return [
+      {id:'#AP-2041', name:'Padma R.', city:'London, UK', phone:'+44 7700 900221', addr:'12 Harrow Rd, London NW10', items:3, date:'28 Jun, 10:24', total:1240, status:'Delivered', type:'veg', courier:'BlueDart', awb:'BD77421882', eta:'Delivered 28 Jun',
+        lines:[{n:'Mango Avakaya · 1kg', q:1, p:580},{n:'Boondi Laddu · 500g', q:1, p:420},{n:'Karam Podi · 250g', q:2, p:120}],
+        timeline:[['Order placed','24 Jun, 09:02',1],['Confirmed & paid','24 Jun, 09:03',1],['Packed','25 Jun, 11:20',1],['Shipped','25 Jun, 18:40',1],['Out for delivery','28 Jun, 08:10',1],['Delivered','28 Jun, 10:24',1]], issue:null},
+      {id:'#AP-2042', name:'Kiran V.', city:'Dubai, UAE', phone:'+971 50 123 4567', addr:'Al Barsha, Dubai', items:2, date:'28 Jun, 08:15', total:1080, status:'Shipped', type:'nonveg', vendor:'Coastal Andhra Kitchen', vendorPhone:'+91 98490 11223', vendorEmail:'orders@coastalandhra.in', courier:'Delhivery', awb:'DL5520771', eta:'Est. 1 Jul',
+        lines:[{n:'Chicken Avakaya · 1kg', q:1, p:920},{n:'Royyala Pickle · 250g', q:1, p:320}],
+        timeline:[['Order placed','27 Jun, 19:40',1],['Confirmed & paid','27 Jun, 19:41',1],['Sent to vendor','27 Jun, 19:41',1],['Packed by vendor','28 Jun, 07:30',1],['Shipped','28 Jun, 08:15',1],['Out for delivery','—',0],['Delivered','—',0]],
+        issue:{type:'Delivery delayed', note:'Customer says tracking hasn’t updated in 2 days.', open:true, raised:'29 Jun, 11:02'}},
+      {id:'#AP-2040', name:'Sandeep K.', city:'Bengaluru', phone:'+91 98860 55012', addr:'HSR Layout, Bengaluru', items:1, date:'28 Jun, 09:11', total:699, status:'Packing', type:'veg', courier:'—', awb:'pending', eta:'Ships 30 Jun',
+        lines:[{n:'Sankranti Festival Box', q:1, p:699}],
+        timeline:[['Order placed','28 Jun, 09:11',1],['Confirmed & paid','28 Jun, 09:12',1],['Packed','—',0],['Shipped','—',0],['Out for delivery','—',0],['Delivered','—',0]], issue:null},
+      {id:'#AP-2039', name:'Anitha M.', city:'New Jersey, USA', phone:'+1 201 555 0143', addr:'Edison, NJ', items:2, date:'28 Jun, 08:47', total:860, status:'Shipped', type:'nonveg', vendor:'Rayalaseema Spice Co.', vendorPhone:'+91 90000 77881', vendorEmail:'hello@rayalaseemaspice.in', courier:'FedEx Intl', awb:'FX99210034', eta:'Est. 3 Jul',
+        lines:[{n:'Natukodi Pickle · 500g', q:1, p:580},{n:'Egg Pickle · 250g', q:1, p:160}],
+        timeline:[['Order placed','26 Jun, 14:20',1],['Confirmed & paid','26 Jun, 14:21',1],['Sent to vendor','26 Jun, 14:21',1],['Packed by vendor','27 Jun, 10:05',1],['Shipped','27 Jun, 16:02',1],['Out for delivery','—',0],['Delivered','—',0]],
+        issue:{type:'Wrong item concern', note:'Customer asked to confirm boneless vs bone-in with vendor.', open:true, raised:'28 Jun, 20:11'}},
+      {id:'#AP-2038', name:'Ravi T.', city:'Hyderabad', phone:'+91 98480 33027', addr:'Kukatpally, Hyderabad', items:1, date:'27 Jun, 19:30', total:300, status:'Pending', type:'veg', courier:'—', awb:'—', eta:'Awaiting payment',
+        lines:[{n:'Tomato Pachadi · 500g', q:1, p:270}],
+        timeline:[['Order placed','27 Jun, 19:30',1],['Confirmed & paid','—',0],['Packed','—',0],['Shipped','—',0],['Out for delivery','—',0],['Delivered','—',0]], issue:null},
+      {id:'#AP-2037', name:'Meena S.', city:'Toronto, CA', phone:'+1 416 555 0199', addr:'Scarborough, Toronto', items:4, date:'27 Jun, 16:02', total:800, status:'Delivered', type:'veg', courier:'BlueDart', awb:'BD77410022', eta:'Delivered 27 Jun',
+        lines:[{n:'Gongura Pachadi · 500g', q:2, p:300},{n:'Mysore Pak · 250g', q:1, p:240}],
+        timeline:[['Order placed','22 Jun, 08:00',1],['Confirmed & paid','22 Jun, 08:01',1],['Packed','23 Jun, 09:30',1],['Shipped','23 Jun, 17:10',1],['Out for delivery','27 Jun, 09:20',1],['Delivered','27 Jun, 16:02',1]], issue:null}
+    ];
+  }
+  seedVendors(){
+    return [
+      {id:1, name:'Coastal Andhra Kitchen', cat:'Chicken · Mutton · Seafood', email:'orders@coastalandhra.in', notify:true, pay:'UPI · coastalandhra@okhdfc', bank:'HDFC ••4421', commission:18, sales:'48,200', payout:'39,524', status:true, type:'nonveg', items:[
+        {id:101, name:'Chicken Avakaya', cat:'Chicken', prices:[260,490,920], stock:34, status:true},
+        {id:102, name:'Mutton Pickle', cat:'Mutton', prices:[340,650,1240], stock:12, status:true},
+        {id:103, name:'Royyala (Prawn) Pickle', cat:'Seafood', prices:[320,600,1150], stock:8, status:true},
+        {id:104, name:'Gongura Mutton', cat:'Mutton', prices:[360,690,1320], stock:5, status:true}
+      ]},
+      {id:2, name:'Rayalaseema Spice Co.', cat:'Chicken · Egg', email:'hello@rayalaseemaspice.in', notify:true, pay:'UPI · rayalaseema@okaxis', bank:'Axis ••8830', commission:20, sales:'21,650', payout:'17,320', status:true, type:'nonveg', items:[
+        {id:201, name:'Natukodi Pickle', cat:'Chicken', prices:[300,580,1100], stock:18, status:true},
+        {id:202, name:'Boneless Chicken Pickle', cat:'Chicken', prices:[290,540,1020], stock:22, status:true},
+        {id:203, name:'Egg Pickle', cat:'Egg', prices:[160,300,560], stock:0, status:false}
+      ]},
+      {id:3, name:'Bay Seafoods (Kakinada)', cat:'Seafood', email:'sales@bayseafoods.in', notify:false, pay:'Bank transfer', bank:'SBI ••1207', commission:22, sales:'12,900', payout:'10,062', status:false, type:'nonveg', items:[
+        {id:301, name:'Chepa (Fish) Pickle', cat:'Seafood', prices:[300,560,1080], stock:6, status:true},
+        {id:302, name:'Prawn Karam Podi', cat:'Seafood', prices:[180,330,610], stock:14, status:true}
+      ]},
+      {id:11, name:'Annapoorna Home Kitchen', cat:'Pickles · own unit', email:'kitchen@annapoorna.in', notify:true, pay:'In-house (own)', bank:'HDFC ••0001', commission:0, sales:'82,400', payout:'82,400', status:true, type:'veg', items:[
+        {id:1101, name:'Mango Avakaya', cat:'Pickles', prices:[180,320,580], stock:42, status:true},
+        {id:1102, name:'Gongura Pachadi', cat:'Pickles', prices:[170,300,540], stock:6, status:true},
+        {id:1103, name:'Tomato Pachadi', cat:'Pickles', prices:[150,270,490], stock:20, status:true},
+        {id:1104, name:'Red Chilli Karam', cat:'Pickles', prices:[160,290,520], stock:15, status:true}
+      ]},
+      {id:12, name:'Amma Unit-2 (Vijayawada)', cat:'Sweets', email:'amma2@annapoorna.in', notify:true, pay:'UPI · amma2@okicici', bank:'ICICI ••5560', commission:10, sales:'41,300', payout:'37,170', status:true, type:'veg', items:[
+        {id:1201, name:'Boondi Laddu', cat:'Sweets', prices:[220,420,800], stock:30, status:true},
+        {id:1202, name:'Sunnundalu', cat:'Sweets', prices:[260,500,950], stock:4, status:true},
+        {id:1203, name:'Mysore Pak', cat:'Sweets', prices:[240,460,880], stock:12, status:true}
+      ]},
+      {id:13, name:'Sri Foods', cat:'Podulu · Karam', email:'orders@srifoods.in', notify:false, pay:'UPI · srifoods@okhdfc', bank:'HDFC ••7782', commission:14, sales:'19,800', payout:'17,028', status:true, type:'veg', items:[
+        {id:1301, name:'Karam Podi', cat:'Podulu', prices:[120,210,380], stock:55, status:true},
+        {id:1302, name:'Kandi Podi', cat:'Podulu', prices:[130,230,420], stock:40, status:true},
+        {id:1303, name:'Chekkalu', cat:'Karam', prices:[150,280,520], stock:18, status:true}
+      ]}
+    ];
+  }
+  blank(){ return {name:'', cat:'Pickles', sub:'', p0:'', p1:'', p2:'', stock:'', badge:'None', status:true, featured:false, desc:'', labels:{}, supplier:'In-house kitchen', veg:true}; }
+  toggleLabel(n){ this.setState(s=>({form:{...s.form, labels:{...s.form.labels, [n]:!s.form.labels[n]}}})); }
+
+  seedProducts(){
+    return [
+      {id:1, name:'Mango Avakaya', cat:'Pickles', sub:'Andhra cut-mango pickle', prices:[180,320,580], stock:42, badge:'Bestseller', status:true, supplier:'In-house kitchen'},
+      {id:2, name:'Gongura Pachadi', cat:'Pickles', sub:'Sorrel-leaf pickle', prices:[170,300,540], stock:6, badge:'Bestseller', status:true, supplier:'In-house kitchen'},
+      {id:3, name:'Boondi Laddu', cat:'Sweets', sub:'Ghee-roasted laddu', prices:[220,420,800], stock:30, badge:'None', status:true, supplier:'Amma Unit-2 (Vijayawada)'},
+      {id:4, name:'Sunnundalu', cat:'Sweets', sub:'Urad-dal & ghee laddu', prices:[260,500,950], stock:4, badge:'New', status:true, supplier:'Amma Unit-2 (Vijayawada)'},
+      {id:5, name:'Karam Podi', cat:'Podulu', sub:'Idli-dosa spice powder', prices:[120,210,380], stock:55, badge:'None', status:true, supplier:'Partner: Sri Foods'},
+      {id:6, name:'Chekkalu', cat:'Karam', sub:'Crispy rice crackers', prices:[150,280,520], stock:18, badge:'New', status:true, supplier:'Partner: Sri Foods'},
+      {id:7, name:'Ariselu', cat:'Sweets', sub:'Jaggery-rice festive sweet', prices:[280,540,1020], stock:5, badge:'None', status:false, supplier:'Partner: Godavari Pickles'},
+      {id:8, name:'Minapa Vadiyalu', cat:'Vadiyalu', sub:'Sun-dried urad fryums', prices:[110,200,360], stock:24, badge:'None', status:true, supplier:'Partner: Godavari Pickles'}
+    ];
+  }
+  seedBanners(){
+    return [
+      {id:1, title:'The taste of home, hand-packed for the harvest', tag:'Sankranti Special · Jan 14', cta:'Shop Sankranti box', status:true},
+      {id:2, title:'Ten days of sun. A lifetime of memory.', tag:'The Avakaya Collection', cta:'Shop pickles', status:true},
+      {id:3, title:'Send a little Andhra anywhere.', tag:'Gift Boxes & Combos', cta:'Build a hamper', status:true},
+      {id:4, title:'Ugadi Pachadi & festive thalis', tag:'Ugadi · coming soon', cta:'Notify me', status:false}
+    ];
+  }
+  seedFestivals(){
+    return [
+      {id:1, name:'Sankranti / Pongal', date:'Jan 14, 2027', color:'#E1A83A', enabled:true},
+      {id:2, name:'Ugadi (Telugu New Year)', date:'Mar 30, 2027', color:'#2F5A3A', enabled:false},
+      {id:3, name:'Diwali Sweets & Gifting', date:'Nov 8, 2026', color:'#7A1F2B', enabled:false},
+      {id:4, name:'Varalakshmi Vratam', date:'Aug 14, 2026', color:'#C0463A', enabled:false}
+    ];
+  }
+  seedAddons(){
+    return [
+      {id:1, name:'Festive gift wrap', price:49, enabled:true, icon:'ph ph-gift'},
+      {id:2, name:'Handwritten greeting card', price:29, enabled:true, icon:'ph ph-note-pencil'},
+      {id:3, name:'Premium wooden hamper box', price:199, enabled:true, icon:'ph ph-package'},
+      {id:4, name:'Express festival delivery', price:120, enabled:false, icon:'ph ph-truck'},
+      {id:5, name:'No onion / no garlic prep', price:0, enabled:true, icon:'ph ph-leaf'}
+    ];
+  }
+  seedDiscounts(){
+    return [
+      {id:1, code:'SANKRANTI20', type:'% off', value:'20%', min:'₹499', uses:'214 / 500', status:true, ends:'Jan 16'},
+      {id:2, code:'FIRST10', type:'% off', value:'10%', min:'—', uses:'1,024 / ∞', status:true, ends:'Always'},
+      {id:3, code:'FREESHIP', type:'Free ship', value:'₹60', min:'₹699', uses:'332 / 1000', status:true, ends:'Jul 31'},
+      {id:4, code:'DIWALI100', type:'Flat ₹', value:'₹100', min:'₹999', uses:'0 / 800', status:false, ends:'Nov 10'}
+    ];
+  }
+  seedReviews(){
+    return [
+      {id:1, name:'Padma R.', product:'Mango Avakaya', rating:5, text:'Tastes exactly like my grandmother\u2019s avakaya. Shipped to London in 5 days!', when:'2 days ago', status:'pending'},
+      {id:2, name:'Sandeep K.', product:'Sankranti Festival Box', rating:5, text:'Fresher than what my parents buy locally in Hyderabad. Will reorder.', when:'3 days ago', status:'pending'},
+      {id:3, name:'Anitha M.', product:'Sunnundalu', rating:4, text:'Lovely and authentic, just wished the box was a little bigger.', when:'5 days ago', status:'approved'},
+      {id:4, name:'Ravi T.', product:'Gongura Pachadi', rating:5, text:'Perfect spice level. The oil and tang are spot on.', when:'1 week ago', status:'approved'}
+    ];
+  }
+
+  go(screen){ this.setState({screen, modal:null, vendorView:null}); }
+  openNew(){ this.setState({modal:'new', editId:null, form:this.blank()}); }
+  openEdit(p){ this.setState({modal:'edit', editId:p.id, form:{name:p.name, cat:p.cat, sub:p.sub, p0:p.prices[0], p1:p.prices[1], p2:p.prices[2], stock:p.stock, badge:p.badge, status:p.status, supplier:p.supplier||'In-house kitchen', veg:p.veg!==false, desc:''}}); }
+  closeModal(){ this.setState({modal:null, modalVendor:null}); }
+  updateForm(k,v){ this.setState(s=>({form:{...s.form,[k]:v}})); }
+  saveProduct(){ if(this.state.modalVendor){ return this.saveVendorItem(); } const f=this.state.form; const prices=[+f.p0||0,+f.p1||0,+f.p2||0]; let products=this.state.products.map(p=>({...p}));
+    if(this.state.modal==='edit'){ products=products.map(p=>p.id===this.state.editId?{...p, name:f.name, cat:f.cat, sub:f.sub, prices, stock:+f.stock||0, badge:f.badge, status:f.status, supplier:f.supplier, veg:f.veg}:p); }
+    else { const id=Math.max(0,...products.map(p=>p.id))+1; products.push({id, name:f.name||'Untitled', cat:f.cat, sub:f.sub, prices, stock:+f.stock||0, badge:f.badge, status:f.status, supplier:f.supplier, veg:f.veg}); }
+    this.setState({products, modal:null}); }
+  toggleStatus(id){ this.setState(s=>({products:s.products.map(p=>p.id===id?{...p,status:!p.status}:p)})); }
+  deleteProduct(id){ this.setState(s=>({products:s.products.filter(p=>p.id!==id)})); }
+  toggleBanner(id){ this.setState(s=>({banners:s.banners.map(b=>b.id===id?{...b,status:!b.status}:b)})); }
+  toggleFest(id){ this.setState(s=>({festivals:s.festivals.map(f=>f.id===id?{...f,enabled:!f.enabled}:f)})); }
+  toggleAddon(id){ this.setState(s=>({addons:s.addons.map(a=>a.id===id?{...a,enabled:!a.enabled}:a)})); }
+  toggleDiscount(id){ this.setState(s=>({discounts:s.discounts.map(d=>d.id===id?{...d,status:!d.status}:d)})); }
+  toggleVendor(id){ this.setState(s=>({vendors:s.vendors.map(v=>v.id===id?{...v,status:!v.status}:v)})); }
+  toggleVendorNotify(id){ this.setState(s=>({vendors:s.vendors.map(v=>v.id===id?{...v,notify:!v.notify}:v)})); }
+  openVendor(id){ this.setState({screen:'vendors', vendorView:id}); }
+  myKitchen(){ this.setState({screen:'vendors', vendorView:this.state.actAs}); }
+  closeVendor(){ this.setState({vendorView:null}); }
+  setOrderTab(t){ this.setState({orderTab:t}); }
+  setVendorType(t){ this.setState({vendorType:t, vendorView:null}); }
+  toggleRoleMenu(){ this.setState(s=>({roleMenu:!s.roleMenu})); }
+  enterAsOwner(){ this.setState({role:'owner', actAs:null, vendorView:null, screen:'dashboard', roleMenu:false}); }
+  enterAsVendor(v){ this.setState({role:'vendor', actAs:v.id, vendorType:v.type||'nonveg', screen:'dashboard', vendorView:null, roleMenu:false}); }
+  showToast(m){ clearTimeout(this._t); this.setState({toast:m}); this._t=setTimeout(()=>this.setState({toast:null}),2600); }
+  advanceOrder(id){ const order=['Pending','Packing','Shipped','Delivered']; this.setState(s=>({orders:s.orders.map(o=>{ if(o.id!==id) return o; const ni=Math.min(order.length-1, order.indexOf(o.status)+1); const tl=o.timeline.map(t=>t.slice()); const nx=tl.find(t=>!t[2]); if(nx){ nx[2]=1; nx[1]='just now'; } return {...o, status:order[ni], timeline:tl}; })})); }
+  resolveOrderIssue(id){ this.setState(s=>({orders:s.orders.map(o=>o.id===id&&o.issue?{...o,issue:{...o.issue,open:false}}:o)})); }
+  toggleVendorItem(vid,iid){ this.setState(s=>({vendors:s.vendors.map(v=>v.id===vid?{...v,items:v.items.map(it=>it.id===iid?{...it,status:!it.status}:it)}:v)})); }
+  deleteVendorItem(vid,iid){ this.setState(s=>({vendors:s.vendors.map(v=>v.id===vid?{...v,items:v.items.filter(it=>it.id!==iid)}:v)})); }
+  openNewVendorItem(vid){ this.setState({modal:'new', modalVendor:vid, editId:null, form:this.blank()}); }
+  openEditVendorItem(vid,it){ this.setState({modal:'edit', modalVendor:vid, editId:it.id, form:{name:it.name, cat:it.cat, sub:it.sub||'', p0:it.prices[0], p1:it.prices[1], p2:it.prices[2], stock:it.stock, badge:it.badge||'None', status:it.status, featured:false, desc:'', labels:{}, veg:it.veg!==false}}); }
+  saveVendorItem(){ const f=this.state.form; const vid=this.state.modalVendor; const prices=[+f.p0||0,+f.p1||0,+f.p2||0];
+    this.setState(s=>({modal:null, modalVendor:null, vendors:s.vendors.map(v=>{ if(v.id!==vid) return v; let items=v.items.map(it=>({...it}));
+      if(s.modal==='edit'){ items=items.map(it=>it.id===s.editId?{...it,name:f.name,cat:f.cat,prices,stock:+f.stock||0,status:f.status,veg:f.veg}:it); }
+      else { const id=Math.max(100,...items.map(it=>it.id))+1; items.push({id,name:f.name||'Untitled',cat:f.cat,prices,stock:+f.stock||0,status:f.status,veg:f.veg}); }
+      return {...v, items}; }) })); }
+  setReview(id,status){ this.setState(s=>({reviews:s.reviews.map(r=>r.id===id?{...r,status}:r)})); }
+  openDetail(kind,data){ this.setState({detail:{kind,data,id:data.id}}); }
+  closeDetail(){ this.setState({detail:null}); }
+
+  pill(status){ const map={Delivered:['#EAF0E4','#2F5A3A'], Packing:['#FBF3DF','#C8902A'], Shipped:['#E7EEF5','#2A5C8A'], Pending:['#FBECEA','#C0463A']}; const c=map[status]||['#eee','#555']; return `font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:${c[0]};color:${c[1]}`; }
+
+  renderVals(){
+    const s=this.state;
+    const titles={dashboard:['Dashboard','Welcome back, Ravi'],products:['Products','Manage your catalog'],reviews:['Reviews','Moderate customer reviews'],banners:['Banners & Hero','Control the storefront banners'],festivals:['Festivals & Add-ons','Seasonal campaigns & extras'],discounts:['Discounts','Coupons & promotions'],vendors:['Vendors & Kitchens','Veg & non-veg sourcing & payouts'],kprofile:['Kitchen Profile','Your public storefront page'],support:['Support & Requests','Your tickets & promotion requests'],analytics:['Analytics','Revenue & performance'],orders:['Orders','Track & fulfil orders'],customers:['Customers','Your community'],settings:['Settings','Store configuration']};
+    const navStyle=(k)=>`display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;margin-bottom:2px;transition:all .15s;color:${s.screen===k?'#FAF4E8':'#d9b9bd'};background:${s.screen===k?'#7A1F2B':'transparent'}`;
+    const mk=(k,label,icon,badge)=>({label,icon,badge,go:()=>this.go(k),style:navStyle(k)});
+    const isOwner = s.role==='owner';
+    const vrec = (s.vendors||[]).find(v=>v.id===s.actAs);
+    const navGroups = isOwner ? [
+      {label:'Overview', items:[mk('dashboard','Dashboard','ph ph-squares-four'), mk('orders','Orders','ph ph-receipt','7')]},
+      {label:'Catalog', items:[mk('products','Products','ph ph-package'), mk('reviews','Reviews','ph ph-star','2'), mk('customers','Customers','ph ph-users')]},
+      {label:'Marketing', items:[mk('banners','Banners & Hero','ph ph-image'), mk('festivals','Festivals & Add-ons','ph ph-confetti'), mk('discounts','Discounts','ph ph-tag'), mk('vendors','Vendors & Kitchens','ph ph-handshake'), mk('settings','Settings','ph ph-gear')]}
+    ] : [
+      {label:'My Kitchen', items:[mk('dashboard','Dashboard','ph ph-squares-four'), {label:'My Products', icon:'ph ph-package', go:()=>this.myKitchen(), style:navStyle('vendors')}, mk('orders','My Orders','ph ph-receipt')]},
+      {label:'Account', items:[{label:'Kitchen Profile', icon:'ph ph-storefront', go:()=>this.go('kprofile'), style:navStyle('kprofile')}, {label:'Support & Requests', icon:'ph ph-lifebuoy', go:()=>this.go('support'), style:navStyle('support')}, mk('settings','Payouts & Account','ph ph-bank')]}
+    ];
+    return {
+      navGroups, isOwner, isVendorRole:!isOwner,
+      roleMenu:s.roleMenu, toggleRoleMenu:()=>this.toggleRoleMenu(),
+      roleName: isOwner?'Ravi (Owner)':(vrec?vrec.name:'Partner'),
+      roleSub: isOwner?'Full access · Super admin':'Partner kitchen · limited access',
+      roleInitial: isOwner?'R':(vrec?vrec.name.charAt(0):'P'),
+      enterAsOwner:()=>this.enterAsOwner(),
+      roleVendors:(s.vendors||[]).map(v=>({name:v.name, sub:(v.type==='veg'?'Veg':'Non-Veg')+' kitchen · '+v.city, initial:v.name.charAt(0), pick:()=>this.enterAsVendor(v)})),
+      pageTitle:isOwner?(titles[s.screen]||['',''])[0]:(s.screen==='dashboard'?(vrec?vrec.name:'My Kitchen'):(titles[s.screen]||['',''])[0]),
+      pageSub:isOwner?(titles[s.screen]||['',''])[1]:(s.screen==='dashboard'?'Your kitchen performance':(titles[s.screen]||['',''])[1]),
+      isOwnerDash:s.screen==='dashboard'&&isOwner, isVendorDash:s.screen==='dashboard'&&!isOwner, isKprofile:s.screen==='kprofile',
+      vManage:()=>this.myKitchen(), vOrders:()=>this.go('orders'), vKprofile:()=>this.go('kprofile'), vPayouts:()=>this.go('settings'), vSupport:()=>this.go('support'),
+      reqPromo:()=>this.setState({screen:'support', vendorView:null, showPromoForm:true}),
+      supportReq:()=>this.setState({screen:'support', vendorView:null, showTicketForm:true}),
+      togglePromoForm:()=>this.setState(st=>({showPromoForm:!st.showPromoForm})),
+      toggleTicketForm:()=>this.setState(st=>({showTicketForm:!st.showTicketForm})),
+      submitPromo:()=>{ this.showToast('Promotion request submitted to Annapoorna.'); this.setState({showPromoForm:false}); },
+      closePromo:()=>this.setState({showPromoForm:false}), closeTicket:()=>this.setState({showTicketForm:false}),
+      submitTicket:()=>{ this.showToast('Support ticket raised.'); this.setState({showTicketForm:false}); },
+      showPromoForm:s.showPromoForm, showTicketForm:s.showTicketForm,
+      supportReq:()=>this.setState({screen:'support', vendorView:null, showTicketForm:true}),
+      isSupport:s.screen==='support', isAnalytics:s.screen==='analytics', goAnalytics:()=>this.go('analytics'),
+      ana:(()=>{ const week=[62,74,68,86,92,100,80].map((v,i)=>({h:v+'%',day:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'][i],fill:i===5?'#E1A83A':'#7A1F2B'})); const its=isOwner?(s.products||[]).slice(0,5):((vrec&&vrec.items)||[]).slice(0,5); return {week, total:isOwner?'1,84,200':(vrec?vrec.sales:'0'), orders:isOwner?'342':String(its.length*9), aov:isOwner?'538':'512', repeat:isOwner?'42':'37', top:its.map(it=>({name:it.name, price:(it.prices||[0])[0], units:Math.round((it.stock||20)*1.4)+''})) }; })(),
+      supportPromos:[{title:'Feature on homepage — July', status:'Approved', when:'2 days ago', sc:'#2F5A3A', sb:'#EAF0E4'},{title:'Sankranti banner slot', status:'Pending', when:'5 days ago', sc:'#C8902A', sb:'#FBF3DF'},{title:'Bestseller tag for Chicken Avakaya', status:'Declined', when:'2 weeks ago', sc:'#C0463A', sb:'#FBECEA'}],
+      supportTickets:[{title:'Update GST number on invoices', status:'Open', when:'3 days ago', sc:'#C8902A', sb:'#FBF3DF'},{title:'Payout not received — June week 3', status:'Resolved', when:'1 week ago', sc:'#2F5A3A', sb:'#EAF0E4'},{title:'Add new pickup address', status:'Resolved', when:'3 weeks ago', sc:'#2F5A3A', sb:'#EAF0E4'}],
+      toast:s.toast, toastStyle:`position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(${s.toast?'0':'170%'});transition:transform .4s cubic-bezier(.2,.9,.3,1.3);display:flex;align-items:center;gap:10px;background:#2A1A12;color:#FAF4E8;font-weight:600;font-size:14px;padding:13px 22px;border-radius:12px;box-shadow:0 14px 34px rgba(42,26,18,.4);z-index:120`,
+      kprofileV:(()=>{ const v=vrec||{}; return {...v, q0:(v.quality||[])[0]||'', q1:(v.quality||[])[1]||'', q2:(v.quality||[])[2]||''}; })(),
+      vdash:(()=>{ if(isOwner||!vrec) return {kpis:[],topItems:[],orders:[]}; const items=vrec.items||[];
+        return {name:vrec.name, city:vrec.city, low:items.filter(it=>it.stock<10).length,
+          kpis:[{label:'Sales (mo)',value:'₹'+vrec.sales,icon:'ph ph-currency-inr',bg:'#F3E2DF',fg:'#7A1F2B'},{label:'Payout due',value:'₹'+vrec.payout,icon:'ph ph-bank',bg:'#EAF0E4',fg:'#2F5A3A'},{label:'Items listed',value:String(items.length),icon:'ph ph-package',bg:'#FBF3DF',fg:'#C8902A'},{label:'Commission',value:vrec.commission+'%',icon:'ph ph-percent',bg:'#F3E2DF',fg:'#7A1F2B'}],
+          topItems:items.slice(0,4).map(it=>({name:it.name, stock:it.stock, price:it.prices[0], lowStyle:`font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:${it.stock<10?'#FBECEA':'#EAF0E4'};color:${it.stock<10?'#C0463A':'#2F5A3A'}`})),
+          orders:((s.orders||[]).filter(o=>o.vendor===vrec.name)).map(o=>({...o, pill:this.pill(o.status)})),
+          noOrders:((s.orders||[]).filter(o=>o.vendor===vrec.name)).length===0,
+          lowItems:items.filter(it=>it.stock<10).map(it=>({name:it.name, stock:it.stock})),
+          noLow:items.filter(it=>it.stock<10).length===0,
+          week:[58,70,64,82,90,100,76].map((v,i)=>({h:v+'%', day:['M','T','W','T','F','S','S'][i], fill:i===5?'#E1A83A':'#7A1F2B'})),
+          nextPayout:'Fri, 4 Jul',
+          messages:[{icon:'ph-fill ph-megaphone',color:'#C8902A',bg:'#FBF3DF',text:'Your “Featured” placement is approved for July.',time:'2h ago'},{icon:'ph-fill ph-info',color:'#2A5C8A',bg:'#E7EEF5',text:'Festival demand is high this week — please keep stock ready.',time:'1d ago'},{icon:'ph-fill ph-bank',color:'#2F5A3A',bg:'#EAF0E4',text:'Payout ₹'+vrec.payout+' processed to '+vrec.bank+'.',time:'2d ago'}],
+          manage:()=>this.myKitchen(), goOrders:()=>this.go('orders'), goKprofile:()=>this.go('kprofile'), goPayouts:()=>this.go('settings') }; })(),
+      isDash:s.screen==='dashboard', isProducts:s.screen==='products', isReviews:s.screen==='reviews', isBanners:s.screen==='banners', isFestivals:s.screen==='festivals', isDiscounts:s.screen==='discounts', isVendors:s.screen==='vendors', isOrders:s.screen==='orders', isCustomers:s.screen==='customers', isSettings:s.screen==='settings',
+      goOrders:()=>this.go('orders'),
+      festDays:(()=>{ const n=new Date(); let t=new Date(n.getFullYear(),0,14); if(t<n) t=new Date(n.getFullYear()+1,0,14); return Math.ceil((t-n)/864e5); })(),
+      kpis:[
+        {label:'Revenue (7d)', value:'₹1.84L', icon:'ph ph-currency-inr', bg:'#F3E2DF', fg:'#7A1F2B', trend:'+12.4%', up:true},
+        {label:'Orders (7d)', value:'342', icon:'ph ph-shopping-bag-open', bg:'#FBF3DF', fg:'#C8902A', trend:'+8.1%', up:true},
+        {label:'New customers', value:'128', icon:'ph ph-user-plus', bg:'#EAF0E4', fg:'#2F5A3A', trend:'+19%', up:true},
+        {label:'Avg. order value', value:'₹538', icon:'ph ph-chart-line-up', bg:'#F3E2DF', fg:'#7A1F2B', trend:'-2.3%', up:false}
+      ].map(k=>({...k, trendIcon:k.up?'ph ph-trend-up':'ph ph-trend-down', trendStyle:`display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:${k.up?'#EAF0E4':'#FBECEA'};color:${k.up?'#2F5A3A':'#C0463A'}`})),
+      chart:[['Mon',58],['Tue',72],['Wed',64],['Thu',88],['Fri',95],['Sat',100],['Sun',76]].map((b,i)=>({day:b[0], h:b[1]+'%', fill:i===5?'#E1A83A':'#7A1F2B'})),
+      recentOrders:[
+        {id:'#AP-2041', name:'Padma R.', total:1240, status:'Delivered'},
+        {id:'#AP-2040', name:'Sandeep K.', total:699, status:'Packing'},
+        {id:'#AP-2039', name:'Anitha M.', total:500, status:'Shipped'},
+        {id:'#AP-2038', name:'Ravi T.', total:300, status:'Pending'},
+        {id:'#AP-2037', name:'Meena S.', total:800, status:'Delivered'}
+      ].map(o=>({...o, pill:this.pill(o.status)})),
+      topProducts:[
+        {name:'Mango Avakaya', sold:212, rev:'42k'},{name:'Gongura Pachadi', sold:188, rev:'33k'},
+        {name:'Boondi Laddu', sold:96, rev:'28k'},{name:'Karam Podi', sold:154, rev:'21k'}
+      ],
+      // ---- PRODUCTS ----
+      openNew:()=>this.openNew(),
+      lowStockCount:(s.products||[]).filter(p=>p.stock<10).length,
+      productsView:(s.products||[]).map(p=>{ const low=p.stock<10; const badgePill = p.badge==='None' ? 'display:none' : `font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:${p.badge==='New'?'#FBF3DF':'#F3E2DF'};color:${p.badge==='New'?'#C8902A':'#7A1F2B'}`;
+        return {...p, priceFrom:p.prices[0], badgePill, badgeIsNone:p.badge==='None',
+          stockStyle:`font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:${low?'#FBECEA':'#EAF0E4'};color:${low?'#C0463A':'#2F5A3A'}`,
+          trackStyle:`width:40px;height:23px;border-radius:999px;background:${p.status?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 40px`,
+          knobStyle:`position:absolute;top:3px;left:${p.status?'20px':'3px'};width:17px;height:17px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+          toggle:()=>this.toggleStatus(p.id), edit:()=>this.openEdit(p), del:()=>this.deleteProduct(p.id) }; }),
+      // ---- MODAL ----
+      modalOpen:!!s.modal, modalScrim:`position:fixed;inset:0;background:rgba(42,26,18,.5);z-index:60;opacity:${s.modal?1:0};pointer-events:${s.modal?'auto':'none'};transition:opacity .3s`,
+      modalStyle:`position:fixed;top:0;right:0;bottom:0;width:480px;max-width:94vw;background:#F6F1E7;z-index:70;box-shadow:-20px 0 50px rgba(42,26,18,.2);display:flex;flex-direction:column;transform:translateX(${s.modal?'0':'105%'});transition:transform .35s cubic-bezier(.3,.8,.3,1)`,
+      modalTitle:s.modal==='edit'?'Edit product':'Add new product',
+      form:s.form,
+      setName:(e)=>this.updateForm('name',e.target.value), setCat:(e)=>this.updateForm('cat',e.target.value), setSub:(e)=>this.updateForm('sub',e.target.value),
+      setP0:(e)=>this.updateForm('p0',e.target.value), setP1:(e)=>this.updateForm('p1',e.target.value), setP2:(e)=>this.updateForm('p2',e.target.value),
+      setStock:(e)=>this.updateForm('stock',e.target.value), setBadge:(e)=>this.updateForm('badge',e.target.value), setDesc:(e)=>this.updateForm('desc',e.target.value),
+      setSupplier:(e)=>this.updateForm('supplier',e.target.value),
+      setFoodVeg:()=>this.updateForm('veg',true), setFoodNonVeg:()=>this.updateForm('veg',false),
+      vegRadioStyle:`display:flex;align-items:center;gap:8px;flex:1;justify-content:center;font-size:14px;font-weight:700;padding:11px;border-radius:10px;cursor:pointer;transition:all .15s;border:1.5px solid ${s.form.veg!==false?'#2F5A3A':'#E3D6BC'};background:${s.form.veg!==false?'#EAF0E4':'#fff'};color:${s.form.veg!==false?'#2F5A3A':'#9a8569'}`,
+      nonvegRadioStyle:`display:flex;align-items:center;gap:8px;flex:1;justify-content:center;font-size:14px;font-weight:700;padding:11px;border-radius:10px;cursor:pointer;transition:all .15s;border:1.5px solid ${s.form.veg===false?'#C0463A':'#E3D6BC'};background:${s.form.veg===false?'#FBECEA':'#fff'};color:${s.form.veg===false?'#C0463A':'#9a8569'}`,
+      supplierOptions:['In-house kitchen','Amma Unit-2 (Vijayawada)','Partner: Sri Foods','Partner: Godavari Pickles'],
+      formStatusTrack:`width:46px;height:26px;border-radius:999px;background:${s.form.status?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 46px`,
+      formStatusKnob:`position:absolute;top:3px;left:${s.form.status?'23px':'3px'};width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+      toggleFormStatus:()=>this.updateForm('status',!s.form.status),
+      formFeatTrack:`width:46px;height:26px;border-radius:999px;background:${s.form.featured?'#C8902A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 46px`,
+      formFeatKnob:`position:absolute;top:3px;left:${s.form.featured?'23px':'3px'};width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+      toggleFormFeat:()=>this.updateForm('featured',!s.form.featured),
+      labelOptions:['Extra spicy','Mild & tangy','No onion · no garlic','Sugar-free','Low oil','Limited batch'].map(n=>{ const on=!!s.form.labels[n]; return {name:n, toggle:()=>this.toggleLabel(n), style:`cursor:pointer;font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;transition:all .15s;border:1.5px solid ${on?'#7A1F2B':'#E3D6BC'};background:${on?'#7A1F2B':'#fff'};color:${on?'#FAF4E8':'#5A3A22'}`}; }),
+      saveProduct:()=>this.saveProduct(), closeModal:()=>this.closeModal(),
+      // ---- BANNERS ----
+      bannersView:(s.banners||[]).map((b,i)=>({...b, num:i+1,
+        track:`width:44px;height:25px;border-radius:999px;background:${b.status?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 44px`,
+        knob:`position:absolute;top:3px;left:${b.status?'22px':'3px'};width:19px;height:19px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        statusText:b.status?'Live':'Hidden', statusColor:b.status?'#2F5A3A':'#9a8569',
+        toggle:()=>this.toggleBanner(b.id) })),
+      // ---- FESTIVALS ----
+      festivalsView:(s.festivals||[]).map(f=>({...f,
+        track:`width:46px;height:26px;border-radius:999px;background:${f.enabled?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 46px`,
+        knob:`position:absolute;top:3px;left:${f.enabled?'23px':'3px'};width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        statusText:f.enabled?'Active':'Off', statusStyle:`font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:${f.enabled?'#EAF0E4':'#efe6d4'};color:${f.enabled?'#2F5A3A':'#9a8569'}`,
+        toggle:()=>this.toggleFest(f.id) })),
+      addonsView:(s.addons||[]).map(a=>({...a, priceText:a.price===0?'Free':'₹'+a.price,
+        track:`width:44px;height:25px;border-radius:999px;background:${a.enabled?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 44px`,
+        knob:`position:absolute;top:3px;left:${a.enabled?'22px':'3px'};width:19px;height:19px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        toggle:()=>this.toggleAddon(a.id) })),
+      // ---- ORDERS ----
+      orderKpis:(()=>{ const os=s.orders||[]; const open=os.filter(o=>o.status!=='Delivered').length; const transit=os.filter(o=>o.status==='Shipped').length; const issues=os.filter(o=>o.issue&&o.issue.open).length; return [
+        {label:'Active orders', value:open, icon:'ph ph-package', fg:'#7A1F2B', bg:'#F3E2DF'},
+        {label:'In transit', value:transit, icon:'ph ph-truck', fg:'#C8902A', bg:'#FBF3DF'},
+        {label:'Open issues', value:issues, icon:'ph ph-warning-circle', fg:'#C0463A', bg:'#FBECEA'},
+        {label:'Delivered', value:os.filter(o=>o.status==='Delivered').length, icon:'ph ph-check-circle', fg:'#2F5A3A', bg:'#EAF0E4'}
+      ]; })(),
+      ordersFull:(s.orders||[]).filter(o=> s.orderTab==='All'?true : s.orderTab==='Issues'?(o.issue&&o.issue.open) : o.status===s.orderTab ).map(o=>({...o, pill:this.pill(o.status),
+        typeStyle:`font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:${o.type==='nonveg'?'#FBECEA':'#EAF0E4'};color:${o.type==='nonveg'?'#C0463A':'#2F5A3A'}`,
+        typeLabel:o.type==='nonveg'?'NON-VEG':'VEG',
+        hasIssue:!!(o.issue&&o.issue.open),
+        open:()=>this.openDetail('order',o)})),
+      orderTabs:['All','Pending','Packing','Shipped','Delivered','Issues'].map(t=>({label:t, set:()=>this.setOrderTab(t), style:`font-size:13px;font-weight:600;padding:9px 16px;border-radius:9px;cursor:pointer;background:${s.orderTab===t?(t==='Issues'?'#C0463A':'#7A1F2B'):'#fff'};color:${s.orderTab===t?'#FAF4E8':'#5A3A22'};border:1px solid ${s.orderTab===t?(t==='Issues'?'#C0463A':'#7A1F2B'):'#E3D6BC'}`})),
+      // ---- CUSTOMERS ----
+      customersView:[
+        {name:'Padma Rao', email:'padma@email.com', city:'London, UK', orders:14, spent:'18,240', vip:true},
+        {name:'Sandeep Kumar', email:'sandeep@email.com', city:'Bengaluru', orders:9, spent:'9,650', vip:true},
+        {name:'Anitha Menon', email:'anitha@email.com', city:'New Jersey, USA', orders:7, spent:'7,420', vip:false},
+        {name:'Ravi Teja', email:'ravi@email.com', city:'Hyderabad', orders:5, spent:'4,180', vip:false},
+        {name:'Meena Sharma', email:'meena@email.com', city:'Toronto, CA', orders:4, spent:'3,900', vip:false}
+      ].map(c=>({...c, initial:c.name.charAt(0), vipStyle:c.vip?'display:inline-flex':'display:none', open:()=>this.openDetail('customer',c)})),
+      // ---- DISCOUNTS ----
+      openNewDiscount:()=>{},
+      discountsView:(s.discounts||[]).map(d=>({...d,
+        typeStyle:`font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:#FBF3DF;color:#C8902A`,
+        statusText:d.status?'Active':'Paused', statusStyle:`font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:${d.status?'#EAF0E4':'#efe6d4'};color:${d.status?'#2F5A3A':'#9a8569'}`,
+        track:`width:44px;height:25px;border-radius:999px;background:${d.status?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 44px`,
+        knob:`position:absolute;top:3px;left:${d.status?'22px':'3px'};width:19px;height:19px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        toggle:()=>this.toggleDiscount(d.id) })),
+      // ---- REVIEWS ----
+      pendingReviews:(s.reviews||[]).filter(r=>r.status==='pending').length,
+      reviewsView:(s.reviews||[]).map(r=>({...r, initial:r.name.charAt(0),
+        stars:'★★★★★☆☆☆☆☆'.slice(5-r.rating, 10-r.rating),
+        isPending:r.status==='pending', isApproved:r.status==='approved',
+        statusStyle:`font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:${r.status==='approved'?'#EAF0E4':r.status==='hidden'?'#FBECEA':'#FBF3DF'};color:${r.status==='approved'?'#2F5A3A':r.status==='hidden'?'#C0463A':'#C8902A'}`,
+        statusLabel:r.status==='approved'?'Published':r.status==='hidden'?'Hidden':'Pending',
+        approve:()=>this.setReview(r.id,'approved'), hide:()=>this.setReview(r.id,'hidden') })),
+      // ---- VENDORS ----
+      vendorListMode: isOwner ? !s.vendorView : false,
+      vendorDetailMode: isOwner ? !!s.vendorView : true,
+      showVendorBack: isOwner,
+      vendorType:s.vendorType,
+      vendorIsVeg:s.vendorType==='veg',
+      setVegVendors:()=>this.setVendorType('veg'), setNVVendors:()=>this.setVendorType('nonveg'),
+      vegVtabStyle:`display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;transition:all .15s;background:${s.vendorType==='veg'?'#2F5A3A':'#fff'};color:${s.vendorType==='veg'?'#fff':'#5A3A22'};border:1px solid ${s.vendorType==='veg'?'#2F5A3A':'#E3D6BC'}`,
+      nvVtabStyle:`display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:700;padding:9px 16px;border-radius:9px;cursor:pointer;transition:all .15s;background:${s.vendorType==='nonveg'?'#C0463A':'#fff'};color:${s.vendorType==='nonveg'?'#fff':'#5A3A22'};border:1px solid ${s.vendorType==='nonveg'?'#C0463A':'#E3D6BC'}`,
+      vendorIntro:s.vendorType==='veg'?'Veg items are made in your own units and partner kitchens. Manage each kitchen\u2019s items, sourcing share & payouts here \u2014 internal only, not shown on the store.':'Non-veg is fulfilled by partner vendors. Each non-veg order notifies you + the vendor, and payment settles to the vendor\u2019s account minus your commission.',
+      vendorsView:(s.vendors||[]).filter(v=>(v.type||'nonveg')===s.vendorType).map(v=>({...v, initial:v.name.charAt(0), products:(v.items||[]).length,
+        statusStyle:`font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:${v.status?'#EAF0E4':'#efe6d4'};color:${v.status?'#2F5A3A':'#9a8569'}`,
+        statusText:v.status?'Active':'Paused',
+        notifyTrack:`width:40px;height:23px;border-radius:999px;background:${v.notify?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 40px`,
+        notifyKnob:`position:absolute;top:3px;left:${v.notify?'20px':'3px'};width:17px;height:17px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        track:`width:44px;height:25px;border-radius:999px;background:${v.status?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 44px`,
+        knob:`position:absolute;top:3px;left:${v.status?'22px':'3px'};width:19px;height:19px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+        toggle:()=>this.toggleVendor(v.id), toggleNotify:()=>this.toggleVendorNotify(v.id), open:()=>this.openVendor(v.id) })),
+      vendorTotals:(()=>{ const vs=(s.vendors||[]).filter(v=>(v.type||'nonveg')===s.vendorType); const sales=vs.reduce((a,v)=>a+ +v.sales.replace(/,/g,''),0); const payout=vs.reduce((a,v)=>a+ +v.payout.replace(/,/g,''),0); return {sales:sales.toLocaleString('en-IN'), payout:payout.toLocaleString('en-IN'), commission:(sales-payout).toLocaleString('en-IN'), count:vs.length}; })(),
+      closeVendor:()=>this.closeVendor(),
+      vendorDetail:(()=>{ const tid=isOwner?s.vendorView:s.actAs; const v=(s.vendors||[]).find(x=>x.id===tid); if(!v) return {name:'',items:[]};
+        const lowN=(v.items||[]).filter(it=>it.stock<10).length;
+        return {...v, initial:v.name.charAt(0), productCount:(v.items||[]).length, lowStock:lowN,
+          statusStyle:`font-size:12px;font-weight:700;padding:4px 12px;border-radius:999px;background:${v.status?'#EAF0E4':'#efe6d4'};color:${v.status?'#2F5A3A':'#9a8569'}`,
+          statusText:v.status?'Active':'Paused',
+          addItem:()=>this.openNewVendorItem(v.id),
+          items:(v.items||[]).map(it=>{ const low=it.stock<10; return {...it, priceFrom:it.prices[0],
+            stockStyle:`font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:${low?'#FBECEA':'#EAF0E4'};color:${low?'#C0463A':'#2F5A3A'}`,
+            trackStyle:`width:40px;height:23px;border-radius:999px;background:${it.status?'#2F5A3A':'#d3c2a2'};position:relative;cursor:pointer;transition:background .2s;flex:0 0 40px`,
+            knobStyle:`position:absolute;top:3px;left:${it.status?'20px':'3px'};width:17px;height:17px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 2px rgba(0,0,0,.25)`,
+            toggle:()=>this.toggleVendorItem(v.id,it.id), edit:()=>this.openEditVendorItem(v.id,it), del:()=>this.deleteVendorItem(v.id,it.id) }; }) }; })(),
+      // ---- DETAIL SLIDE-OVER ----
+      detailOpen:!!s.detail,
+      detailScrim:`position:fixed;inset:0;background:rgba(42,26,18,.5);z-index:60;opacity:${s.detail?1:0};pointer-events:${s.detail?'auto':'none'};transition:opacity .3s`,
+      detailStyle:`position:fixed;top:0;right:0;bottom:0;width:540px;max-width:96vw;background:#F6F1E7;z-index:70;box-shadow:-20px 0 50px rgba(42,26,18,.2);display:flex;flex-direction:column;transform:translateX(${s.detail?'0':'105%'});transition:transform .35s cubic-bezier(.3,.8,.3,1)`,
+      detailIsOrder:s.detail&&s.detail.kind==='order',
+      detailIsCustomer:s.detail&&s.detail.kind==='customer',
+      detailTitle:s.detail?(s.detail.kind==='order'?s.detail.id:s.detail.data.name):'',
+      detailData:s.detail?s.detail.data:{},
+      closeDetail:()=>this.closeDetail(),
+      od:(()=>{ if(!s.detail||s.detail.kind!=='order') return {timeline:[],lines:[],issue:null}; const o=(s.orders||[]).find(x=>x.id===s.detail.id)||s.detail.data;
+        const isNV=o.type==='nonveg';
+        return {...o, isNV, pill:this.pill(o.status),
+          typeStyle:`font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:${isNV?'#FBECEA':'#EAF0E4'};color:${isNV?'#C0463A':'#2F5A3A'}`,
+          typeLabel:isNV?'NON-VEG · VENDOR':'VEG · OWN KITCHEN',
+          hasIssue:!!(o.issue&&o.issue.open),
+          timeline:(o.timeline||[]).map((t,i,arr)=>{ const done=!!t[2]; const isLast=i===arr.length-1; const nextUndone=arr.findIndex(x=>!x[2]); const current=(!done && (nextUndone===i)); return {label:t[0], time:t[1], done, current,
+            dot:`width:26px;height:26px;border-radius:50%;flex:0 0 26px;display:flex;align-items:center;justify-content:center;font-size:13px;border:2px solid ${done?'#2F5A3A':current?'#C8902A':'#d3c2a2'};background:${done?'#2F5A3A':current?'#FBF3DF':'#fff'};color:${done?'#fff':'#c9b08c'};z-index:1`,
+            mark:done?'✓':'', lineStyle:`position:absolute;left:12px;top:26px;bottom:-14px;width:2px;background:${done?'#2F5A3A':'#e6d4b4'};display:${isLast?'none':'block'}`,
+            labelStyle:`font-size:13.5px;font-weight:${current?'700':done?'600':'500'};color:${done||current?'#2A1A12':'#9a8569'}`,
+            timeStyle:`font-size:12px;color:${current?'#C8902A':'#9a8569'};margin-top:1px`}; }),
+          lines:(o.lines||[]).map(l=>({...l, lineTotal:l.q*l.p})),
+          advance:()=>this.advanceOrder(o.id), canAdvance:o.status!=='Delivered',
+          resolve:()=>this.resolveOrderIssue(o.id),
+          issueStyle:o.issue?`background:${o.issue.open?'#FBECEA':'#EAF0E4'};border:1px solid ${o.issue.open?'#f0cfc9':'#cdddc1'}`:''
+        }; })(),
+      closeDetailNoop:0
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#FAF4E8;font-family:'Hanken Grotesk',sans-serif;color:#2A1A12;-webkit-font-smoothing:antialiased}
+  ::selection{background:#E1A83A;color:#2A1A12}
+  ::-webkit-scrollbar{width:11px;height:11px}
+  ::-webkit-scrollbar-thumb{background:#d8c7a6;border-radius:6px;border:3px solid #FAF4E8}
+  .apn-scroll{scrollbar-width:thin}
+  .apn-scroll::-webkit-scrollbar{height:8px}
+  @keyframes kb{0%{transform:scale(1.06)}100%{transform:scale(1.2)}}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+  @keyframes steam{0%{opacity:0;transform:translateY(6px) scaleX(.8)}35%{opacity:.65}100%{opacity:0;transform:translateY(-34px) scaleX(1.5)}}
+  @keyframes pop{0%{transform:scale(.3) translateY(20px);opacity:0}60%{transform:scale(1.08) translateY(0)}100%{transform:scale(1);opacity:1}}
+  @keyframes spinslow{to{transform:rotate(360deg)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes drawIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @keyframes introOut{to{opacity:0;visibility:hidden}}
+  @keyframes ringdraw{from{stroke-dashoffset:760}to{stroke-dashoffset:0}}
+  @keyframes scatter{0%{opacity:0;transform:translate(0,0) scale(0)}40%{opacity:1}100%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(1)}}
+</style>
+</helmet>
+<div style="background:#FAF4E8;min-height:100vh;font-family:'Hanken Grotesk',sans-serif;color:#2A1A12;position:relative">
+
+  <!-- ============ INTRO ENTRY GATE ============ -->
+  <sc-if value="{{ intro }}" hint-placeholder-val="{{ true }}">
+    <div style="{{ introStyle }}">
+      <div style="position:relative;width:180px;height:150px;display:flex;align-items:center;justify-content:center">
+        <span style="position:absolute;top:0;left:50%;margin-left:-22px;width:6px;height:34px;border-radius:6px;background:#E1A83A;filter:blur(3px);animation:steam 1.6s ease-in-out .3s infinite"></span>
+        <span style="position:absolute;top:-4px;left:50%;width:6px;height:40px;border-radius:6px;background:#E1A83A;filter:blur(3px);animation:steam 1.6s ease-in-out .6s infinite"></span>
+        <span style="position:absolute;top:0;left:50%;margin-left:18px;width:6px;height:34px;border-radius:6px;background:#E1A83A;filter:blur(3px);animation:steam 1.6s ease-in-out .9s infinite"></span>
+        <img src="assets/logo-seal.jpeg" alt="Annapoorna" style="width:118px;height:118px;border-radius:50%;object-fit:cover;box-shadow:0 14px 40px rgba(122,31,43,.28);animation:pop .8s cubic-bezier(.2,.8,.3,1.3) both;position:relative;z-index:2">
+      </div>
+      <div style="font-family:'Newsreader',serif;font-size:34px;color:#7A1F2B;margin-top:18px;animation:fadeUp .7s ease .4s both">Annapoorna<span style="color:#E1A83A">.</span></div>
+      <div style="font-family:'Newsreader',serif;font-style:italic;font-size:15px;color:#9a8569;margin-top:2px;animation:fadeUp .7s ease .55s both">Homemade. Authentic. Delivered fresh.</div>
+      <div style="font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#7A1F2B;font-weight:700;margin-top:30px;animation:fadeUp .7s ease .7s both">Which kitchen are you visiting?</div>
+      <div style="display:flex;gap:20px;margin-top:18px;flex-wrap:wrap;justify-content:center;padding:0 20px">
+        <div onClick="{{ enterVeg }}" style="width:260px;background:#fff;border:1px solid #cdddc1;border-radius:18px;padding:26px 24px;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s;animation:fadeUp .7s ease .85s both" style-hover="transform:translateY(-6px);box-shadow:0 20px 40px rgba(47,90,58,.18)">
+          <div style="width:64px;height:64px;border-radius:50%;background:#EAF0E4;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#2F5A3A;font-size:30px"><i class="ph-fill ph-leaf"></i></div>
+          <div style="display:inline-flex;align-items:center;gap:7px;margin-bottom:6px"><span style="width:16px;height:16px;border:2px solid #2F5A3A;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:#2F5A3A"></span></span><span style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12">Veg Kitchen</span></div>
+          <div style="font-size:13px;color:#6b5544;line-height:1.5">Pickles · Sweets · Karam · Podulu<br>100% pure veg, no preservatives</div>
+          <div style="margin-top:16px;display:inline-flex;align-items:center;gap:7px;background:#2F5A3A;color:#fff;font-weight:700;font-size:14px;padding:11px 22px;border-radius:10px">Step inside<i class="ph ph-arrow-right"></i></div>
+        </div>
+        <div onClick="{{ enterNonVeg }}" style="width:260px;background:#2a1812;border:1px solid #5a3a2a;border-radius:18px;padding:26px 24px;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s;animation:fadeUp .7s ease 1s both" style-hover="transform:translateY(-6px);box-shadow:0 20px 40px rgba(192,70,58,.25)">
+          <div style="width:64px;height:64px;border-radius:50%;background:rgba(192,70,58,.18);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:#E07A5F;font-size:30px"><i class="ph-fill ph-fish"></i></div>
+          <div style="display:inline-flex;align-items:center;gap:7px;margin-bottom:6px"><span style="width:16px;height:16px;border:2px solid #C0463A;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:#C0463A"></span></span><span style="font-family:'Newsreader',serif;font-size:22px;color:#FAF4E8">Non-Veg Kitchen</span></div>
+          <div style="font-size:13px;color:#d9c3b1;line-height:1.5">Chicken · Mutton · Seafood<br>By certified partner kitchens</div>
+          <div style="margin-top:16px;display:inline-flex;align-items:center;gap:7px;background:#C0463A;color:#fff;font-weight:700;font-size:14px;padding:11px 22px;border-radius:10px">Step inside<i class="ph ph-arrow-right"></i></div>
+        </div>
+      </div>
+      <div onClick="{{ skipIntro }}" style="font-size:12.5px;color:#9a8569;margin-top:24px;cursor:pointer;animation:fadeUp .6s ease 1.15s both" style-hover="color:#7A1F2B">Not sure? We'll open the Veg store for you in a moment — or skip now ›</div>
+    </div>
+  </sc-if>
+
+  <!-- ============ FLY-TO-CART DOT ============ -->
+  <sc-if value="{{ fly }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ flyStyle }}"><i class="ph-fill ph-circle" style="font-size:13px;color:#fff"></i></div>
+  </sc-if>
+
+  <!-- ============ ANNOUNCEMENT MARQUEE ============ -->
+  <sc-if value="{{ isVeg }}" hint-placeholder-val="{{ true }}">
+  <div style="background:#5E141F;color:#FAF4E8;overflow:hidden;white-space:nowrap;font-size:12.5px;letter-spacing:.04em;height:36px;display:flex;align-items:center">
+    <div style="display:inline-flex;gap:0;animation:marquee 26s linear infinite;will-change:transform">
+      <span style="display:inline-flex;gap:46px;padding-right:46px"><span>🪔 Sankranti Special is live — pre-book festival hampers</span><span style="color:#E1A83A">●</span><span>Free pan-India delivery over ₹999</span><span style="color:#E1A83A">●</span><span>100% pure veg · no preservatives, ever</span><span style="color:#E1A83A">●</span><span>Freshly made in small batches every week</span><span style="color:#E1A83A">●</span></span>
+      <span style="display:inline-flex;gap:46px;padding-right:46px"><span>🪔 Sankranti Special is live — pre-book festival hampers</span><span style="color:#E1A83A">●</span><span>Free pan-India delivery over ₹999</span><span style="color:#E1A83A">●</span><span>100% pure veg · no preservatives, ever</span><span style="color:#E1A83A">●</span><span>Freshly made in small batches every week</span><span style="color:#E1A83A">●</span></span>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ isNonVeg }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#1c130d;color:#FAF4E8;overflow:hidden;white-space:nowrap;font-size:12.5px;letter-spacing:.04em;height:36px;display:flex;align-items:center">
+    <div style="display:inline-flex;gap:0;animation:marquee 26s linear infinite;will-change:transform">
+      <span style="display:inline-flex;gap:46px;padding-right:46px"><span>🍗 Non-Veg by certified partner kitchens</span><span style="color:#C0463A">●</span><span>Packed &amp; shipped separately from veg orders</span><span style="color:#C0463A">●</span><span>Fresh cuts · traditional Andhra masala</span><span style="color:#C0463A">●</span><span>Free delivery over ₹999</span><span style="color:#C0463A">●</span></span>
+      <span style="display:inline-flex;gap:46px;padding-right:46px"><span>🍗 Non-Veg by certified partner kitchens</span><span style="color:#C0463A">●</span><span>Packed &amp; shipped separately from veg orders</span><span style="color:#C0463A">●</span><span>Fresh cuts · traditional Andhra masala</span><span style="color:#C0463A">●</span><span>Free delivery over ₹999</span><span style="color:#C0463A">●</span></span>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ============ HEADER ============ -->
+  <header onMouseLeave="{{ closeMega }}" style="{{ headerStyle }}">
+    <div style="max-width:1320px;margin:0 auto;padding:0 40px;height:76px;display:flex;align-items:center;gap:30px">
+      <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:12px;cursor:pointer;flex:0 0 auto">
+        <img src="assets/logo-seal.jpeg" alt="Annapoorna" style="width:44px;height:44px;border-radius:50%;object-fit:cover">
+        <div style="line-height:1.05"><div style="{{ logoTitleStyle }}">Annapoorna</div><div style="{{ logoSubStyle }}">Food Services</div></div>
+      </div>
+      <nav style="display:flex;align-items:center;gap:2px;flex:1;justify-content:center">
+        <sc-if value="{{ isVeg }}" hint-placeholder-val="{{ true }}">
+          <span onMouseEnter="{{ megaPickles }}" onClick="{{ goCategory }}" style="{{ navPicklesStyle }}">Pickles<i class="ph ph-caret-down" style="font-size:11px;margin-left:5px;opacity:.5"></i></span>
+          <span onMouseEnter="{{ megaSweets }}" onClick="{{ goCategory }}" style="{{ navSweetsStyle }}">Sweets<i class="ph ph-caret-down" style="font-size:11px;margin-left:5px;opacity:.5"></i></span>
+          <span onMouseEnter="{{ closeMega }}" onClick="{{ goGifts }}" style="font-size:14px;font-weight:500;color:{{ navTextColor }};padding:9px 14px;border-radius:8px;cursor:pointer">Gift Boxes</span>
+        </sc-if>
+        <sc-if value="{{ isNonVeg }}" hint-placeholder-val="{{ false }}">
+          <span onClick="{{ goCategory }}" style="font-size:14px;font-weight:500;color:{{ navTextColor }};padding:9px 14px;border-radius:8px;cursor:pointer">Chicken</span>
+          <span onClick="{{ goCategory }}" style="font-size:14px;font-weight:500;color:{{ navTextColor }};padding:9px 14px;border-radius:8px;cursor:pointer">Mutton</span>
+          <span onClick="{{ goCategory }}" style="font-size:14px;font-weight:500;color:{{ navTextColor }};padding:9px 14px;border-radius:8px;cursor:pointer">Seafood</span>
+          <span onClick="{{ goGifts }}" style="font-size:14px;font-weight:500;color:{{ navTextColor }};padding:9px 14px;border-radius:8px;cursor:pointer">Combos</span>
+        </sc-if>
+        <span onMouseEnter="{{ closeMega }}" onClick="{{ goKitchens }}" style="{{ kitchensNavStyle }}"><i class="ph ph-storefront" style="font-size:15px"></i>Kitchens</span>
+      </nav>
+      <div style="display:flex;align-items:center;gap:10px;flex:0 0 auto">
+        <div style="{{ modeSwitchStyle }}">
+          <span onClick="{{ setVeg }}" style="{{ vegTabStyle }}"><span style="width:10px;height:10px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:4px;height:4px;border-radius:50%;background:currentColor"></span></span>Veg</span>
+          <span onClick="{{ setNonVeg }}" style="{{ nvTabStyle }}"><span style="width:10px;height:10px;border:2px solid currentColor;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:4px;height:4px;border-radius:50%;background:currentColor"></span></span>Non-Veg</span>
+        </div>
+        <span style="width:1px;height:24px;background:{{ navDividerColor }}"></span>
+        <span style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;cursor:pointer;color:{{ navTextColor }};font-size:20px"><i class="ph ph-magnifying-glass"></i></span>
+        <span onClick="{{ goAccount }}" style="display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;cursor:pointer;color:{{ navTextColor }};font-size:21px"><i class="ph ph-user-circle"></i></span>
+        <span onClick="{{ openDrawer }}" style="{{ cartBtnStyle }}">
+          <span ref="{{ cartRef }}" style="position:relative;display:flex"><i class="ph ph-shopping-bag-open"></i>
+            <sc-if value="{{ cartCount }}" hint-placeholder-val="{{ 2 }}"><span style="{{ badgeStyle }}">{{ cartCount }}</span></sc-if>
+          </span>
+        </span>
+      </div>
+    </div>
+    <!-- MEGA: PICKLES -->
+    <sc-if value="{{ megaPicklesOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #EADFC8;box-shadow:0 24px 40px rgba(42,26,18,.12);animation:drawIn .2s ease both">
+        <div style="max-width:1280px;margin:0 auto;padding:30px 36px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:34px">
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Veg Pickles · Avakaya &amp; more</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 18px">
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Mango Avakaya</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Gongura</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Lemon &amp; Lime</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Tomato Pachadi</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Red Chilli (Korivikaram)</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Amla (Usirikaya)</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Ginger (Allam)</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Mixed Vegetable</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">By taste</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">🌶️ Extra spicy</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Mild &amp; tangy</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">No onion · no garlic</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Oil-free / low oil</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Quick links</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span onClick="{{ goCategory }}" style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Shop all pickles</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Bestsellers</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">New this season</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Pickle combos</span>
+            </div>
+          </div>
+          <div onClick="{{ goCategory }}" style="border-radius:14px;overflow:hidden;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 10px,#EAD9BB 10px,#EAD9BB 20px);position:relative;cursor:pointer;min-height:170px;display:flex;align-items:flex-end;padding:18px">
+            <span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;background:#7A1F2B;color:#FAF4E8;padding:4px 10px;border-radius:999px">Bestseller</span>
+            <div><div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">Mango Avakaya</div><div style="font-size:13px;color:#7A1F2B;font-weight:700">From ₹180</div></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+    <!-- MEGA: SWEETS -->
+    <sc-if value="{{ megaSweetsOpen }}" hint-placeholder-val="{{ false }}">
+      <div style="position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #EADFC8;box-shadow:0 24px 40px rgba(42,26,18,.12);animation:drawIn .2s ease both">
+        <div style="max-width:1280px;margin:0 auto;padding:30px 36px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:34px">
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Mithai · Ghee sweets</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 18px">
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Boondi Laddu</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Ariselu</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Bobbatlu</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Sunnundalu</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Kaja</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Mysore Pak</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Kova / Milk sweets</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer;padding:3px 0" style-hover="color:#7A1F2B">Dry fruit laddu</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Occasions</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Sankranti box</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Diwali gifting</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Wedding trays</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Sugar-free range</span>
+            </div>
+          </div>
+          <div>
+            <div style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Quick links</div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span onClick="{{ goCategory }}" style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Shop all sweets</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Bestsellers</span>
+              <span style="font-size:14px;color:#3a2418;cursor:pointer" style-hover="color:#7A1F2B">Made-to-order</span>
+            </div>
+          </div>
+          <div onClick="{{ goGifts }}" style="border-radius:14px;overflow:hidden;background:#7A1F2B;position:relative;cursor:pointer;min-height:170px;display:flex;align-items:flex-end;padding:18px">
+            <span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;background:#E1A83A;color:#3a2410;padding:4px 10px;border-radius:999px">Festival</span>
+            <div><div style="font-family:'Newsreader',serif;font-size:20px;color:#FAF4E8">Sankranti Sweet Box</div><div style="font-size:13px;color:#E1A83A;font-weight:700">From ₹699</div></div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+  </header>
+
+  <!-- ============ SCREEN ROUTER ============ -->
+  <main>
+
+  <!-- NON-VEG PROVIDER DISCLOSURE (all non-veg screens) -->
+  <sc-if value="{{ showProviderBanner }}" hint-placeholder-val="{{ false }}">
+  <div style="background:#2a1812;border-bottom:1px solid #3a2a1f">
+    <div style="max-width:1280px;margin:0 auto;padding:11px 36px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <span style="display:flex;align-items:center;gap:7px;color:#E1A83A;font-size:12px;font-weight:700;letter-spacing:.04em"><i class="ph-fill ph-storefront"></i>Partner Kitchen</span>
+      <span style="font-size:13px;color:#d9c3b1">Non-veg items are prepared, packed &amp; dispatched by <strong style="color:#FAF4E8">our network of certified partner kitchens</strong> across Andhra — billed &amp; shipped separately from veg orders.</span>
+      <span style="margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:#9a8569"><i class="ph ph-seal-check" style="color:#2F5A3A;font-size:15px"></i>All FSSAI-certified</span>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= HOME ================= -->
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+  <div data-screen-label="Homepage">
+
+    <!-- HERO BANNER (auto-moving) -->
+    <sc-if value="{{ isVeg }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width:1280px;margin:18px auto 0;padding:0 36px">
+      <div style="position:relative;border-radius:22px;overflow:hidden;height:520px;background:#7A1F2B">
+        <!-- slide 0 -->
+        <div style="{{ hero0 }}">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 14px,#E7D6B6 14px,#E7D6B6 28px);animation:kb 8s ease-in-out infinite alternate"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,244,232,.96) 0%,rgba(250,244,232,.82) 38%,rgba(250,244,232,0) 70%)"></div>
+          <div style="position:relative;height:100%;max-width:560px;display:flex;flex-direction:column;justify-content:center;padding:0 56px">
+            <div style="display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #E3D6BC;border-radius:999px;padding:6px 14px;width:fit-content;margin-bottom:20px"><span style="width:7px;height:7px;border-radius:50%;background:#E1A83A"></span><span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7A1F2B">Sankranti Special · Jan 14</span></div>
+            <h1 style="font-family:'Newsreader',serif;font-size:54px;line-height:1.04;color:#7A1F2B;font-weight:500">The taste of <span style="font-style:italic">home</span>, hand-packed for the harvest.</h1>
+            <p style="font-size:16px;color:#6b5544;line-height:1.7;margin-top:16px;max-width:400px">Festival sweets, fresh ariselu &amp; podi hampers — made in small batches, delivered across India.</p>
+            <div style="display:flex;gap:12px;margin-top:28px">
+              <button onClick="{{ goGifts }}" style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:14px 28px;border-radius:11px;cursor:pointer;transition:background .15s" style-hover="background:#5E141F">Shop Sankranti box</button>
+              <button onClick="{{ goCategory }}" style="font-family:inherit;background:#fff;color:#7A1F2B;border:1.5px solid #7A1F2B;font-weight:700;font-size:15px;padding:12.5px 26px;border-radius:11px;cursor:pointer">Explore sweets</button>
+            </div>
+          </div>
+        </div>
+        <!-- slide 1 -->
+        <div style="{{ hero1 }}">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#7d2835,#7d2835 14px,#731a28 14px,#731a28 28px);animation:kb 8s ease-in-out infinite alternate"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(94,20,31,0) 30%,rgba(94,20,31,.6) 60%,rgba(94,20,31,.95) 100%)"></div>
+          <div style="position:relative;height:100%;max-width:560px;margin-left:auto;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;padding:0 56px">
+            <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid #E1A83A;border-radius:999px;padding:6px 14px;width:fit-content;margin-bottom:20px"><span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E1A83A">The Avakaya Collection</span></div>
+            <h1 style="font-family:'Newsreader',serif;font-size:54px;line-height:1.04;color:#FAF4E8;font-weight:500">Ten days of sun.<br><span style="font-style:italic;color:#E1A83A">A lifetime of memory.</span></h1>
+            <p style="font-size:16px;color:#e8d3c4;line-height:1.7;margin-top:16px;max-width:380px">Cold-pressed sesame oil, sun-dried chillies, hand-cut mango. Matured the slow way.</p>
+            <button onClick="{{ goCategory }}" style="font-family:inherit;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:15px;padding:14px 28px;border-radius:11px;cursor:pointer;margin-top:28px;transition:background .15s" style-hover="background:#C8902A">Shop pickles</button>
+          </div>
+        </div>
+        <!-- slide 2 -->
+        <div style="{{ hero2 }}">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#23150e,#23150e 14px,#2c1b11 14px,#2c1b11 28px);animation:kb 8s ease-in-out infinite alternate"></div>
+          <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,21,14,.95) 0%,rgba(35,21,14,.5) 45%,rgba(35,21,14,0) 75%)"></div>
+          <div style="position:relative;height:100%;max-width:560px;display:flex;flex-direction:column;justify-content:center;padding:0 56px">
+            <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid #E1A83A;border-radius:999px;padding:6px 14px;width:fit-content;margin-bottom:20px"><span style="font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#E1A83A">Gift Boxes &amp; Combos</span></div>
+            <h1 style="font-family:'Newsreader',serif;font-size:54px;line-height:1.04;color:#FAF4E8;font-weight:500">Send a little<br><span style="font-style:italic;color:#E1A83A">Andhra</span> anywhere.</h1>
+            <p style="font-size:16px;color:#d9c3b1;line-height:1.7;margin-top:16px;max-width:380px">Curated hampers of pickles, sweets &amp; podulu — packed to travel, made to impress.</p>
+            <button onClick="{{ goGifts }}" style="font-family:inherit;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:15px;padding:14px 28px;border-radius:11px;cursor:pointer;margin-top:28px;transition:background .15s" style-hover="background:#C8902A">Build a hamper</button>
+          </div>
+        </div>
+        <!-- arrows -->
+        <span onClick="{{ prevHero }}" style="position:absolute;left:18px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#7A1F2B;font-size:20px;z-index:5"><i class="ph ph-caret-left"></i></span>
+        <span onClick="{{ nextHero }}" style="position:absolute;right:18px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#7A1F2B;font-size:20px;z-index:5"><i class="ph ph-caret-right"></i></span>
+        <!-- dots -->
+        <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:9px;z-index:5">
+          <sc-for list="{{ heroDots }}" as="d" hint-placeholder-count="3"><span onClick="{{ d.go }}" style="{{ d.style }}"></span></sc-for>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- NON-VEG HERO -->
+    <sc-if value="{{ isNonVeg }}" hint-placeholder-val="{{ false }}">
+    <section style="max-width:1280px;margin:18px auto 0;padding:0 36px">
+      <div style="position:relative;border-radius:22px;overflow:hidden;height:480px;background:linear-gradient(115deg,#4a0f18 0%,#5E141F 42%,#7A1F2B 100%);display:flex;align-items:center">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 82% 28%,rgba(225,168,58,.22),transparent 46%)"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 10% 90%,rgba(0,0,0,.35),transparent 50%)"></div>
+        <div style="position:absolute;right:56px;top:50%;transform:translateY(-50%);width:312px;height:312px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#8a3340,#5e1620 70%);box-shadow:inset 0 2px 20px rgba(0,0,0,.3),0 20px 50px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;border:1px solid rgba(225,168,58,.25)"><span style="font-family:ui-monospace,monospace;font-size:11px;color:#e7bd92;text-align:center;letter-spacing:.04em">PRODUCT SHOT<br>chicken pickle in jar</span></div>
+        <div style="position:absolute;right:40px;bottom:34px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.3);border:1px solid rgba(225,168,58,.3);border-radius:999px;padding:7px 14px"><i class="ph-fill ph-storefront" style="color:#E1A83A;font-size:15px"></i><span style="font-size:12px;color:#f0dccb;font-weight:600">Coastal Andhra Kitchen</span></div>
+        <div style="position:relative;max-width:560px;padding:0 56px">
+          <div style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(225,168,58,.5);border-radius:999px;padding:6px 14px;width:fit-content;margin-bottom:22px"><span style="width:8px;height:8px;border-radius:50%;background:#E1A83A"></span><span style="font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#E1A83A">Non-Veg · Partner Kitchen</span></div>
+          <h1 style="font-family:'Newsreader',serif;font-size:56px;line-height:1.05;color:#FAF4E8;font-weight:500">Andhra non-veg,<br><span style="font-style:italic;color:#E1A83A">slow-cooked &amp; bold.</span></h1>
+          <p style="font-size:16px;color:#e8cdbb;line-height:1.7;margin-top:18px;max-width:400px">Chicken, mutton &amp; coastal seafood pickles — in traditional masala, hand-packed by our certified partner kitchen.</p>
+          <div style="display:flex;gap:12px;margin-top:28px">
+            <button onClick="{{ goCategory }}" style="font-family:inherit;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:15px;padding:14px 28px;border-radius:11px;cursor:pointer;transition:background .15s" style-hover="background:#C8902A">Shop non-veg</button>
+            <button onClick="{{ setVeg }}" style="font-family:inherit;background:transparent;color:#FAF4E8;border:1.5px solid rgba(250,244,232,.4);font-weight:700;font-size:15px;padding:12.5px 26px;border-radius:11px;cursor:pointer">Back to Veg store</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- CATEGORY TILES -->
+    <section style="max-width:1280px;margin:64px auto 0;padding:0 36px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:26px">
+        <div>
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:6px">Shop by category</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:36px;color:#2A1A12;font-weight:500">Straight from an Andhra kitchen</h2>
+        </div>
+        <span onClick="{{ goCategory }}" style="font-size:14px;font-weight:700;color:#7A1F2B;cursor:pointer;display:flex;align-items:center;gap:6px">View all<i class="ph ph-arrow-right"></i></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:16px">
+        <sc-for list="{{ categories }}" as="c" hint-placeholder-count="6">
+          <div onClick="{{ c.go }}" style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:22px 14px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s" style-hover="transform:translateY(-5px);box-shadow:0 16px 30px rgba(122,31,43,.12);border-color:#E1A83A">
+            <div style="width:62px;height:62px;border-radius:50%;background:{{ c.bg }};display:flex;align-items:center;justify-content:center;margin:0 auto 14px;color:{{ c.fg }};font-size:30px"><i class="{{ c.icon }}"></i></div>
+            <div style="font-family:'Newsreader',serif;font-size:17px;color:#2A1A12;line-height:1.2">{{ c.name }}</div>
+            <div style="font-size:12px;color:#9a8569;margin-top:4px">{{ c.count }}</div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- QUALITY PARTNER KITCHENS (veg + non-veg) -->
+    <section style="max-width:1280px;margin:64px auto 0;padding:0 36px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:6px">Our collaborators across Andhra</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:36px;color:#2A1A12;font-weight:500">Quality partner kitchens</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span onClick="{{ provPrev }}" style="width:42px;height:42px;border-radius:50%;border:1.5px solid #E3D6BC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#C0463A;font-size:18px">‹</span>
+          <span onClick="{{ provNext }}" style="width:42px;height:42px;border-radius:50%;border:1.5px solid #E3D6BC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#C0463A;font-size:18px">›</span>
+        </div>
+      </div>
+      <div ref="{{ provRef }}" class="apn-scroll" style="display:flex;gap:20px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x mandatory">
+        <sc-for list="{{ providers }}" as="pv" hint-placeholder-count="4">
+          <div style="flex:0 0 300px;scroll-snap-align:start;background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden">
+            <div onClick="{{ pv.go }}" style="{{ pv.plateStyle }}">
+              <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05),rgba(255,255,255,.05) 12px,transparent 12px,transparent 24px)"></div>
+              <div style="position:relative;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;color:#C0463A;font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.25)"><i class="ph-fill ph-play"></i></div>
+              <span style="position:absolute;top:12px;left:12px;font-size:11px;font-weight:700;color:#fff;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px"><i class="ph ph-map-pin"></i> {{ pv.city }}</span>
+              <span style="position:absolute;bottom:12px;right:12px;font-size:11px;font-weight:700;color:#3a2410;background:#E1A83A;border-radius:999px;padding:4px 10px"><i class="ph-fill ph-video-camera"></i> Facility tour</span>
+            </div>
+            <div style="padding:18px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">{{ pv.name }}</div>
+                <span style="display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#C8902A"><i class="ph-fill ph-star"></i>{{ pv.rating }}</span>
+              </div>
+              <div style="font-size:13px;color:#9a8569;margin-top:3px">{{ pv.spec }} · {{ pv.years }}</div>
+              <div style="display:flex;flex-direction:column;gap:7px;margin-top:14px">
+                <sc-for list="{{ pv.quality }}" as="q" hint-placeholder-count="3">
+                  <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph-fill ph-seal-check" style="color:#2F5A3A;font-size:15px"></i>{{ q }}</div>
+                </sc-for>
+              </div>
+              <button onClick="{{ pv.go }}" style="font-family:inherit;width:100%;margin-top:16px;border:1.5px solid #C0463A;background:#fff;color:#C0463A;font-weight:700;font-size:14px;padding:11px;border-radius:10px;cursor:pointer">Shop their items</button>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS CAROUSEL -->
+    <section style="max-width:1280px;margin:72px auto 0;padding:0 36px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:6px">Loved by 12,000+ families</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:36px;color:#2A1A12;font-weight:500">Bestsellers</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span onClick="{{ bestPrev }}" style="width:42px;height:42px;border-radius:50%;border:1.5px solid #E3D6BC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#7A1F2B;font-size:18px" style-hover="border-color:#7A1F2B">‹</span>
+          <span onClick="{{ bestNext }}" style="width:42px;height:42px;border-radius:50%;border:1.5px solid #E3D6BC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#7A1F2B;font-size:18px" style-hover="border-color:#7A1F2B">›</span>
+        </div>
+      </div>
+      <div ref="{{ bestRef }}" class="apn-scroll" style="display:flex;gap:20px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x mandatory">
+        <sc-for list="{{ bestsellers }}" as="p" hint-placeholder-count="5">
+          <dc-import name="Product Card" product="{{ p }}" on-add="{{ addToCart }}" on-open="{{ openProduct }}" hint-size="272px,430px" style="flex:0 0 272px;scroll-snap-align:start"></dc-import>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- TRUST STRIP -->
+    <section style="margin-top:72px;background:#fff;border-top:1px solid #EADFC8;border-bottom:1px solid #EADFC8">
+      <div style="max-width:1280px;margin:0 auto;padding:40px 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px">
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:52px;height:52px;border-radius:50%;background:#F7ECD2;display:flex;align-items:center;justify-content:center;color:#C8902A;font-size:26px;flex:0 0 52px"><i class="ph ph-cooking-pot"></i></div>
+          <div><div style="font-weight:700;font-size:15px;color:#2A1A12">100% Homemade</div><div style="font-size:13px;color:#9a8569;margin-top:2px">Traditional recipes, small batches</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:52px;height:52px;border-radius:50%;background:#EAF0E4;display:flex;align-items:center;justify-content:center;color:#2F5A3A;font-size:26px;flex:0 0 52px"><i class="ph ph-leaf"></i></div>
+          <div><div style="font-weight:700;font-size:15px;color:#2A1A12">No Preservatives</div><div style="font-size:13px;color:#9a8569;margin-top:2px">No added colours or MSG</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:52px;height:52px;border-radius:50%;background:#F3E2DF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-size:26px;flex:0 0 52px"><i class="ph ph-shield-check"></i></div>
+          <div><div style="font-weight:700;font-size:15px;color:#2A1A12">Hygienically Made</div><div style="font-size:13px;color:#9a8569;margin-top:2px">FSSAI-certified kitchen</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px">
+          <div style="width:52px;height:52px;border-radius:50%;background:#F7ECD2;display:flex;align-items:center;justify-content:center;color:#C8902A;font-size:26px;flex:0 0 52px"><i class="ph ph-truck"></i></div>
+          <div><div style="font-weight:700;font-size:15px;color:#2A1A12">Pan-India Delivery</div><div style="font-size:13px;color:#9a8569;margin-top:2px">Free over ₹999 · ships worldwide</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FESTIVAL COUNTDOWN + COMBOS (veg only) -->
+    <sc-if value="{{ isVeg }}" hint-placeholder-val="{{ true }}">
+    <section style="max-width:1280px;margin:72px auto 0;padding:0 36px">
+      <div style="background:#7A1F2B;border-radius:22px;padding:30px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:32px;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 90% 20%,rgba(225,168,58,.18),transparent 40%)"></div>
+        <div style="position:relative">
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:8px">Pre-book now · limited batches</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:32px;color:#FAF4E8;font-weight:500">Sankranti hampers ship before the festival</h2>
+        </div>
+        <div style="position:relative;display:flex;gap:12px;align-items:center">
+          <div style="text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(225,168,58,.4);border-radius:12px;padding:12px 16px;min-width:64px"><div style="font-family:'Newsreader',serif;font-size:30px;color:#FAF4E8;line-height:1">{{ countdown.d }}</div><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#E1A83A;margin-top:4px">days</div></div>
+          <div style="text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(225,168,58,.4);border-radius:12px;padding:12px 16px;min-width:64px"><div style="font-family:'Newsreader',serif;font-size:30px;color:#FAF4E8;line-height:1">{{ countdown.h }}</div><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#E1A83A;margin-top:4px">hrs</div></div>
+          <div style="text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(225,168,58,.4);border-radius:12px;padding:12px 16px;min-width:64px"><div style="font-family:'Newsreader',serif;font-size:30px;color:#FAF4E8;line-height:1">{{ countdown.m }}</div><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#E1A83A;margin-top:4px">min</div></div>
+          <div style="text-align:center;background:rgba(255,255,255,.1);border:1px solid rgba(225,168,58,.4);border-radius:12px;padding:12px 16px;min-width:64px"><div style="font-family:'Newsreader',serif;font-size:30px;color:#FAF4E8;line-height:1">{{ countdown.s }}</div><div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#E1A83A;margin-top:4px">sec</div></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:6px">Better together</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:36px;color:#2A1A12;font-weight:500">Gift boxes &amp; combos</h2>
+        </div>
+        <span onClick="{{ goGifts }}" style="font-size:14px;font-weight:700;color:#7A1F2B;cursor:pointer;display:flex;align-items:center;gap:6px">All hampers<i class="ph ph-arrow-right"></i></span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+        <sc-for list="{{ combos }}" as="c" hint-placeholder-count="4">
+          <div onClick="{{ c.go }}" style="background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 16px 32px rgba(122,31,43,.12)">
+            <div style="position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 10px,#EAD9BB 10px,#EAD9BB 20px);display:flex;align-items:center;justify-content:center">
+              <span style="{{ c.badgeStyle }}">{{ c.tag }}</span>
+              <span style="position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EAF0E4;color:#2F5A3A;border:1px solid #cdddc1">{{ c.savedText }}</span>
+              <span style="font-family:ui-monospace,monospace;font-size:11px;color:#9a8569;text-align:center;padding:0 16px">{{ c.img }}</span>
+            </div>
+            <div style="padding:18px">
+              <div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">{{ c.name }}</div>
+              <div style="font-size:13px;color:#9a8569;margin-top:3px">{{ c.sub }}</div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:12px">
+                <span style="font-family:'Newsreader',serif;font-size:23px;color:#7A1F2B;font-weight:600">₹{{ c.price }}</span>
+                <span style="font-size:14px;color:#b09c7e;text-decoration:line-through">₹{{ c.mrp }}</span>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- NEW ARRIVALS -->
+    <section style="max-width:1280px;margin:72px auto 0;padding:0 36px">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:24px">
+        <div>
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:6px">Fresh this week</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:36px;color:#2A1A12;font-weight:500">New arrivals</h2>
+        </div>
+        <div style="display:flex;gap:8px">
+          <span onClick="{{ newPrev }}" style="width:42px;height:42px;border-radius:50%;border:1.5px solid #E3D6BC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#7A1F2B;font-size:18px" style-hover="border-color:#7A1F2B">‹</span>
+          <span onClick="{{ newNext }}" style="width:42px;height:42px;border-radius:50%;border:1.5px solid #E3D6BC;background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#7A1F2B;font-size:18px" style-hover="border-color:#7A1F2B">›</span>
+        </div>
+      </div>
+      <div ref="{{ newRef }}" class="apn-scroll" style="display:flex;gap:20px;overflow-x:auto;padding:4px 4px 16px;scroll-snap-type:x mandatory">
+        <sc-for list="{{ newArrivals }}" as="p" hint-placeholder-count="5">
+          <dc-import name="Product Card" product="{{ p }}" on-add="{{ addToCart }}" on-open="{{ openProduct }}" hint-size="272px,430px" style="flex:0 0 272px;scroll-snap-align:start"></dc-import>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- PROCESS / STORY (veg only) -->
+    <sc-if value="{{ isVeg }}" hint-placeholder-val="{{ true }}">
+    <section style="margin-top:80px;background:#F4EAD7;border-top:1px solid #EADFC8;border-bottom:1px solid #EADFC8">
+      <div style="max-width:1280px;margin:0 auto;padding:64px 36px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center">
+        <div>
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:10px">Our kitchen, your table</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:38px;color:#2A1A12;font-weight:500;line-height:1.1">Made the slow way — the only way amma would approve.</h2>
+          <div style="display:flex;flex-direction:column;gap:22px;margin-top:30px">
+            <div style="display:flex;gap:16px"><div style="font-family:'Newsreader',serif;font-size:22px;color:#E1A83A;flex:0 0 28px">01</div><div><div style="font-weight:700;font-size:16px;color:#2A1A12">Sourced fresh</div><div style="font-size:14px;color:#6b5544;margin-top:3px;line-height:1.6">Hand-picked mangoes, cold-pressed oils, sun-dried chillies — nothing from a packet.</div></div></div>
+            <div style="display:flex;gap:16px"><div style="font-family:'Newsreader',serif;font-size:22px;color:#E1A83A;flex:0 0 28px">02</div><div><div style="font-weight:700;font-size:16px;color:#2A1A12">Cooked in small batches</div><div style="font-size:14px;color:#6b5544;margin-top:3px;line-height:1.6">Every jar is made by hand in a hygienic home kitchen — never mass-produced.</div></div></div>
+            <div style="display:flex;gap:16px"><div style="font-family:'Newsreader',serif;font-size:22px;color:#E1A83A;flex:0 0 28px">03</div><div><div style="font-weight:700;font-size:16px;color:#2A1A12">Packed &amp; shipped fresh</div><div style="font-size:14px;color:#6b5544;margin-top:3px;line-height:1.6">Sealed within hours and delivered across India and abroad, taste intact.</div></div></div>
+          </div>
+          <button onClick="{{ goAbout }}" style="font-family:inherit;margin-top:30px;background:transparent;color:#7A1F2B;border:1.5px solid #7A1F2B;font-weight:700;font-size:15px;padding:12px 26px;border-radius:11px;cursor:pointer">Read our story</button>
+        </div>
+        <div style="aspect-ratio:5/4;border-radius:18px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 12px,#E7D6B6 12px,#E7D6B6 24px);display:flex;align-items:center;justify-content:center"><span style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;text-align:center">LIFESTYLE IMAGE<br>hands packing a jar / kitchen scene</span></div>
+      </div>
+    </section>
+    </sc-if>
+
+    <!-- TESTIMONIALS + STATS -->
+    <section style="max-width:1280px;margin:80px auto 0;padding:0 36px">
+      <div style="text-align:center;margin-bottom:40px">
+        <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:8px">From our family to yours</div>
+        <h2 style="font-family:'Newsreader',serif;font-size:36px;color:#2A1A12;font-weight:500">What home tastes like, in their words</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <sc-for list="{{ testimonials }}" as="t" hint-placeholder-count="3">
+          <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:28px">
+            <div style="color:#E1A83A;font-size:15px;margin-bottom:14px"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i></div>
+            <p style="font-family:'Newsreader',serif;font-size:18px;line-height:1.55;color:#3a2418">“{{ t.q }}”</p>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:22px">
+              <div style="width:40px;height:40px;border-radius:50%;background:#F1E6CF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-weight:700;font-family:'Newsreader',serif">{{ t.n }}</div>
+              <div><div style="font-weight:700;font-size:14px;color:#2A1A12">{{ t.n }}</div><div style="font-size:12px;color:#9a8569">{{ t.loc }}</div></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:20px;margin-top:40px">
+        <!-- LIVE ORDERS FEED -->
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:26px 28px">
+          <div style="display:flex;align-items:center;gap:9px;margin-bottom:18px">
+            <span style="position:relative;width:9px;height:9px;border-radius:50%;background:#2F5A3A"><span style="position:absolute;inset:-5px;border-radius:50%;background:#2F5A3A;opacity:.25;animation:floaty 1.6s ease-in-out infinite"></span></span>
+            <span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#2F5A3A;font-weight:700">Live orders</span>
+            <span style="font-size:13px;color:#9a8569;margin-left:auto">updating in real time</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <sc-for list="{{ recentOrders }}" as="o" hint-placeholder-count="4">
+              <div style="display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #F4EAD7">
+                <div style="width:42px;height:42px;border-radius:50%;background:#F1E6CF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-weight:700;font-family:'Newsreader',serif;font-size:18px;flex:0 0 42px">{{ o.initial }}</div>
+                <div style="flex:1;min-width:0">
+                  <div style="font-size:14px;color:#2A1A12"><strong>{{ o.n }}</strong> <span style="color:#9a8569">ordered</span></div>
+                  <div style="font-size:13px;color:#7A1F2B;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ o.item }}</div>
+                </div>
+                <div style="text-align:right;flex:0 0 auto">
+                  <div style="font-size:12px;color:#9a8569"><i class="ph ph-map-pin" style="font-size:12px"></i> {{ o.city }}</div>
+                  <div style="font-size:11px;color:#2F5A3A;font-weight:700;margin-top:3px">{{ o.ago }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <!-- ANIMATED COUNTERS -->
+        <div ref="{{ statsRef }}" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div style="background:#7A1F2B;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center"><div style="font-family:'Newsreader',serif;font-size:42px;color:#FAF4E8;line-height:1">{{ stat.fam }}</div><div style="font-size:13px;color:#e8c9a0;margin-top:6px">Happy families served</div></div>
+          <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center"><div style="font-family:'Newsreader',serif;font-size:42px;color:#7A1F2B;line-height:1">{{ stat.ord }}</div><div style="font-size:13px;color:#9a8569;margin-top:6px">Orders delivered fresh</div></div>
+          <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center"><div style="font-family:'Newsreader',serif;font-size:42px;color:#7A1F2B;line-height:1">{{ stat.cou }}</div><div style="font-size:13px;color:#9a8569;margin-top:6px">Countries shipped to</div></div>
+          <div style="background:#E1A83A;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:center"><div style="font-family:'Newsreader',serif;font-size:42px;color:#3a2410;line-height:1">{{ stat.rat }}★</div><div style="font-size:13px;color:#5a3a18;margin-top:6px;font-weight:600">Average rating</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section style="max-width:1280px;margin:80px auto 0;padding:0 36px">
+      <div style="background:#2A1A12;border-radius:22px;padding:56px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:30px;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 15% 30%,rgba(225,168,58,.16),transparent 45%)"></div>
+        <div style="position:relative;max-width:460px">
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:10px">Get 10% off your first order</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:34px;color:#FAF4E8;font-weight:500;line-height:1.1">Join the table. Recipes, new batches &amp; festival drops.</h2>
+        </div>
+        <div style="position:relative;display:flex;gap:10px;flex-wrap:wrap">
+          <input placeholder="you@email.com" style="font-family:inherit;font-size:15px;padding:15px 18px;border:1px solid #5a4636;border-radius:11px;background:#3a2a1f;color:#FAF4E8;width:280px" />
+          <button style="font-family:inherit;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:15px;padding:15px 26px;border-radius:11px;cursor:pointer;transition:background .15s" style-hover="background:#C8902A">Subscribe</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+  </sc-if>
+
+  <!-- ================= CATEGORY ================= -->
+  <sc-if value="{{ isCategory }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Category" style="max-width:1280px;margin:0 auto;padding:26px 36px 0">
+    <div style="font-size:13px;color:#9a8569;margin-bottom:18px"><span onClick="{{ goHome }}" style="cursor:pointer">Home</span> · <span style="color:#5A3A22">Shop all</span></div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:24px">
+      <div>
+        <h1 style="font-family:'Newsreader',serif;font-size:38px;color:#2A1A12;font-weight:500">The Pantry</h1>
+        <div style="font-size:14px;color:#9a8569;margin-top:4px">{{ resultCount }} products · all 100% pure veg</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:13px;color:#9a8569">Sort</span>
+        <select value="{{ sortValue }}" onChange="{{ setSort }}" style="font-family:inherit;font-size:14px;font-weight:600;color:#5A3A22;padding:10px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#fff;cursor:pointer">
+          <option>Popular</option><option>Price ↑</option><option>Price ↓</option><option>Rating</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:248px 1fr;gap:28px;padding-bottom:40px">
+      <!-- FILTER SIDEBAR -->
+      <aside style="position:sticky;top:96px;align-self:start">
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:22px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7A1F2B;font-weight:700;margin-bottom:16px"><i class="ph ph-sliders-horizontal"></i>Filters</div>
+          <div style="font-size:13px;font-weight:700;color:#5A3A22;margin-bottom:10px">Category</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:22px">
+            <sc-for list="{{ catChips }}" as="c" hint-placeholder-count="6"><span onClick="{{ c.set }}" style="{{ c.style }}">{{ c.label }}</span></sc-for>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:#5A3A22;margin-bottom:10px">Diet</div>
+          <div style="display:flex;align-items:center;gap:10px;background:#EAF0E4;border:1px solid #cdddc1;border-radius:10px;padding:10px 12px;margin-bottom:22px"><span style="width:18px;height:18px;border:2px solid #2F5A3A;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A3A"></span></span><span style="font-size:13px;font-weight:700;color:#2F5A3A">Pure Veg only</span></div>
+          <div style="font-size:13px;font-weight:700;color:#5A3A22;margin-bottom:12px">Weight</div>
+          <div style="display:flex;gap:7px;margin-bottom:22px"><span style="font-size:12px;font-weight:600;padding:7px 12px;border-radius:8px;border:1.5px solid #E3D6BC;background:#fff;color:#5A3A22;cursor:pointer">250g</span><span style="font-size:12px;font-weight:600;padding:7px 12px;border-radius:8px;border:1.5px solid #E3D6BC;background:#fff;color:#5A3A22;cursor:pointer">500g</span><span style="font-size:12px;font-weight:600;padding:7px 12px;border-radius:8px;border:1.5px solid #E3D6BC;background:#fff;color:#5A3A22;cursor:pointer">1kg</span></div>
+          <div style="font-size:13px;font-weight:700;color:#5A3A22;margin-bottom:12px">Price range</div>
+          <input type="range" min="100" max="1000" value="600" style="width:100%;accent-color:#7A1F2B" /><div style="display:flex;justify-content:space-between;font-size:12px;color:#9a8569;margin-top:6px"><span>₹100</span><span>₹1000</span></div>
+        </div>
+      </aside>
+      <!-- PRODUCT GRID -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-self:start">
+        <sc-for list="{{ filteredProducts }}" as="p" hint-placeholder-count="9">
+          <dc-import name="Product Card" product="{{ p }}" on-add="{{ addToCart }}" on-open="{{ openProduct }}" hint-size="100%,430px"></dc-import>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= PRODUCT DETAIL ================= -->
+  <sc-if value="{{ isProduct }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Product detail" style="max-width:1180px;margin:0 auto;padding:26px 36px 0">
+    <div style="font-size:13px;color:#9a8569;margin-bottom:20px"><span onClick="{{ goHome }}" style="cursor:pointer">Home</span> · <span onClick="{{ goCategory }}" style="cursor:pointer">Pickles</span> · <span style="color:#5A3A22">{{ dp.name }}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px">
+      <!-- GALLERY -->
+      <div style="position:sticky;top:96px;align-self:start">
+        <div style="position:relative;aspect-ratio:1/1;border-radius:18px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 14px,#E7D6B6 14px,#E7D6B6 28px);display:flex;align-items:center;justify-content:center">
+          <span style="position:absolute;top:16px;left:16px;width:26px;height:26px;border:2px solid #2F5A3A;border-radius:5px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:11px;height:11px;border-radius:50%;background:#2F5A3A"></span></span>
+          <span style="font-family:ui-monospace,monospace;font-size:12px;color:#9a8569;text-align:center;padding:0 30px">{{ dp.img }}</span>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:14px">
+          <div style="flex:1;aspect-ratio:1/1;border-radius:12px;border:2px solid #7A1F2B;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#E7D6B6 8px,#E7D6B6 16px)"></div>
+          <div style="flex:1;aspect-ratio:1/1;border-radius:12px;border:1px solid #EADFC8;background:repeating-linear-gradient(-45deg,#EFE3CC,#EFE3CC 8px,#E7D6B6 8px,#E7D6B6 16px)"></div>
+          <div style="flex:1;aspect-ratio:1/1;border-radius:12px;border:1px solid #EADFC8;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#E7D6B6 8px,#E7D6B6 16px)"></div>
+          <div style="flex:1;aspect-ratio:1/1;border-radius:12px;border:1px solid #EADFC8;background:#7A1F2B;display:flex;align-items:center;justify-content:center;color:#FAF4E8;font-size:18px"><i class="ph ph-play"></i></div>
+        </div>
+      </div>
+      <!-- INFO -->
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:8px;background:#EAF0E4;border:1px solid #cdddc1;border-radius:999px;padding:5px 12px;margin-bottom:14px"><span style="width:16px;height:16px;border:2px solid #2F5A3A;border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:6px;height:6px;border-radius:50%;background:#2F5A3A"></span></span><span style="font-size:12px;font-weight:700;color:#2F5A3A">Pure Veg</span></div>
+        <h1 style="font-family:'Newsreader',serif;font-size:42px;color:#2A1A12;font-weight:500;line-height:1.08">{{ dp.name }}</h1>
+        <div style="font-size:16px;color:#9a8569;margin-top:6px">{{ dp.sub }}</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-top:14px;color:#E1A83A;font-size:15px"><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i><span style="color:#5A3A22;font-weight:600;margin-left:2px">{{ dp.rating }}</span><span style="color:#9a8569">· {{ dp.reviews }} reviews</span></div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-top:22px"><span style="font-family:'Newsreader',serif;font-size:40px;color:#7A1F2B;font-weight:600">₹{{ dp.price }}</span><span style="font-size:14px;color:#9a8569">incl. taxes · per {{ dp.qty }} pack</span></div>
+        <div style="font-size:13px;font-weight:700;color:#5A3A22;margin:24px 0 10px">Select weight</div>
+        <div style="display:flex;gap:10px">
+          <sc-for list="{{ dWeights }}" as="w" hint-placeholder-count="3">
+            <div onClick="{{ w.select }}" style="{{ w.style }}"><div style="{{ w.nameStyle }}">{{ w.label }}</div><div style="font-size:13px;color:#9a8569;margin-top:2px">₹{{ w.price }}</div></div>
+          </sc-for>
+        </div>
+        <div style="display:flex;gap:14px;align-items:center;margin-top:24px">
+          <div style="display:inline-flex;align-items:center;border:1.5px solid #E3D6BC;border-radius:11px;overflow:hidden"><span onClick="{{ decDQty }}" style="width:46px;height:50px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer;font-size:18px"><i class="ph ph-minus"></i></span><span style="width:44px;text-align:center;font-weight:700;font-size:17px">{{ dp.qty }}</span><span onClick="{{ incDQty }}" style="width:46px;height:50px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer;font-size:18px;background:#FAF4E8"><i class="ph ph-plus"></i></span></div>
+          <button onClick="{{ dAdd }}" style="font-family:inherit;flex:1;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:16px;padding:15px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .15s" style-hover="background:#5E141F"><i class="ph ph-shopping-bag-open" style="font-size:19px"></i>Add to cart</button>
+        </div>
+        <button onClick="{{ dBuy }}" style="font-family:inherit;width:100%;margin-top:12px;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:16px;padding:15px;border-radius:11px;cursor:pointer;transition:background .15s" style-hover="background:#C8902A">Buy now</button>
+        <div style="display:flex;gap:20px;margin-top:24px;padding-top:22px;border-top:1px solid #EADFC8">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph ph-truck" style="color:#7A1F2B;font-size:18px"></i>Ships in 2–3 days</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph ph-leaf" style="color:#2F5A3A;font-size:18px"></i>No preservatives</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph ph-shield-check" style="color:#7A1F2B;font-size:18px"></i>FSSAI certified</div>
+        </div>
+        <!-- ACCORDIONS -->
+        <div style="margin-top:24px;border-top:1px solid #EADFC8">
+          <sc-for list="{{ accItems }}" as="a" hint-placeholder-count="3">
+            <div style="border-bottom:1px solid #EADFC8">
+              <div onClick="{{ a.toggle }}" style="display:flex;align-items:center;justify-content:space-between;padding:18px 0;cursor:pointer"><span style="font-weight:700;font-size:15px;color:#2A1A12">{{ a.t }}</span><i class="{{ a.icon }}" style="color:#7A1F2B;font-size:18px"></i></div>
+              <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}"><div style="font-size:14px;line-height:1.7;color:#6b5544;padding:0 0 18px">{{ a.c }}</div></sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <!-- FREQUENTLY BOUGHT TOGETHER -->
+    <section style="margin-top:64px">
+      <h2 style="font-family:'Newsreader',serif;font-size:28px;color:#2A1A12;font-weight:500;margin-bottom:20px">Frequently bought together</h2>
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:26px;display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:16px;flex:1">
+          <sc-for list="{{ fbtItems }}" as="f" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:16px">
+              <div style="text-align:center">
+                <div style="position:relative;width:96px;height:96px;border-radius:12px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#E7D6B6 8px,#E7D6B6 16px)"><span onClick="{{ f.toggle }}" style="position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:6px;background:{{ f.checkBg }};border:1.5px solid #7A1F2B;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;cursor:pointer">{{ f.check }}</span></div>
+                <div style="font-size:13px;font-weight:600;color:#2A1A12;margin-top:8px;max-width:96px">{{ f.name }}</div>
+                <div style="font-size:13px;color:#7A1F2B;font-weight:700">₹{{ f.price }}</div>
+              </div>
+              <span style="color:#c9b08c;font-size:22px">+</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:13px;color:#9a8569">Total for selected</div>
+          <div style="font-family:'Newsreader',serif;font-size:30px;color:#7A1F2B;font-weight:600;margin:4px 0 12px">₹{{ fbtTotal }}</div>
+          <button style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px 24px;border-radius:11px;cursor:pointer">Add bundle to cart</button>
+        </div>
+      </div>
+    </section>
+    <!-- RELATED -->
+    <section style="margin-top:56px">
+      <h2 style="font-family:'Newsreader',serif;font-size:28px;color:#2A1A12;font-weight:500;margin-bottom:20px">You may also like</h2>
+      <div class="apn-scroll" style="display:flex;gap:20px;overflow-x:auto;padding:4px 4px 16px">
+        <sc-for list="{{ related }}" as="p" hint-placeholder-count="5"><dc-import name="Product Card" product="{{ p }}" on-add="{{ addToCart }}" on-open="{{ openProduct }}" hint-size="262px,430px" style="flex:0 0 262px"></dc-import></sc-for>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ================= CART PAGE ================= -->
+  <sc-if value="{{ isCart }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Cart" style="max-width:1180px;margin:0 auto;padding:26px 36px 0">
+    <h1 style="font-family:'Newsreader',serif;font-size:38px;color:#2A1A12;font-weight:500;margin-bottom:24px">Your cart</h1>
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:28px">
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:8px 26px">
+        <sc-for list="{{ cartItems }}" as="it" hint-placeholder-count="2">
+          <div style="display:flex;gap:18px;padding:22px 0;border-bottom:1px solid #F1E6CF;align-items:center">
+            <div style="width:92px;height:92px;flex:0 0 92px;border-radius:14px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#E7D6B6 8px,#E7D6B6 16px);position:relative"><span style="position:absolute;top:7px;left:7px;width:18px;height:18px;border:2px solid #2F5A3A;border-radius:3px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:7px;height:7px;border-radius:50%;background:#2F5A3A"></span></span></div>
+            <div style="flex:1"><div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">{{ it.name }}</div><div style="font-size:13px;color:#9a8569;margin-top:2px">{{ it.weight }} · ₹{{ it.price }}</div></div>
+            <div style="display:inline-flex;align-items:center;border:1.5px solid #E3D6BC;border-radius:10px"><span onClick="{{ it.dec }}" style="width:38px;height:40px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer"><i class="ph ph-minus"></i></span><span style="width:36px;text-align:center;font-weight:700">{{ it.qty }}</span><span onClick="{{ it.inc }}" style="width:38px;height:40px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer"><i class="ph ph-plus"></i></span></div>
+            <div style="font-family:'Newsreader',serif;font-size:20px;color:#7A1F2B;font-weight:600;width:80px;text-align:right">₹{{ it.line }}</div>
+            <span onClick="{{ it.remove }}" style="color:#b09c7e;cursor:pointer;font-size:18px" style-hover="color:#C0463A"><i class="ph ph-trash"></i></span>
+          </div>
+        </sc-for>
+        <div onClick="{{ goCategory }}" style="padding:20px 0;font-size:14px;font-weight:700;color:#7A1F2B;cursor:pointer;display:flex;align-items:center;gap:8px"><i class="ph ph-arrow-left"></i>Continue shopping</div>
+      </div>
+      <div style="align-self:start;position:sticky;top:96px">
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:26px">
+          <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;margin-bottom:18px">Order summary</div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22;margin-bottom:12px"><span>Subtotal</span><span style="font-weight:700">₹{{ cartSubtotal }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22;margin-bottom:12px"><span>Delivery</span><span style="font-weight:700;color:#2F5A3A">{{ cartShipText }}</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;border-top:1px solid #EADFC8;margin-top:6px"><span style="font-size:15px;font-weight:700;color:#2A1A12">Total</span><span style="font-family:'Newsreader',serif;font-size:28px;color:#7A1F2B;font-weight:600">₹{{ cartTotal }}</span></div>
+          <button onClick="{{ goCheckout }}" style="font-family:inherit;width:100%;margin-top:20px;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:16px;padding:15px;border-radius:11px;cursor:pointer;transition:background .15s" style-hover="background:#C8902A">Proceed to checkout</button>
+          <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font-size:12px;color:#9a8569"><i class="ph ph-lock-simple"></i>Secure checkout · UPI, cards, COD</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= CHECKOUT ================= -->
+  <sc-if value="{{ isCheckout }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Checkout" style="max-width:1100px;margin:0 auto;padding:26px 36px 0">
+    <h1 style="font-family:'Newsreader',serif;font-size:34px;color:#2A1A12;font-weight:500;margin-bottom:24px">Checkout</h1>
+    <!-- stepper -->
+    <div style="display:flex;align-items:center;gap:0;margin-bottom:32px;max-width:520px">
+      <sc-for list="{{ coSteps }}" as="st" hint-placeholder-count="3">
+        <div onClick="{{ st.go }}" style="display:flex;align-items:center;gap:10px;cursor:pointer"><span style="{{ st.dotStyle }}">{{ st.mark }}</span><span style="{{ st.labelStyle }}">{{ st.t }}</span></div>
+        <span style="{{ st.barStyle }}"></span>
+      </sc-for>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:28px">
+      <div style="background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:30px">
+        <!-- STEP 1 ADDRESS -->
+        <sc-if value="{{ coStep1 }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;margin-bottom:20px">Delivery address</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+            <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Full name</span><input placeholder="Lakshmi Devi" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+            <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Phone</span><input placeholder="+91 98480 00000" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+            <label style="display:flex;flex-direction:column;gap:7px;grid-column:span 2"><span style="font-size:12px;font-weight:700;color:#5A3A22">Address line</span><input placeholder="Flat / House no, street, area" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+            <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:700;color:#5A3A22">City</span><input placeholder="Hyderabad" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+            <label style="display:flex;flex-direction:column;gap:7px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Pincode</span><input placeholder="500033" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+          </div>
+        </sc-if>
+        <!-- STEP 2 DELIVERY -->
+        <sc-if value="{{ coStep2 }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;margin-bottom:20px">Delivery method</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #7A1F2B;background:#FBF1DE;border-radius:12px;padding:16px"><span style="width:20px;height:20px;border-radius:50%;border:6px solid #7A1F2B"></span><div style="flex:1"><div style="font-weight:700;color:#2A1A12">Standard · 2–3 days</div><div style="font-size:13px;color:#9a8569">Freshly packed, insulated shipping</div></div><div style="font-weight:700;color:#2F5A3A">FREE</div></div>
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #E3D6BC;border-radius:12px;padding:16px"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #c9b08c"></span><div style="flex:1"><div style="font-weight:700;color:#2A1A12">Express · next day</div><div style="font-size:13px;color:#9a8569">Metro cities only</div></div><div style="font-weight:700;color:#5A3A22">₹120</div></div>
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #E3D6BC;border-radius:12px;padding:16px"><span style="width:20px;height:20px;border-radius:50%;border:2px solid #c9b08c"></span><div style="flex:1"><div style="font-weight:700;color:#2A1A12">Scheduled · pick a date</div><div style="font-size:13px;color:#9a8569">Great for festival gifting</div></div><div style="font-weight:700;color:#5A3A22">₹80</div></div>
+          </div>
+        </sc-if>
+        <!-- STEP 3 PAYMENT -->
+        <sc-if value="{{ coStep3 }}" hint-placeholder-val="{{ false }}">
+          <div style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;margin-bottom:20px">Payment</div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #7A1F2B;background:#FBF1DE;border-radius:12px;padding:16px"><i class="ph ph-device-mobile" style="color:#7A1F2B;font-size:22px"></i><div style="flex:1"><div style="font-weight:700;color:#2A1A12">UPI</div><div style="font-size:13px;color:#9a8569">GPay, PhonePe, Paytm</div></div><span style="width:18px;height:18px;border-radius:50%;border:5px solid #7A1F2B"></span></div>
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #E3D6BC;border-radius:12px;padding:16px"><i class="ph ph-credit-card" style="color:#7A1F2B;font-size:22px"></i><div style="flex:1"><div style="font-weight:700;color:#2A1A12">Credit / Debit card</div><div style="font-size:13px;color:#9a8569">Visa, Mastercard, Rupay</div></div></div>
+            <div style="display:flex;align-items:center;gap:14px;border:1.5px solid #E3D6BC;border-radius:12px;padding:16px"><i class="ph ph-money" style="color:#7A1F2B;font-size:22px"></i><div style="flex:1"><div style="font-weight:700;color:#2A1A12">Cash on delivery</div><div style="font-size:13px;color:#9a8569">Pay when it arrives</div></div></div>
+          </div>
+        </sc-if>
+        <div style="display:flex;justify-content:space-between;margin-top:28px">
+          <button onClick="{{ coBack }}" style="font-family:inherit;background:transparent;border:1.5px solid #E3D6BC;color:#7A1F2B;font-weight:700;font-size:15px;padding:12px 24px;border-radius:11px;cursor:pointer">Back</button>
+          <button onClick="{{ coNext }}" style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:15px;padding:13px 28px;border-radius:11px;cursor:pointer">{{ coNextLabel }}</button>
+        </div>
+      </div>
+      <div style="align-self:start;position:sticky;top:96px;background:#fff;border:1px solid #EADFC8;border-radius:18px;padding:26px">
+        <div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12;margin-bottom:16px">Summary</div>
+        <sc-for list="{{ cartItems }}" as="it" hint-placeholder-count="2"><div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22;margin-bottom:10px"><span>{{ it.name }} <span style="color:#9a8569">×{{ it.qty }}</span></span><span style="font-weight:700">₹{{ it.line }}</span></div></sc-for>
+        <div style="display:flex;justify-content:space-between;font-size:14px;color:#5A3A22;margin:12px 0 0;padding-top:12px;border-top:1px solid #EADFC8"><span>Delivery</span><span style="font-weight:700;color:#2F5A3A">{{ cartShipText }}</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;margin-top:12px;border-top:1px solid #EADFC8"><span style="font-weight:700;color:#2A1A12">Total</span><span style="font-family:'Newsreader',serif;font-size:26px;color:#7A1F2B;font-weight:600">₹{{ cartTotal }}</span></div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= ACCOUNT / LOGIN ================= -->
+  <sc-if value="{{ isAccount }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Account" style="max-width:980px;margin:0 auto;padding:40px 36px 0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;border:1px solid #EADFC8;border-radius:20px;overflow:hidden;background:#fff;min-height:520px">
+      <div style="background:#7A1F2B;padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(225,168,58,.2),transparent 45%)"></div>
+        <div style="position:relative"><img src="assets/logo-seal.jpeg" style="width:62px;height:62px;border-radius:50%;object-fit:cover;margin-bottom:24px"><h2 style="font-family:'Newsreader',serif;font-size:34px;color:#FAF4E8;font-weight:500;line-height:1.1">Welcome back to the table.</h2><p style="font-size:15px;color:#e8d3c4;line-height:1.7;margin-top:14px;max-width:300px">Track orders, save favourites and reorder amma’s recipes in a tap.</p></div>
+        <div style="position:relative;display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:10px;color:#e8d3c4;font-size:14px"><i class="ph ph-package" style="color:#E1A83A"></i>Order tracking & history</div><div style="display:flex;align-items:center;gap:10px;color:#e8d3c4;font-size:14px"><i class="ph ph-heart" style="color:#E1A83A"></i>Saved wishlists</div><div style="display:flex;align-items:center;gap:10px;color:#e8d3c4;font-size:14px"><i class="ph ph-arrows-clockwise" style="color:#E1A83A"></i>One-tap reorder</div></div>
+      </div>
+      <div style="padding:48px 44px">
+        <div style="display:flex;gap:6px;background:#F4EAD7;padding:5px;border-radius:12px;margin-bottom:28px">
+          <span onClick="{{ setLogin }}" style="{{ loginTabStyle }}">Login</span>
+          <span onClick="{{ setRegister }}" style="{{ registerTabStyle }}">Register</span>
+        </div>
+        <sc-if value="{{ isRegister }}" hint-placeholder-val="{{ false }}"><label style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Full name</span><input placeholder="Your name" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label></sc-if>
+        <label style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Email or phone</span><input placeholder="you@email.com" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+        <label style="display:flex;flex-direction:column;gap:7px;margin-bottom:10px"><span style="font-size:12px;font-weight:700;color:#5A3A22">Password</span><input type="password" placeholder="••••••••" style="font-family:inherit;font-size:15px;padding:13px 14px;border:1.5px solid #E3D6BC;border-radius:10px;background:#FAF4E8" /></label>
+        <div style="text-align:right;font-size:13px;color:#7A1F2B;font-weight:600;cursor:pointer;margin-bottom:20px">Forgot password?</div>
+        <button style="font-family:inherit;width:100%;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:16px;padding:15px;border-radius:11px;cursor:pointer">{{ acctCta }}</button>
+        <div style="display:flex;align-items:center;gap:12px;margin:22px 0;color:#b09c7e;font-size:13px"><span style="flex:1;height:1px;background:#EADFC8"></span>or<span style="flex:1;height:1px;background:#EADFC8"></span></div>
+        <button style="font-family:inherit;width:100%;background:#fff;border:1.5px solid #E3D6BC;color:#3a2418;font-weight:600;font-size:15px;padding:13px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><i class="ph ph-google-logo" style="font-size:19px"></i>Continue with Google</button>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= ABOUT ================= -->
+  <sc-if value="{{ isAbout }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="About">
+    <section style="max-width:1280px;margin:24px auto 0;padding:0 36px">
+      <div style="border-radius:22px;overflow:hidden;position:relative;background:#7A1F2B;min-height:380px;display:flex;align-items:center;padding:0 60px">
+        <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,#6a1825,#6a1825 14px,#731a28 14px,#731a28 28px);opacity:.5"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(circle at 85% 30%,rgba(225,168,58,.18),transparent 45%)"></div>
+        <div style="position:relative;max-width:560px">
+          <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:16px">Our story</div>
+          <h1 style="font-family:'Newsreader',serif;font-size:52px;line-height:1.06;color:#FAF4E8;font-weight:500">From one family kitchen in Andhra to tables across the world.</h1>
+          <p style="font-size:16px;color:#e8d3c4;line-height:1.7;margin-top:18px;max-width:440px">What began as amma’s avakaya for relatives abroad is now a small-batch kitchen sharing the real taste of home — nothing artificial, ever.</p>
+        </div>
+      </div>
+    </section>
+    <section style="max-width:900px;margin:64px auto 0;padding:0 36px;text-align:center">
+      <div style="font-family:'Newsreader',serif;font-size:30px;color:#2A1A12;font-weight:500;line-height:1.4;font-style:italic">“We don’t make food for shelves. We make it the way it’s made at home — in small batches, by hand, with the patience tradition deserves.”</div>
+      <div style="font-size:14px;color:#9a8569;margin-top:20px">— The Annapoorna family, Hyderabad</div>
+    </section>
+    <section style="max-width:1280px;margin:64px auto 0;padding:0 36px">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:30px"><div style="width:52px;height:52px;border-radius:50%;background:#F7ECD2;display:flex;align-items:center;justify-content:center;color:#C8902A;font-size:26px;margin-bottom:16px"><i class="ph ph-cooking-pot"></i></div><div style="font-family:'Newsreader',serif;font-size:21px;color:#2A1A12">Recipes, unchanged</div><p style="font-size:14px;color:#6b5544;line-height:1.7;margin-top:8px">Passed down three generations — the same proportions, the same patience.</p></div>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:30px"><div style="width:52px;height:52px;border-radius:50%;background:#EAF0E4;display:flex;align-items:center;justify-content:center;color:#2F5A3A;font-size:26px;margin-bottom:16px"><i class="ph ph-leaf"></i></div><div style="font-family:'Newsreader',serif;font-size:21px;color:#2A1A12">Honestly veg</div><p style="font-size:14px;color:#6b5544;line-height:1.7;margin-top:8px">100% vegetarian, zero preservatives, zero shortcuts. What’s on the label is what’s inside.</p></div>
+        <div style="background:#fff;border:1px solid #EADFC8;border-radius:16px;padding:30px"><div style="width:52px;height:52px;border-radius:50%;background:#F3E2DF;display:flex;align-items:center;justify-content:center;color:#7A1F2B;font-size:26px;margin-bottom:16px"><i class="ph ph-globe-hemisphere-east"></i></div><div style="font-family:'Newsreader',serif;font-size:21px;color:#2A1A12">Home, delivered</div><p style="font-size:14px;color:#6b5544;line-height:1.7;margin-top:8px">Packed fresh and shipped to 18 countries, so a taste of Andhra is never far.</p></div>
+      </div>
+    </section>
+  </div>
+  </sc-if>
+
+  <!-- ================= GIFTS ================= -->
+  <sc-if value="{{ isGifts }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Gift boxes" style="max-width:1280px;margin:24px auto 0;padding:0 36px">
+    <div style="border-radius:22px;overflow:hidden;position:relative;background:#2A1A12;min-height:300px;display:flex;align-items:center;padding:0 56px;margin-bottom:40px">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(225,168,58,.2),transparent 45%)"></div>
+      <div style="position:relative;max-width:520px">
+        <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Gift Boxes &amp; Combos</div>
+        <h1 style="font-family:'Newsreader',serif;font-size:46px;line-height:1.06;color:#FAF4E8;font-weight:500">Hampers worth coming home to.</h1>
+        <p style="font-size:15px;color:#d9c3b1;line-height:1.7;margin-top:14px;max-width:400px">Curated boxes of pickles, sweets &amp; podulu — beautifully packed, ready to gift for Sankranti, Diwali &amp; weddings.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:48px">
+      <sc-for list="{{ combos }}" as="c" hint-placeholder-count="4">
+        <div onClick="{{ c.go }}" style="background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 16px 32px rgba(122,31,43,.12)">
+          <div style="position:relative;aspect-ratio:4/3;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 10px,#EAD9BB 10px,#EAD9BB 20px);display:flex;align-items:center;justify-content:center">
+            <span style="{{ c.badgeStyle }}">{{ c.tag }}</span><span style="position:absolute;top:14px;right:14px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:#EAF0E4;color:#2F5A3A;border:1px solid #cdddc1">{{ c.savedText }}</span>
+            <span style="font-family:ui-monospace,monospace;font-size:11px;color:#9a8569;text-align:center;padding:0 16px">{{ c.img }}</span>
+          </div>
+          <div style="padding:18px"><div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">{{ c.name }}</div><div style="font-size:13px;color:#9a8569;margin-top:3px">{{ c.sub }}</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:12px"><span style="font-family:'Newsreader',serif;font-size:23px;color:#7A1F2B;font-weight:600">₹{{ c.price }}</span><span style="font-size:14px;color:#b09c7e;text-decoration:line-through">₹{{ c.mrp }}</span></div></div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="background:#F4EAD7;border:1px solid #EADFC8;border-radius:20px;padding:48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:20px">
+      <div style="max-width:480px"><div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:10px">Build your own</div><h2 style="font-family:'Newsreader',serif;font-size:32px;color:#2A1A12;font-weight:500;line-height:1.1">Pick any 5 items, we’ll pack a custom hamper.</h2><p style="font-size:15px;color:#6b5544;line-height:1.7;margin-top:12px">Add a handwritten note and choose a delivery date — perfect for gifting across India.</p></div>
+      <button onClick="{{ goCategory }}" style="font-family:inherit;border:none;background:#7A1F2B;color:#FAF4E8;font-weight:700;font-size:16px;padding:16px 30px;border-radius:12px;cursor:pointer">Start building →</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <!-- ================= KITCHENS DIRECTORY ================= -->
+  <sc-if value="{{ isKitchens }}" hint-placeholder-val="{{ false }}">
+  <div data-screen-label="Kitchens" style="max-width:1280px;margin:24px auto 0;padding:0 36px">
+    <div style="border-radius:22px;overflow:hidden;position:relative;background:#7A1F2B;min-height:240px;display:flex;align-items:center;padding:0 56px;margin-bottom:36px">
+      <div style="position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(225,168,58,.2),transparent 45%)"></div>
+      <div style="position:relative;max-width:560px">
+        <div style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:14px">Our kitchens &amp; partners</div>
+        <h1 style="font-family:'Newsreader',serif;font-size:44px;line-height:1.06;color:#FAF4E8;font-weight:500">Shop straight from a kitchen you trust.</h1>
+        <p style="font-size:15px;color:#e8d3c4;line-height:1.7;margin-top:14px;max-width:440px">Browse every home kitchen &amp; certified partner behind Annapoorna — pick a kitchen and shop their specialities.</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
+      <sc-for list="{{ kitchens }}" as="k" hint-placeholder-count="6">
+        <div onClick="{{ k.visit }}" style="background:#fff;border:1px solid #EADFC8;border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-5px);box-shadow:0 16px 32px rgba(122,31,43,.12)">
+          <div style="{{ k.plateStyle }}">
+            <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05),rgba(255,255,255,.05) 12px,transparent 12px,transparent 24px)"></div>
+            <div style="position:relative;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;color:{{ k.tint }};font-size:24px;box-shadow:0 8px 20px rgba(0,0,0,.28)"><i class="ph-fill ph-play"></i></div>
+            <span style="position:absolute;bottom:12px;right:12px;font-size:10px;font-weight:700;color:#3a2410;background:#E1A83A;border-radius:999px;padding:4px 10px"><i class="ph-fill ph-video-camera"></i> Facility tour</span>
+            <sc-if value="{{ k.promoted }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:12px;right:12px;font-size:10px;font-weight:800;letter-spacing:.04em;color:#3a2410;background:#E1A83A;border-radius:999px;padding:4px 10px"><i class="ph-fill ph-star"></i> FEATURED</span></sc-if>
+            <span style="position:absolute;top:12px;left:12px;{{ k.typeStyle }}">{{ k.typeLabel }}</span>
+          </div>
+          <div style="padding:18px">
+            <div style="display:flex;align-items:center;justify-content:space-between">
+              <div style="font-family:'Newsreader',serif;font-size:20px;color:#2A1A12">{{ k.name }}</div>
+              <span style="display:flex;align-items:center;gap:3px;font-size:12px;font-weight:700;color:#C8902A"><i class="ph-fill ph-star"></i>{{ k.rating }}</span>
+            </div>
+            <div style="font-size:13px;color:#9a8569;margin-top:3px"><i class="ph ph-map-pin"></i> {{ k.city }} · {{ k.years }}</div>
+            <div style="display:flex;flex-direction:column;gap:7px;margin-top:13px">
+              <sc-for list="{{ k.quality }}" as="q" hint-placeholder-count="3">
+                <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5A3A22"><i class="ph-fill ph-seal-check" style="color:#2F5A3A;font-size:15px"></i>{{ q }}</div>
+              </sc-for>
+            </div>
+            <button onClick="{{ k.visit }}" style="font-family:inherit;width:100%;margin-top:16px;border:1.5px solid #7A1F2B;background:#fff;color:#7A1F2B;font-weight:700;font-size:14px;padding:11px;border-radius:10px;cursor:pointer">Visit kitchen →</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  </sc-if>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer style="margin-top:90px;background:#5E141F;color:#e8d3c4;position:relative">
+    <div style="position:absolute;top:-15px;left:0;right:0;height:16px;display:flex;overflow:hidden">
+      <sc-for list="{{ scallops }}" as="x" hint-placeholder-count="40"><span style="flex:1;height:30px;border-radius:0 0 50% 50%;background:#5E141F;margin:0 -0.5px"></span></sc-for>
+    </div>
+    <div style="max-width:1280px;margin:0 auto;padding:64px 36px 0">
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.1)">
+        <div>
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px"><img src="assets/logo-seal.jpeg" alt="Annapoorna" style="width:52px;height:52px;border-radius:50%;object-fit:cover"><div style="font-family:'Newsreader',serif;font-size:24px;color:#FAF4E8">Annapoorna</div></div>
+          <p style="font-size:14px;line-height:1.7;max-width:300px;color:#d9c3b1">{{ footerTagline }}</p>
+          <div style="display:flex;gap:10px;margin-top:22px">
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#FAF4E8;font-size:18px" style-hover="background:#E1A83A;color:#3a2410"><i class="ph ph-instagram-logo"></i></span>
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#FAF4E8;font-size:18px" style-hover="background:#E1A83A;color:#3a2410"><i class="ph ph-facebook-logo"></i></span>
+            <span style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;cursor:pointer;color:#FAF4E8;font-size:18px" style-hover="background:#E1A83A;color:#3a2410"><i class="ph ph-whatsapp-logo"></i></span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:18px">Shop</div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+            <sc-for list="{{ footerShop }}" as="l" hint-placeholder-count="5"><span onClick="{{ l.go }}" style="cursor:pointer" style-hover="color:#FAF4E8">{{ l.label }}</span></sc-for>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:18px">Company</div>
+          <div style="display:flex;flex-direction:column;gap:12px;font-size:14px">
+            <span onClick="{{ goAbout }}" style="cursor:pointer" style-hover="color:#FAF4E8">Our story</span>
+            <span style="cursor:pointer" style-hover="color:#FAF4E8">Shipping &amp; delivery</span>
+            <span style="cursor:pointer" style-hover="color:#FAF4E8">Returns &amp; refunds</span>
+            <span style="cursor:pointer" style-hover="color:#FAF4E8">FSSAI &amp; quality</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#E1A83A;font-weight:700;margin-bottom:18px">Contact</div>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:14px">
+            <div style="display:flex;gap:10px;align-items:flex-start"><i class="ph ph-map-pin" style="color:#E1A83A;font-size:18px;margin-top:1px"></i><span>Jubilee Hills,<br>Hyderabad, Telangana 500033</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><i class="ph ph-phone" style="color:#E1A83A;font-size:18px"></i><span>+91 98480 00000</span></div>
+            <div style="display:flex;gap:10px;align-items:center"><i class="ph ph-envelope-simple" style="color:#E1A83A;font-size:18px"></i><span>hello@annapoorna.in</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:24px 0;flex-wrap:wrap;gap:12px">
+        <div style="font-size:13px;color:#b89a85">© 2026 Annapoorna Food Services · {{ footerCopyLine }}</div>
+        <div style="display:flex;align-items:center;gap:14px;font-size:13px;color:#b89a85">
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:18px;height:18px;border:2px solid {{ footerBadgeDot }};border-radius:3px;display:flex;align-items:center;justify-content:center"><span style="width:7px;height:7px;border-radius:50%;background:{{ footerBadgeDot }}"></span></span>{{ footerBadge }}</span>
+          <span onClick="{{ replayIntro }}" style="cursor:pointer;display:inline-flex;align-items:center;gap:5px" style-hover="color:#FAF4E8"><i class="ph ph-play-circle"></i>Replay intro</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div onClick="{{ closeDrawer }}" style="{{ scrimStyle }}"></div>
+  <aside style="{{ drawerStyle }}">
+    <div style="padding:22px 24px;border-bottom:1px solid #EADFC8;display:flex;align-items:center;justify-content:space-between">
+      <div style="font-family:'Newsreader',serif;font-size:23px;color:#2A1A12">Your cart <span style="font-size:15px;color:#9a8569">· {{ cartCount }}</span></div>
+      <span onClick="{{ closeDrawer }}" style="width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#5A3A22;font-size:20px" style-hover="background:#F1E6CF"><i class="ph ph-x"></i></span>
+    </div>
+    <div style="padding:16px 24px;background:#F4EAD7;border-bottom:1px solid #EADFC8">
+      <div style="font-size:13px;color:#5A3A22;margin-bottom:8px">{{ shipMsg }}</div>
+      <div style="height:7px;background:#e6d4b4;border-radius:999px;overflow:hidden"><div style="{{ shipBarStyle }}"></div></div>
+    </div>
+    <div class="apn-scroll" style="flex:1;overflow-y:auto;padding:8px 24px">
+      <sc-for list="{{ cartItems }}" as="it" hint-placeholder-count="2">
+        <div style="display:flex;gap:14px;padding:16px 0;border-bottom:1px solid #F1E6CF">
+          <div style="width:74px;height:74px;flex:0 0 74px;border-radius:12px;background:repeating-linear-gradient(45deg,#EFE3CC,#EFE3CC 8px,#EAD9BB 8px,#EAD9BB 16px);position:relative"><span style="position:absolute;top:5px;left:5px;width:16px;height:16px;border:2px solid #2F5A3A;border-radius:3px;display:flex;align-items:center;justify-content:center;background:#fff"><span style="width:6px;height:6px;border-radius:50%;background:#2F5A3A"></span></span></div>
+          <div style="flex:1">
+            <div style="display:flex;justify-content:space-between;gap:8px"><div style="font-family:'Newsreader',serif;font-size:17px;color:#2A1A12">{{ it.name }}</div><span onClick="{{ it.remove }}" style="color:#b09c7e;cursor:pointer;font-size:16px" style-hover="color:#C0463A"><i class="ph ph-trash"></i></span></div>
+            <div style="font-size:12px;color:#9a8569;margin-top:2px">{{ it.weight }}</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px">
+              <div style="display:inline-flex;align-items:center;border:1.5px solid #E3D6BC;border-radius:9px"><span onClick="{{ it.dec }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer"><i class="ph ph-minus"></i></span><span style="width:30px;text-align:center;font-weight:700;font-size:14px">{{ it.qty }}</span><span onClick="{{ it.inc }}" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;color:#7A1F2B;cursor:pointer"><i class="ph ph-plus"></i></span></div>
+              <div style="font-family:'Newsreader',serif;font-size:18px;color:#7A1F2B;font-weight:600">₹{{ it.line }}</div>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding:20px 24px;border-top:1px solid #EADFC8;background:#fff">
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px"><span style="font-size:15px;color:#5A3A22">Subtotal</span><span style="font-family:'Newsreader',serif;font-size:22px;color:#2A1A12;font-weight:600">₹{{ cartSubtotal }}</span></div>
+      <button onClick="{{ goCheckout }}" style="font-family:inherit;width:100%;border:none;background:#E1A83A;color:#3a2410;font-weight:800;font-size:16px;padding:15px;border-radius:11px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:9px;transition:background .15s" style-hover="background:#C8902A">Checkout · ₹{{ cartSubtotal }}<i class="ph ph-arrow-right"></i></button>
+      <button onClick="{{ goCart }}" style="font-family:inherit;width:100%;margin-top:10px;background:transparent;border:1.5px solid #E3D6BC;color:#7A1F2B;font-weight:700;font-size:15px;padding:12px;border-radius:11px;cursor:pointer">View full cart</button>
+    </div>
+  </aside>
+
+  <!-- ============ TOAST ============ -->
+  <sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+    <div style="{{ toastStyle }}"><i class="ph-fill ph-check-circle" style="font-size:20px"></i><span>{{ toast }}</span></div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  cartRef = React.createRef();
+  bestRef = React.createRef();
+  newRef = React.createRef();
+  statsRef = React.createRef();
+  provRef = React.createRef();
+  ordersPool = [
+    {n:'Padma R.', city:'London, UK', item:'Mango Avakaya · 1kg', ago:'just now'},
+    {n:'Sandeep K.', city:'Bengaluru', item:'Sankranti Festival Box', ago:'2 min ago'},
+    {n:'Anitha M.', city:'New Jersey, USA', item:'Sunnundalu · 500g', ago:'4 min ago'},
+    {n:'Ravi T.', city:'Hyderabad', item:'Gongura Pachadi · 500g', ago:'6 min ago'},
+    {n:'Meena S.', city:'Toronto, CA', item:'Boondi Laddu · 1kg', ago:'9 min ago'},
+    {n:'Kiran V.', city:'Dubai, UAE', item:'Andhra Pickle Trio', ago:'11 min ago'},
+    {n:'Lakshmi P.', city:'Chennai', item:'Karam Podi · 250g', ago:'13 min ago'},
+    {n:'Arjun N.', city:'Sydney, AU', item:'Mysore Pak · 500g', ago:'15 min ago'}
+  ];
+  scrollRow(ref, dir){ const el=ref.current; if(el) el.scrollBy({left:dir*600, behavior:'smooth'}); }
+  ordersPoolNV = [
+    {n:'Imran S.', city:'Dubai, UAE', item:'Chicken Avakaya · 1kg', ago:'just now'},
+    {n:'Rekha P.', city:'Hyderabad', item:'Mutton Pickle · 500g', ago:'3 min ago'},
+    {n:'Joseph M.', city:'Toronto, CA', item:'Royyala (Prawn) Pickle', ago:'5 min ago'},
+    {n:'Sai K.', city:'Vijayawada', item:'Natukodi Pickle · 500g', ago:'8 min ago'},
+    {n:'Fatima R.', city:'Sharjah, UAE', item:'Chepa (Fish) Pickle', ago:'11 min ago'},
+    {n:'Naveen T.', city:'Chennai', item:'Boneless Chicken Pickle', ago:'14 min ago'},
+    {n:'David L.', city:'London, UK', item:'Gongura Mutton · 1kg', ago:'17 min ago'}
+  ];
+  providersNV = [
+    {name:'Coastal Andhra Kitchen', city:'Kakinada, AP', spec:'Chicken · Mutton · Seafood', rating:4.8, years:'12 yrs', quality:['FSSAI-certified unit','Same-day fresh cuts','No artificial colour'], tint:'#C0463A'},
+    {name:'Rayalaseema Spice Co.', city:'Kurnool, AP', spec:'Country chicken · Egg', rating:4.7, years:'8 yrs', quality:['Free-range natukodi','Stone-ground masala','Small batches'], tint:'#7A1F2B'},
+    {name:'Bay Seafoods', city:'Visakhapatnam, AP', spec:'Prawn · Fish', rating:4.8, years:'15 yrs', quality:['Boat-fresh catch','Deboned by hand','Cold-chain packed'], tint:'#2A6B8A'},
+    {name:'Godavari Grills', city:'Rajahmundry, AP', spec:'Chicken · Mutton', rating:4.6, years:'6 yrs', quality:['Wood-fire roasted','Family recipe','Hygiene audited'], tint:'#C8902A'}
+  ];
+  kitchensAll = [
+    {name:'Annapoorna Home Kitchen', city:'Hyderabad', spec:'Pickles · Sweets · Podulu', rating:4.9, years:'10 yrs', type:'veg', promoted:true, tint:'#7A1F2B', quality:['Own hygienic unit','Small fresh batches','No preservatives']},
+    {name:'Amma\u2019s Kitchen', city:'Vijayawada', spec:'Ghee sweets · Laddu', rating:4.8, years:'14 yrs', type:'veg', promoted:false, tint:'#C8902A', quality:['Pure cow ghee','Family recipes','Made to order']},
+    {name:'Sri Foods', city:'Guntur', spec:'Karam · Podulu · Snacks', rating:4.7, years:'8 yrs', type:'veg', promoted:true, tint:'#C0463A', quality:['Stone-ground spice','Guntur chillies','FSSAI certified']},
+    {name:'Coastal Andhra Kitchen', city:'Kakinada', spec:'Chicken · Mutton · Seafood', rating:4.8, years:'12 yrs', type:'nonveg', promoted:true, tint:'#C0463A', quality:['FSSAI-certified unit','Same-day fresh cuts','No artificial colour']},
+    {name:'Rayalaseema Spice Co.', city:'Kurnool', spec:'Country chicken · Egg', rating:4.7, years:'8 yrs', type:'nonveg', promoted:false, tint:'#7A1F2B', quality:['Free-range natukodi','Stone-ground masala','Small batches']},
+    {name:'Bay Seafoods', city:'Visakhapatnam', spec:'Prawn · Fish', rating:4.8, years:'15 yrs', type:'nonveg', promoted:false, tint:'#2A6B8A', quality:['Boat-fresh catch','Deboned by hand','Cold-chain packed']},
+    {name:'Godavari Grills', city:'Rajahmundry', spec:'Chicken · Mutton', rating:4.6, years:'6 yrs', type:'nonveg', promoted:true, tint:'#C8902A', quality:['Wood-fire roasted','Family recipe','Hygiene audited']}
+  ];
+  catalog = [
+    {name:'Mango Avakaya', sub:'Andhra cut-mango pickle', cat:'Pickles', prices:[180,320,580], rating:4.8, reviews:212, badge:'Bestseller', img:'PRODUCT SHOT · Mango Avakaya jar, top-down'},
+    {name:'Gongura Pachadi', sub:'Sorrel-leaf pickle', cat:'Pickles', prices:[170,300,540], rating:4.9, reviews:188, badge:'Bestseller', img:'PRODUCT SHOT · Gongura pickle bowl'},
+    {name:'Boondi Laddu', sub:'Ghee-roasted · festival favourite', cat:'Sweets', prices:[220,420,800], rating:4.9, reviews:96, badge:'', img:'PRODUCT SHOT · Boondi laddu stack'},
+    {name:'Sunnundalu', sub:'Urad-dal & ghee laddu', cat:'Sweets', prices:[260,500,950], rating:4.7, reviews:74, badge:'New', img:'PRODUCT SHOT · Sunnundalu close-up'},
+    {name:'Karam Podi', sub:'Idli-dosa spice powder', cat:'Podulu', prices:[120,210,380], rating:4.7, reviews:154, badge:'', img:'PRODUCT SHOT · Karam podi heap'},
+    {name:'Kandi Podi', sub:'Toor-dal spice powder', cat:'Podulu', prices:[130,230,420], rating:4.6, reviews:88, badge:'', img:'PRODUCT SHOT · Kandi podi bowl'},
+    {name:'Chekkalu', sub:'Crispy rice crackers', cat:'Karam', prices:[150,280,520], rating:4.6, reviews:64, badge:'New', img:'PRODUCT SHOT · Chekkalu basket'},
+    {name:'Ariselu', sub:'Jaggery-rice festive sweet', cat:'Sweets', prices:[280,540,1020], rating:4.8, reviews:52, badge:'', img:'PRODUCT SHOT · Ariselu plate'},
+    {name:'Tomato Pachadi', sub:'Tangy tomato pickle', cat:'Pickles', prices:[150,270,490], rating:4.5, reviews:71, badge:'', img:'PRODUCT SHOT · Tomato pickle jar'},
+    {name:'Minapa Vadiyalu', sub:'Sun-dried urad fryums', cat:'Vadiyalu', prices:[110,200,360], rating:4.6, reviews:43, badge:'', img:'PRODUCT SHOT · Vadiyalu sun-dried'},
+    {name:'Red Chilli Karam', sub:'Korivikaram · extra spicy', cat:'Pickles', prices:[160,290,520], rating:4.7, reviews:119, badge:'', img:'PRODUCT SHOT · Red chilli pickle'},
+    {name:'Mysore Pak', sub:'Soft ghee mysore pak', cat:'Sweets', prices:[240,460,880], rating:4.8, reviews:67, badge:'New', img:'PRODUCT SHOT · Mysore pak cubes'}
+  ];
+  categoriesData = [
+    {name:'Pickles', count:'24 items', icon:'ph ph-jar', bg:'#F3E2DF', fg:'#7A1F2B'},
+    {name:'Sweets', count:'18 items', icon:'ph ph-cookie', bg:'#F7ECD2', fg:'#C8902A'},
+    {name:'Karam / Hot', count:'12 items', icon:'ph ph-fire-simple', bg:'#F3E2DF', fg:'#C0463A'},
+    {name:'Karam Podulu', count:'15 items', icon:'ph ph-bowl-food', bg:'#F7ECD2', fg:'#C8902A'},
+    {name:'Vadiyalu', count:'9 items', icon:'ph ph-circles-three', bg:'#EAF0E4', fg:'#2F5A3A'},
+    {name:'Gift Boxes', count:'8 hampers', icon:'ph ph-gift', bg:'#F3E2DF', fg:'#7A1F2B'}
+  ];
+
+  catalogNV = [
+    {name:'Chicken Avakaya', sub:'Andhra-style chicken pickle', cat:'Chicken', prices:[260,490,920], rating:4.8, reviews:142, badge:'Bestseller', nonveg:true, img:'PRODUCT SHOT · Chicken pickle jar'},
+    {name:'Mutton Pickle', sub:'Slow-cooked mutton in spices', cat:'Mutton', prices:[340,650,1240], rating:4.9, reviews:98, badge:'Bestseller', nonveg:true, img:'PRODUCT SHOT · Mutton pickle bowl'},
+    {name:'Royyala (Prawn) Pickle', sub:'Coastal prawn pickle', cat:'Seafood', prices:[320,600,1150], rating:4.8, reviews:76, badge:'', nonveg:true, img:'PRODUCT SHOT · Prawn pickle'},
+    {name:'Chepa (Fish) Pickle', sub:'Boneless fish pickle', cat:'Seafood', prices:[300,560,1080], rating:4.7, reviews:54, badge:'New', nonveg:true, img:'PRODUCT SHOT · Fish pickle jar'},
+    {name:'Natukodi Pickle', sub:'Country-chicken pickle', cat:'Chicken', prices:[300,580,1100], rating:4.9, reviews:61, badge:'', nonveg:true, img:'PRODUCT SHOT · Natukodi pickle'},
+    {name:'Boneless Chicken Pickle', sub:'Tender boneless cuts', cat:'Chicken', prices:[290,540,1020], rating:4.7, reviews:88, badge:'', nonveg:true, img:'PRODUCT SHOT · Boneless chicken'},
+    {name:'Gongura Mutton', sub:'Mutton in sorrel-leaf masala', cat:'Mutton', prices:[360,690,1320], rating:4.8, reviews:45, badge:'New', nonveg:true, img:'PRODUCT SHOT · Gongura mutton'},
+    {name:'Prawn Karam Podi', sub:'Dried-prawn spice powder', cat:'Seafood', prices:[180,330,610], rating:4.6, reviews:39, badge:'', nonveg:true, img:'PRODUCT SHOT · Prawn podi'}
+  ];
+  categoriesNVData = [
+    {name:'Chicken', count:'9 items', icon:'ph ph-bird', bg:'#F3E2DF', fg:'#C0463A'},
+    {name:'Mutton', count:'6 items', icon:'ph ph-cow', bg:'#F3E2DF', fg:'#7A1F2B'},
+    {name:'Seafood', count:'7 items', icon:'ph ph-fish', bg:'#EAF0E4', fg:'#2F5A3A'},
+    {name:'Egg Specials', count:'4 items', icon:'ph ph-egg', bg:'#F7ECD2', fg:'#C8902A'},
+    {name:'Spice Podulu', count:'5 items', icon:'ph ph-bowl-food', bg:'#F7ECD2', fg:'#C8902A'},
+    {name:'Combos', count:'5 hampers', icon:'ph ph-package', bg:'#F3E2DF', fg:'#C0463A'}
+  ];
+
+  state = {
+    intro: (typeof localStorage !== 'undefined' && !localStorage.getItem('apn_intro')),
+    mode: 'veg',
+    screen: 'home', mega: null, hero: 0, drawer: false,
+    cart: [ {key:'Mango Avakaya-500g', name:'Mango Avakaya', weight:'500g', price:320, qty:1, img:'Avakaya'},
+            {key:'Boondi Laddu-250g', name:'Boondi Laddu', weight:'250g', price:220, qty:1, img:'Laddu'} ],
+    cartNV: [ {key:'Chicken Avakaya-500g', name:'Chicken Avakaya', weight:'500g', price:490, qty:1, img:'Chicken'} ],
+    fly: null, bump: false, toast: null, detail: null, coStep: 1, now: Date.now(),
+    cat: 'All', sort: 'Popular', dWeight: 1, dQty: 1, acc: 'ingredients', fbt: {0:true,1:true,2:true}, acctMode: 'login'
+  };
+  combosData = [
+    {name:'Sankranti Festival Box', sub:'Ariselu · laddu · chekkalu · podi', price:699, mrp:860, save:19, tag:'Festival', img:'GIFT BOX · Sankranti hamper', dark:true},
+    {name:'Andhra Pickle Trio', sub:'Avakaya · gongura · tomato', price:499, mrp:590, save:15, tag:'Combo', img:'GIFT BOX · 3 pickle jars'},
+    {name:'Sweet Tooth Hamper', sub:'Laddu · mysore pak · ariselu', price:899, mrp:1050, save:14, tag:'Combo', img:'GIFT BOX · sweet assortment'},
+    {name:'Daily Podi Pack', sub:'Karam · kandi · kobbari podi', price:399, mrp:470, save:15, tag:'Value', img:'GIFT BOX · 3 podi pouches'}
+  ];
+  testimonialsData = [
+    {q:'Tastes exactly like my grandmother\u2019s avakaya. The oil, the spice \u2014 everything is right. Shipped to London in 5 days.', n:'Padma R.', loc:'London, UK', r:5},
+    {q:'Ordered the Sankranti box for my parents in Hyderabad. They said it was fresher than what they buy locally.', n:'Sandeep K.', loc:'Bengaluru', r:5},
+    {q:'Finally a brand that\u2019s genuinely no-preservative. The sunnundalu are unreal. Reordering every month now.', n:'Anitha M.', loc:'New Jersey, USA', r:5}
+  ];
+
+  componentDidMount() {
+    if (this.state.intro) { try{localStorage.setItem('apn_intro','1');}catch(e){} this.armIntroTimer(); }
+    this._heroT = setInterval(()=>this.setState(s=>({hero:(s.hero+1)%3})), 4800);
+    this._tick = setInterval(()=>this.setState({now:Date.now()}), 1000);
+    this._feed = setInterval(()=>this.setState(s=>({feedOff:(s.feedOff||0)+1})), 3200);
+    if (typeof IntersectionObserver !== 'undefined' && this.statsRef.current) {
+      this._io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting && !this._counted){ this._counted=true; this.animateStats(); } }); }, {threshold:.3});
+      this._io.observe(this.statsRef.current);
+    }
+  }
+  animateStats(){
+    const targets={fam:12400, ord:86000, cou:18, rat:48};
+    const dur=1500, t0=performance.now();
+    const step=(now)=>{ let p=Math.min(1,(now-t0)/dur); const e=1-Math.pow(1-p,3);
+      this.setState({stats:{fam:Math.round(targets.fam*e), ord:Math.round(targets.ord*e), cou:Math.round(targets.cou*e), rat:Math.round(targets.rat*e)}});
+      if(p<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+  armIntroTimer(){ clearTimeout(this._introT); clearTimeout(this._introT2); this._introT=setTimeout(()=>this.setState(st=>st.intro?{introExit:true}:{}),10000); this._introT2=setTimeout(()=>this.setState(st=>st.intro?{intro:false,introExit:false}:{}),10520); }
+  componentWillUnmount(){ clearInterval(this._heroT); clearTimeout(this._introT); clearTimeout(this._introT2); clearInterval(this._tick); }
+
+  go(screen){ this.setState({screen, mega:null, drawer:false}); if(typeof window!=='undefined') window.scrollTo({top:0}); }
+  setMode(m){ this.setState({mode:m, screen:'home', mega:null, drawer:false, hero:0, cat:'All'}); if(typeof window!=='undefined') window.scrollTo({top:0}); }
+  cartKey(){ return this.state.mode==='veg' ? 'cart' : 'cartNV'; }
+  setHero(i){ this.setState({hero:i}); }
+
+  addToCart(p, sel, e){
+    const labels=['250g','500g','1kg'];
+    const price=p.prices[sel], key=p.name+'-'+labels[sel];
+    const ck=this.cartKey();
+    const cart=this.state[ck].map(c=>({...c}));
+    const ex=cart.find(c=>c.key===key);
+    if(ex) ex.qty++; else cart.push({key,name:p.name,weight:labels[sel],price,qty:1,img:p.name});
+    let fly=null;
+    try{
+      const b=e.currentTarget.getBoundingClientRect();
+      const cr=this.cartRef.current?this.cartRef.current.getBoundingClientRect():{left:innerWidth-70,top:36,width:24,height:24};
+      fly={sx:b.left+b.width/2, sy:b.top+b.height/2, tx:cr.left+cr.width/2, ty:cr.top+cr.height/2, on:false};
+    }catch(err){}
+    this.setState({[ck]:cart, fly, bump:true, toast:p.name+' · '+labels[sel]+' added'});
+    if(fly){ requestAnimationFrame(()=>requestAnimationFrame(()=>this.setState(s=>s.fly?{fly:{...s.fly,on:true}}:{}))); clearTimeout(this._flyT); this._flyT=setTimeout(()=>this.setState({fly:null}),700); }
+    clearTimeout(this._bumpT); this._bumpT=setTimeout(()=>this.setState({bump:false}),440);
+    clearTimeout(this._toastT); this._toastT=setTimeout(()=>this.setState({toast:null}),2400);
+  }
+  setQty(key, d){ const ck=this.cartKey(); const cart=this.state[ck].map(c=>c.key===key?{...c,qty:Math.max(1,c.qty+d)}:c); this.setState({[ck]:cart}); }
+  removeItem(key){ const ck=this.cartKey(); this.setState({[ck]:this.state[ck].filter(c=>c.key!==key)}); }
+  openProduct(p){ this.setState({detail:p, screen:'product', mega:null, drawer:false}); if(typeof window!=='undefined') window.scrollTo({top:0}); }
+
+  renderVals(){
+    const s=this.state;
+    const nv = s.mode==='nonveg';
+    const cat = nv ? this.catalogNV : this.catalog;
+    const activeCart = nv ? s.cartNV : s.cart;
+    const count=activeCart.reduce((a,c)=>a+c.qty,0);
+    const subtotal=activeCart.reduce((a,c)=>a+c.price*c.qty,0);
+    const heroWrap=(i)=>`position:absolute;inset:0;transition:opacity .8s ease;opacity:${s.hero===i?1:0};pointer-events:${s.hero===i?'auto':'none'};z-index:${s.hero===i?2:1}`;
+    const navItem=(active)=>`font-size:14.5px;font-weight:600;color:${active?'#7A1F2B':'#3a2418'};padding:9px 13px;border-radius:8px;cursor:pointer;display:flex;align-items:center;background:${active?'#F1E6CF':'transparent'}`;
+    return {
+      intro:s.intro,
+      introStyle:`position:fixed;inset:0;z-index:200;background:radial-gradient(circle at 50% 30%,#FFFDF7,#F4EAD7 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:${s.introExit?0:1};transform:scale(${s.introExit?1.04:1});transition:opacity .5s ease,transform .5s ease;pointer-events:${s.introExit?'none':'auto'}`,
+      enterVeg:()=>{ clearTimeout(this._introT); this.setState({introExit:true}); setTimeout(()=>this.setState({intro:false,introExit:false,mode:'veg',screen:'home',hero:0}),520); },
+      enterNonVeg:()=>{ clearTimeout(this._introT); this.setState({introExit:true}); setTimeout(()=>this.setState({intro:false,introExit:false,mode:'nonveg',screen:'home',hero:0}),520); },
+      skipIntro:()=>{ clearTimeout(this._introT); this.setState({intro:false,introExit:false}); },
+      isHome:s.screen==='home', isCategory:s.screen==='category', isProduct:s.screen==='product', isCart:s.screen==='cart', isCheckout:s.screen==='checkout', isAccount:s.screen==='account', isKitchens:s.screen==='kitchens', isAbout:s.screen==='about', isGifts:s.screen==='gifts',
+      goHome:()=>this.go('home'), goCategory:()=>this.go('category'), goGifts:()=>this.go('gifts'), goAccount:()=>this.go('account'), goAbout:()=>this.go('about'), goCheckout:()=>this.go('checkout'), goKitchens:()=>this.go('kitchens'),
+      kitchens:this.kitchensAll.map(k=>({...k, initial:k.name.charAt(0), typeLabel:k.type==='nonveg'?'Non-Veg':'Veg',
+        typeStyle:`font-size:10px;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:${k.type==='nonveg'?'#FBECEA':'#EAF0E4'};color:${k.type==='nonveg'?'#C0463A':'#2F5A3A'}`,
+        plateStyle:`position:relative;height:168px;border-radius:14px 14px 0 0;overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%, ${k.tint}, #2a1812 135%)`,
+        visit:()=>{ this.setState({mode:k.type==='nonveg'?'nonveg':'veg', cat:'All'}); this.go('category'); } })),goCart:()=>this.go('cart'),
+      isVeg:!nv, isNonVeg:nv,
+      setVeg:()=>this.setMode('veg'), setNonVeg:()=>this.setMode('nonveg'),
+      vegTabStyle:`display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:8px;cursor:pointer;transition:all .2s;background:${!nv?'#2F5A3A':'transparent'};color:${!nv?'#fff':(nv?'#e3c4b4':'#6b7d5e')}`,
+      nvTabStyle:`display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:7px 13px;border-radius:8px;cursor:pointer;transition:all .2s;background:${nv?'#E1A83A':'transparent'};color:${nv?'#3a2410':(nv?'#e3c4b4':'#9a8569')}`,
+      modeSwitchStyle:`display:flex;gap:3px;padding:3px;border-radius:11px;background:${nv?'rgba(0,0,0,.22)':'#EAF0E4'};border:1px solid ${nv?'#8a3340':'#cdddc1'}`,
+      announceStyle:`background:${nv?'#3d0c14':'#5E141F'};color:#FAF4E8;overflow:hidden;white-space:nowrap;font-size:12.5px;letter-spacing:.04em;height:36px;display:flex;align-items:center`,
+      announceText:nv?'🍗 Non-Veg by certified partner kitchens · packed & shipped separately':'🪔 Sankranti Special is live — pre-book festival hampers',
+      headerStyle:`position:sticky;top:0;z-index:30;background:${nv?'rgba(94,20,31,.97)':'rgba(250,244,232,.92)'};backdrop-filter:blur(10px);border-bottom:1px solid ${nv?'#7a2330':'#EADFC8'}`,
+      logoTitleStyle:`font-family:'Newsreader',serif;font-size:23px;color:${nv?'#FAF4E8':'#7A1F2B'}`,
+      logoSubStyle:`font-size:8.5px;letter-spacing:.28em;text-transform:uppercase;color:${nv?'#d8a98f':'#9a8569'};margin-top:2px`,
+      navTextColor:nv?'#f0dccb':'#3a2418',
+      navDividerColor:nv?'rgba(255,255,255,.18)':'#E3D6BC',
+      kitchensNavStyle:`display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:${nv?'#E1A83A':'#7A1F2B'};padding:9px 14px;border-radius:8px;cursor:pointer`,
+      showProviderBanner:nv,
+      megaPickles:()=>this.setState({mega:'pickles'}), megaSweets:()=>this.setState({mega:'sweets'}), closeMega:()=>this.setState({mega:null}),
+      megaPicklesOpen:s.mega==='pickles', megaSweetsOpen:s.mega==='sweets',
+      navPicklesStyle:navItem(s.mega==='pickles'), navSweetsStyle:navItem(s.mega==='sweets'),
+      hero0:heroWrap(0), hero1:heroWrap(1), hero2:heroWrap(2),
+      prevHero:()=>this.setState(st=>({hero:(st.hero+2)%3})), nextHero:()=>this.setState(st=>({hero:(st.hero+1)%3})),
+      heroDots:[0,1,2].map(i=>({go:()=>this.setHero(i), style:`width:${s.hero===i?'26px':'9px'};height:9px;border-radius:999px;background:${s.hero===i?'#E1A83A':'rgba(255,255,255,.6)'};cursor:pointer;transition:all .3s`})),
+      categories:(nv?this.categoriesNVData:this.categoriesData).map(c=>({...c, go:()=>this.go('category')})),
+      bestRef:this.bestRef, newRef:this.newRef,
+      bestPrev:()=>this.scrollRow(this.bestRef,-1), bestNext:()=>this.scrollRow(this.bestRef,1),
+      newPrev:()=>this.scrollRow(this.newRef,-1), newNext:()=>this.scrollRow(this.newRef,1),
+      bestsellers:cat.slice(0,6),
+      newArrivals:nv ? [cat[3],cat[6],cat[2],cat[7],cat[4]] : [this.catalog[3],this.catalog[6],this.catalog[11],this.catalog[7],this.catalog[9]],
+      combos:this.combosData.map(c=>({...c, savedText:'Save ₹'+(c.mrp-c.price), badgeStyle:`position:absolute;top:14px;left:14px;font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;background:${c.dark?'#E1A83A':'#7A1F2B'};color:${c.dark?'#3a2410':'#FAF4E8'}`, go:()=>this.go('gifts')})),
+      testimonials:this.testimonialsData,
+      statsRef:this.statsRef,
+      stat:(()=>{ const st=s.stats||{fam:0,ord:0,cou:0,rat:0}; const fmt=n=>n.toLocaleString('en-IN'); return {fam:fmt(st.fam)+'+', ord:fmt(st.ord)+'+', cou:st.cou, rat:(st.rat/10).toFixed(1)}; })(),
+      recentOrders:(()=>{ const off=s.feedOff||0; const p=nv?this.ordersPoolNV:this.ordersPool; return [0,1,2,3].map(i=>{ const o=p[(off+i)%p.length]; return {...o, fresh:i===0, ago:i===0?'just now':o.ago, initial:o.n.charAt(0)}; }); })(),
+      scallops:Array.from({length:40}),
+      provRef:this.provRef,
+      provPrev:()=>this.scrollRow(this.provRef,-1), provNext:()=>this.scrollRow(this.provRef,1),
+      providers:this.kitchensAll.filter(k=>k.type===(nv?'nonveg':'veg')).map(pv=>({...pv, initial:pv.name.charAt(0),
+        plateStyle:`position:relative;height:170px;border-radius:14px 14px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 40%, ${pv.tint}, #2a1812 130%);display:flex;align-items:center;justify-content:center;cursor:pointer`,
+        go:()=>{ this.setState({mode:pv.type==='nonveg'?'nonveg':'veg', cat:'All'}); this.go('category'); } })),
+      footerTagline: nv ? 'Authentic Andhra non-veg — chicken, mutton & coastal seafood pickles, prepared by our certified partner kitchens. Packed & shipped fresh across India.' : 'Traditional Andhra & Telugu homemade foods — pickles, sweets, karam & podulu. 100% pure veg, no preservatives, delivered fresh across India and abroad.',
+      footerShop: (nv ? [['Chicken Pickles','goCategory'],['Mutton Pickles','goCategory'],['Seafood','goCategory'],['Egg Specials','goCategory'],['Non-Veg Combos','goCategory']] : [['Pickles','goCategory'],['Sweets & Mithai','goCategory'],['Karam & Snacks','goCategory'],['Karam Podulu','goCategory'],['Gift Boxes & Combos','goGifts']]).map(([label,fn])=>({label, go:()=> fn==='goGifts'?this.go('gifts'):this.go('category')})),
+      footerBadge: nv ? 'Non-Veg · Partner Kitchen' : '100% Pure Veg',
+      footerBadgeDot: nv ? '#C0463A' : '#9ec98a',
+      footerCopyLine: nv ? 'Veg & Non-Veg Marketplace' : 'Veg Caterings',
+      replayIntro:()=>{ try{localStorage.removeItem('apn_intro');}catch(e){} this.setState({intro:true,introExit:false}); this.armIntroTimer(); try{localStorage.setItem('apn_intro','1');}catch(e){} },
+      __replayOld:()=>{ try{localStorage.setItem('apn_intro','1');}catch(e){} },
+      scrimStyle:`position:fixed;inset:0;background:rgba(42,26,18,.5);z-index:90;opacity:${s.drawer?1:0};pointer-events:${s.drawer?'auto':'none'};transition:opacity .35s`,
+      drawerStyle:`position:fixed;top:0;right:0;bottom:0;width:420px;max-width:92vw;background:#FAF4E8;z-index:100;display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(42,26,18,.2);transform:translateX(${s.drawer?'0':'105%'});transition:transform .4s cubic-bezier(.3,.8,.3,1)`,
+      cartItems:activeCart.map(c=>({...c, line:c.price*c.qty, inc:()=>this.setQty(c.key,1), dec:()=>this.setQty(c.key,-1), remove:()=>this.removeItem(c.key)})),
+      cartShip:subtotal>=999?0:60, cartShipText:subtotal>=999?'FREE':'₹60', cartTotal:subtotal+(subtotal>=999?0:60),
+      shipMsg:(subtotal>=999?'🎉 You’ve unlocked free pan-India delivery!':`Add ₹${999-subtotal} more for FREE delivery`),
+      shipBarStyle:`height:100%;width:${Math.min(100,Math.round(subtotal/999*100))}%;background:linear-gradient(90deg,#2F5A3A,#5a8a4a);border-radius:999px;transition:width .4s`,
+      catChips:(nv?['All','Chicken','Mutton','Seafood']:['All','Pickles','Sweets','Karam','Podulu','Vadiyalu']).map(c=>({label:c, active:s.cat===c, set:()=>this.setState({cat:c}), style:`cursor:pointer;font-size:13.5px;font-weight:600;padding:9px 14px;border-radius:9px;transition:all .15s;border:1.5px solid ${s.cat===c?'#7A1F2B':'#E3D6BC'};background:${s.cat===c?'#7A1F2B':'#fff'};color:${s.cat===c?'#FAF4E8':'#5A3A22'}`})),
+      filteredProducts:(()=>{ let a=cat.filter(p=>s.cat==='All'||p.cat===s.cat); const so=s.sort; a=[...a].sort((x,y)=> so==='Price ↑'?x.prices[0]-y.prices[0] : so==='Price ↓'?y.prices[0]-x.prices[0] : so==='Rating'?y.rating-x.rating : y.reviews-x.reviews); return a; })(),
+      resultCount:cat.filter(p=>s.cat==='All'||p.cat===s.cat).length,
+      sortValue:s.sort, setSort:(e)=>this.setState({sort:e.target.value}),
+      dp:(()=>{ const dp=s.detail||cat[0]; return {...dp, price:dp.prices[s.dWeight], qty:s.dQty}; })(),
+      dWeights:['250g','500g','1kg'].map((label,i)=>{ const dp=s.detail||cat[0]; return {label, price:dp.prices[i], select:()=>this.setState({dWeight:i}), style:`cursor:pointer;flex:1;text-align:center;padding:14px 8px;border-radius:12px;transition:all .15s;border:1.5px solid ${i===s.dWeight?'#7A1F2B':'#E3D6BC'};background:${i===s.dWeight?'#FBF1DE':'#fff'}`, nameStyle:`font-weight:700;font-size:15px;color:${i===s.dWeight?'#7A1F2B':'#2A1A12'}`}; }),
+      dWeight:s.dWeight,
+      incDQty:()=>this.setState(st=>({dQty:st.dQty+1})), decDQty:()=>this.setState(st=>({dQty:Math.max(1,st.dQty-1)})),
+      dAdd:(e)=>this.addToCart(s.detail||cat[0], s.dWeight, e),
+      dBuy:(e)=>{ this.addToCart(s.detail||cat[0], s.dWeight, e); setTimeout(()=>this.go('checkout'),250); },
+      accItems:[{k:'ingredients',t:'Ingredients',c:'Raw mango, cold-pressed sesame (gingelly) oil, red chilli powder, mustard, fenugreek, garlic, salt. 100% vegetarian. No preservatives, colours or additives.'},{k:'shelf',t:'Shelf life & storage',c:'Best within 12 months. Use a clean, dry spoon. Keep the oil layer on top; refrigeration not required but extends freshness in humid climates.'},{k:'delivery',t:'Delivery & returns',c:'Ships in 2–3 working days, pan-India. Free over ₹999. International shipping to 18 countries. Perishable items are non-returnable; damaged parcels replaced free.'}].map(a=>({...a, open:s.acc===a.k, toggle:()=>this.setState({acc:s.acc===a.k?null:a.k}), icon:s.acc===a.k?'ph ph-minus':'ph ph-plus'})),
+      related:cat.filter(p=>p!==(s.detail||cat[0])).slice(0,5),
+      fbtItems:(()=>{ const base=s.detail||cat[0]; const others=cat.filter(p=>p!==base).slice(0,2); const list=[base,...others]; return list.map((p,i)=>{ const ck=s.fbt[i]!==false; return {name:p.name, price:p.prices[0], check:ck?'✓':'', checkBg:ck?'#7A1F2B':'#fff', toggle:()=>this.setState(st=>({fbt:{...st.fbt,[i]:st.fbt[i]===false}})), img:p.img}; }); })(),
+      fbtTotal:(()=>{ const base=s.detail||cat[0]; const others=cat.filter(p=>p!==base).slice(0,2); const list=[base,...others]; return list.reduce((a,p,i)=>a+(s.fbt[i]!==false?p.prices[0]:0),0); })(),
+      coStep:s.coStep, coStep1:s.coStep===1, coStep2:s.coStep===2, coStep3:s.coStep===3,
+      coNextLabel:s.coStep<3?'Continue':'Place order',
+      coSteps:[{n:1,t:'Address'},{n:2,t:'Delivery'},{n:3,t:'Payment'}].map(x=>{ const done=s.coStep>x.n, active=s.coStep===x.n; return {...x, mark:done?'✓':String(x.n), go:()=>this.setState({coStep:x.n}),
+        dotStyle:`width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;border:2px solid ${done||active?'#7A1F2B':'#E3D6BC'};background:${done?'#7A1F2B':active?'#7A1F2B':'#fff'};color:${done||active?'#FAF4E8':'#b09c7e'}`,
+        labelStyle:`font-size:14px;font-weight:${active?'700':'600'};color:${done||active?'#2A1A12':'#9a8569'}`,
+        barStyle:x.n===3?'display:none':`flex:1;height:2px;margin:0 12px;background:${done?'#7A1F2B':'#E3D6BC'}`}; }),
+      coNext:()=>this.setState(st=>({coStep:Math.min(3,st.coStep+1)})), coBack:()=>this.setState(st=>({coStep:Math.max(1,st.coStep-1)})),
+      acctMode:s.acctMode, setLogin:()=>this.setState({acctMode:'login'}), setRegister:()=>this.setState({acctMode:'register'}),
+      isLogin:s.acctMode==='login', isRegister:s.acctMode==='register', acctCta:s.acctMode==='login'?'Login':'Create account',
+      loginTabStyle:`flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;background:${s.acctMode==='login'?'#fff':'transparent'};color:${s.acctMode==='login'?'#7A1F2B':'#9a8569'};box-shadow:${s.acctMode==='login'?'0 1px 4px rgba(0,0,0,.08)':'none'}`,
+      registerTabStyle:`flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;transition:all .15s;background:${s.acctMode==='register'?'#fff':'transparent'};color:${s.acctMode==='register'?'#7A1F2B':'#9a8569'};box-shadow:${s.acctMode==='register'?'0 1px 4px rgba(0,0,0,.08)':'none'}`,
+      countdown:(()=>{ const n=new Date(this.state.now); let t=new Date(n.getFullYear(),0,14); if(t<n) t=new Date(n.getFullYear()+1,0,14); let d=Math.max(0,t-n); const day=Math.floor(d/864e5); d-=day*864e5; const h=Math.floor(d/36e5); d-=h*36e5; const m=Math.floor(d/6e4); d-=m*6e4; const s2=Math.floor(d/1e3); const pad=x=>String(x).padStart(2,'0'); return {d:day, h:pad(h), m:pad(m), s:pad(s2)}; })(),
+      cartRef:this.cartRef,
+      cartCount:count, cartSubtotal:subtotal,
+      cartBtnStyle:`width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:11px;cursor:pointer;color:#FAF4E8;background:#7A1F2B;font-size:21px;transition:transform .2s;transform:scale(${s.bump?1.18:1})`,
+      badgeStyle:`position:absolute;top:-9px;right:-10px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#E1A83A;color:#3a2410;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #FAF4E8;transition:transform .2s;transform:scale(${s.bump?1.3:1})`,
+      openDrawer:()=>this.setState({drawer:true, mega:null}), closeDrawer:()=>this.setState({drawer:false}),
+      drawerOpen:s.drawer,
+      fly:s.fly,
+      flyStyle:s.fly?`position:fixed;left:${s.fly.sx}px;top:${s.fly.sy}px;width:26px;height:26px;border-radius:50%;background:#7A1F2B;display:flex;align-items:center;justify-content:center;z-index:150;pointer-events:none;transition:transform .68s cubic-bezier(.5,-.3,.6,1),opacity .68s ease;transform:translate(-50%,-50%) translate(${s.fly.on?(s.fly.tx-s.fly.sx):0}px,${s.fly.on?(s.fly.ty-s.fly.sy):0}px) scale(${s.fly.on?.3:1});opacity:${s.fly.on?.4:1}`:'display:none',
+      addToCart:(p,sel,e)=>this.addToCart(p,sel,e),
+      openProduct:(p)=>this.openProduct(p),
+      toast:s.toast, toastStyle:`position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(${s.toast?'0':'160%'});transition:transform .45s cubic-bezier(.2,.9,.3,1.3);display:flex;align-items:center;gap:10px;background:#2F5A3A;color:#FAF4E8;font-weight:600;font-size:14px;padding:13px 22px;border-radius:12px;box-shadow:0 14px 34px rgba(47,90,58,.4);z-index:160`
+    };
+  }
+}
+</script>
+</body>
+</html>

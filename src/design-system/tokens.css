@@ -1,0 +1,135 @@
+/* ============================================================
+   Annapoorna Design System — CSS Custom Properties
+   Source of truth: DESIGN-SPEC.md
+   DO NOT substitute, invent, or "improve" any value.
+   All hex, radius, spacing, and font values come from the spec.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* ---- Colors ---- */
+
+  /* Primary */
+  --color-maroon:         #7A1F2B;   /* primary buttons, headings, brand */
+  --color-maroon-deep:    #5E141F;   /* hover/press, footer, announcement bar */
+
+  /* Accent */
+  --color-turmeric:       #E1A83A;   /* highlights, prices accent, section labels, gold CTAs */
+  --color-turmeric-deep:  #C8902A;   /* gold hover */
+
+  /* Backgrounds */
+  --color-cream-canvas:   #FAF4E8;   /* page background */
+  --color-cream-surface:  #F4EAD7;   /* tinted sections */
+  --color-admin-canvas:   #F6F1E7;   /* admin app background */
+
+  /* Semantic */
+  --color-forest:         #2F5A3A;   /* veg/fresh cues, success, veg dot */
+  --color-jaggery:        #5A3A22;   /* body / secondary text */
+  --color-ink:            #2A1A12;   /* headings, primary text */
+  --color-chilli:         #C0463A;   /* non-veg cue, errors, destructive */
+
+  /* Borders */
+  --color-border-tan:     #E3D6BC;   /* input borders, dividers */
+  --color-border-card:    #EADFC8;   /* card borders (store) */
+  --color-border-card-admin: #E6DAC2; /* card borders (admin) */
+
+  /* Text */
+  --color-text-muted:     #9a8569;   /* captions, meta */
+  --color-text-soft:      #6b5544;   /* paragraph secondary */
+
+  /* Status pills */
+  --color-veg-tint:       #EAF0E4;   /* "Pure Veg" pill bg */
+  --color-veg-border:     #cdddc1;   /* "Pure Veg" pill border */
+  --color-nonveg-tint:    #FBECEA;   /* non-veg/issue pill bg */
+  --color-nonveg-border:  #f0cfc9;   /* non-veg/issue pill border */
+  --color-gold-tint:      #FBF3DF;   /* warning/pending pill bg */
+  --color-gold-border:    #ecd9a6;   /* warning/pending pill border */
+
+  /* Veg / Non-veg dot */
+  --color-veg-dot:        #2F5A3A;
+  --color-nonveg-dot:     #C0463A;
+
+  /* ---- Typography ---- */
+  --font-display:  'Newsreader', Georgia, serif;        /* headings, prices, display */
+  --font-ui:       'Hanken Grotesk', system-ui, sans-serif; /* all UI, body, buttons */
+  --font-mono:     ui-monospace, monospace;             /* token captions only */
+
+  /* ---- Border radius ---- */
+  --radius-btn:    10px;    /* buttons, inputs */
+  --radius-input:  9px;     /* form inputs (9–10px) */
+  --radius-card:   16px;    /* cards */
+  --radius-panel:  20px;    /* large panels/heroes (18–22px) */
+  --radius-pill:   999px;   /* pills, tags */
+  --radius-chip:   8px;     /* small chips */
+  --radius-veg:    3px;     /* FSSAI veg/nonveg square mark */
+
+  /* ---- Border widths ---- */
+  --border-card:   1px;
+  --border-input:  1.5px;
+  --border-chip:   1.5px;
+
+  /* ---- Shadows ---- */
+  --shadow-card-hover: 0 16px 32px rgba(122, 31, 43, 0.12);
+
+  /* ---- Layout ---- */
+  --max-width-store:   1280px;
+  --max-width-ds:      1240px;
+  --max-width-header:  1320px;
+  --pad-store:         0 36px;
+  --pad-ds:            0 48px;
+  --pad-header:        0 40px;
+
+  /* ---- Spacing (section rhythm) ---- */
+  --section-gap:   72px;    /* 64–80px homepage vertical gap */
+
+  /* ---- Hit targets ---- */
+  --target-min:    44px;
+  --stepper-size:  44px;
+
+  /* ---- Transitions ---- */
+  --t-color:   0.15s ease;
+  --t-lift:    0.2s ease;
+  --t-drawer:  0.375s cubic-bezier(0.3, 0.8, 0.3, 1);
+
+  /* ---- Button tokens (primary / maroon) ---- */
+  --btn-primary-bg:       #7A1F2B;
+  --btn-primary-text:     #FAF4E8;
+  --btn-primary-hover-bg: #5E141F;
+  --btn-primary-pad:      13px 26px;
+  --btn-primary-weight:   700;
+  --btn-disabled-bg:      #EADFC8;
+  --btn-disabled-text:    #b09c7e;
+
+  /* ---- Button tokens (gold / emphasis) ---- */
+  --btn-gold-bg:          #E1A83A;
+  --btn-gold-text:        #3a2410;
+  --btn-gold-hover-bg:    #C8902A;
+  --btn-gold-weight:      800;
+
+  /* ---- Button tokens (outline) ---- */
+  --btn-outline-border:   1.5px solid #7A1F2B;
+  --btn-outline-text:     #7A1F2B;
+  --btn-outline-weight:   700;
+
+  /* ---- Weight chips ---- */
+  --chip-selected-bg:     #7A1F2B;
+  --chip-selected-text:   #FAF4E8;
+  --chip-selected-border: 1.5px solid #7A1F2B;
+  --chip-idle-bg:         #ffffff;
+  --chip-idle-text:       #5A3A22;
+  --chip-idle-border:     1.5px solid #E3D6BC;
+
+  /* ---- Form field tokens ---- */
+  --input-border:         1.5px solid #E3D6BC;
+  --input-radius:         9px;
+  --input-pad:            12px 14px;
+  --input-bg-idle:        #FAF4E8;
+  --input-bg-active:      #ffffff;
+  --input-focus-border:   #7A1F2B;
+  --input-focus-outline:  3px solid rgba(225, 168, 58, 0.267);
+  --input-error-border:   #C0463A;
+  --input-label-size:     12px;
+  --input-label-weight:   700;
+  --input-label-color:    #5A3A22;
+}
